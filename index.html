@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>ClearVoice Studio — 研究・学習進捗ダッシュボード</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-title-row">
+          <span class="status-dot" id="header-live-dot" aria-hidden="true"></span>
+          <h1>ClearVoice Studio</h1>
+          <span class="tag-chip">48 kHz / CPU 1T INT8</span>
+        </div>
+        <p class="subtitle">研究・学習進捗・ベンチマーク監視ダッシュボード</p>
+      </div>
+
+      <div class="controls-group">
+        <div class="updated-meta">
+          <span class="meta-label">最終更新</span>
+          <time id="generated-at" class="mono">--</time>
+        </div>
+
+        <div class="reload-controls" role="group" aria-label="自動リロード設定">
+          <button type="button" class="seg-btn" data-refresh-sec="30" aria-pressed="false">30秒</button>
+          <button type="button" class="seg-btn active" data-refresh-sec="60" aria-pressed="true">60秒</button>
+          <button type="button" class="seg-btn" data-refresh-sec="0" aria-pressed="false">OFF</button>
+        </div>
+
+        <button type="button" id="btn-manual-refresh" class="action-btn">
+          再読込
+        </button>
+      </div>
+    </header>
+
+    <!-- エラー・警告バナー（フェッチ失敗と Colab 注意を分離） -->
+    <div id="fetch-error-banner" class="alert-banner alert-danger hidden" role="alert"></div>
+    <div id="colab-warn-banner" class="alert-banner hidden" role="status"></div>
+
+    <main class="dashboard-main">
+      <!-- 1. 現在のライブ学習カード -->
+      <section class="panel" aria-labelledby="sec-live-title">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 id="sec-live-title">ライブ学習ステータス</h2>
+            <span id="live-version-badge" class="badge badge-accent">--</span>
+            <span id="live-state-badge" class="badge">--</span>
+          </div>
+          <div class="panel-meta mono" id="live-stage-label">Stage: --</div>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-top">
+            <div class="progress-step-wrap">
+              <span class="progress-step mono" id="live-step-text">0 / 0</span>
+              <span class="progress-unit">steps</span>
+            </div>
+            <div class="progress-pct mono" id="live-progress-pct">0.0%</div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="学習ステップ進捗" id="live-progress-track">
+            <div class="progress-fill" id="live-progress-fill" style="width: 0%;"></div>
+          </div>
+          <div class="progress-global mono hidden" id="live-global-progress"></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">実測ペース</span>
+            <span class="kpi-value mono" id="kpi-pace">--</span>
+            <span class="kpi-sub" id="kpi-elapsed">経過: --</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">完了見込み (JST)</span>
+            <span class="kpi-value mono" id="kpi-eta">--</span>
+            <span class="kpi-sub" id="kpi-eta-rem">残り: --</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">GPU / 使用率・温度</span>
+            <span class="kpi-value mono" id="kpi-gpu-util">--</span>
+            <span class="kpi-sub" id="kpi-gpu-name">--</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">VRAM / 消費電力</span>
+            <span class="kpi-value mono" id="kpi-vram">--</span>
+            <span class="kpi-sub" id="kpi-power">--</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">CU 消費目安</span>
+            <span class="kpi-value mono" id="kpi-cu">--</span>
+            <span class="kpi-sub" id="kpi-cu-sub">--</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">最新 Total Loss / LR</span>
+            <span class="kpi-value mono" id="kpi-tot-loss">--</span>
+            <span class="kpi-sub mono" id="kpi-lr">lr: --</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ロス推移インライン SVG チャート -->
+      <section class="panel" aria-labelledby="sec-loss-title">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 id="sec-loss-title">学習ロス推移</h2>
+            <span class="panel-meta mono" id="loss-points-meta">-- pts</span>
+          </div>
+          <div class="metric-tabs" id="loss-tabs" role="tablist" aria-label="ロス指標選択">
+            <button type="button" class="tab-btn active" data-loss-key="tot" role="tab" aria-selected="true" tabindex="0">tot</button>
+            <button type="button" class="tab-btn" data-loss-key="rec" role="tab" aria-selected="false" tabindex="-1">rec</button>
+            <button type="button" class="tab-btn" data-loss-key="harm" role="tab" aria-selected="false" tabindex="-1">harm</button>
+            <button type="button" class="tab-btn" data-loss-key="vad" role="tab" aria-selected="false" tabindex="-1">vad</button>
+            <button type="button" class="tab-btn" data-loss-key="s1k" role="tab" aria-selected="false" tabindex="-1">s1k</button>
+            <button type="button" class="tab-btn" data-loss-key="rev" role="tab" aria-selected="false" tabindex="-1">rev</button>
+            <button type="button" class="tab-btn" data-loss-key="tim" role="tab" aria-selected="false" tabindex="-1">tim</button>
+            <button type="button" class="tab-btn" data-loss-key="cln" role="tab" aria-selected="false" tabindex="-1">cln</button>
+            <button type="button" class="tab-btn" data-loss-key="disc" role="tab" aria-selected="false" tabindex="-1">disc</button>
+            <button type="button" class="tab-btn" data-loss-key="lr" role="tab" aria-selected="false" tabindex="-1">lr</button>
+          </div>
+        </div>
+
+        <div class="loss-guide-bar" id="loss-guide-bar" aria-live="polite"></div>
+
+        <div class="loss-summary-strip" id="loss-summary-strip"></div>
+
+        <div class="chart-container" id="loss-chart-wrap">
+          <div class="chart-tooltip hidden" id="loss-tooltip"></div>
+          <svg id="loss-svg" class="loss-svg" viewBox="0 0 800 260" aria-label="ロス推移チャート"></svg>
+        </div>
+
+        <details class="loss-guide-all">
+          <summary>全 9 ロス指標（disc 含む）＋学習率の目安レンジ一覧（ロスは低いほど良い &darr;）</summary>
+          <div class="loss-guide-all-grid" id="loss-guide-all-grid"></div>
+        </details>
+      </section>
+
+      <!-- 3. 世代別ベンチマーク＆スコア比較 -->
+      <section class="panel" aria-labelledby="sec-bench-title">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 id="sec-bench-title">世代別ベンチマーク・スコア比較</h2>
+            <span class="panel-meta">RTF &le; 0.35 / SQNR &ge; 40 dB / RW Unpaired 中間 55%・最終 80%</span>
+          </div>
+          <div class="metric-tabs" id="bench-chart-tabs" role="tablist" aria-label="棒グラフ指標選択">
+            <button type="button" class="tab-btn active" data-bench-metric="stress10_clean_stem" role="tab" aria-selected="true" tabindex="0">Stress-10 (clean)</button>
+            <button type="button" class="tab-btn" data-bench-metric="stress10_v62_neutral" role="tab" aria-selected="false" tabindex="-1">Stress-10 (neutral)</button>
+            <button type="button" class="tab-btn" data-bench-metric="rw_all" role="tab" aria-selected="false" tabindex="-1">RW28 All</button>
+            <button type="button" class="tab-btn" data-bench-metric="rw_unpaired" role="tab" aria-selected="false" tabindex="-1">RW Unpaired</button>
+            <button type="button" class="tab-btn" data-bench-metric="rtf_bwe_active" role="tab" aria-selected="false" tabindex="-1">1T RTF (BWE)</button>
+            <button type="button" class="tab-btn" data-bench-metric="sqnr_db" role="tab" aria-selected="false" tabindex="-1">SQNR (dB)</button>
+          </div>
+        </div>
+
+        <!-- 横棒グラフ -->
+        <div id="bench-bar-chart" class="bar-chart-list" aria-live="polite"></div>
+
+        <!-- 詳細比較テーブル -->
+        <div class="table-scroll">
+          <table class="data-table" id="bench-table">
+            <thead>
+              <tr>
+                <th>モデル</th>
+                <th>状態</th>
+                <th class="num">S10 clean</th>
+                <th class="num">S10 neutral</th>
+                <th class="num">S10 Veto</th>
+                <th class="num">RW Veto</th>
+                <th class="num">RW Paired</th>
+                <th class="num">RW Unpaired</th>
+                <th class="num">RW All</th>
+                <th class="num">RTF FB</th>
+                <th class="num">RTF BWE</th>
+                <th class="num">SQNR</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3.5 シナリオ別スコア比較（6軸詳細展開） -->
+      <section class="panel" aria-labelledby="sec-scenario-title">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 id="sec-scenario-title">シナリオ別スコア比較</h2>
+            <span class="panel-meta" id="scenario-meta">行をタップで 6 軸詳細を展開</span>
+          </div>
+          <div class="metric-tabs" id="scenario-suite-tabs" role="tablist" aria-label="評価スイート選択">
+            <button type="button" class="tab-btn active" data-suite-key="stress10_clean_stem" role="tab" aria-selected="true" tabindex="0">Stress-10 (clean)</button>
+            <button type="button" class="tab-btn" data-suite-key="stress10_v62_neutral" role="tab" aria-selected="false" tabindex="-1">Stress-10 (neutral)</button>
+            <button type="button" class="tab-btn" data-suite-key="realworld28_clean_stem" role="tab" aria-selected="false" tabindex="-1">Real-World 28</button>
+          </div>
+        </div>
+
+        <div id="scenario-compare-bar" class="scenario-compare-bar">
+          <label class="select-wrap">
+            <span class="select-label">基準</span>
+            <select id="scenario-base-select" class="dark-select" aria-label="基準モデル"></select>
+          </label>
+          <span class="compare-arrow" aria-hidden="true">&rarr;</span>
+          <label class="select-wrap">
+            <span class="select-label">比較</span>
+            <select id="scenario-target-select" class="dark-select" aria-label="比較モデル"></select>
+          </label>
+          <button type="button" id="btn-toggle-all-cols" class="seg-btn col-mode-btn" aria-pressed="false">注目列表示（全モデル展開）</button>
+          <span class="panel-meta scenario-legend">赤丸 = Veto 発火</span>
+        </div>
+
+        <div id="veto-diag-panel" class="veto-diag-panel" aria-live="polite"></div>
+
+        <div class="table-scroll">
+          <table class="data-table scenario-table" id="scenario-table">
+            <thead id="scenario-thead"></thead>
+            <tbody id="scenario-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. ロードマップ＆監査・コミット -->
+      <div class="two-col-grid">
+        <section class="panel" aria-labelledby="sec-roadmap-title">
+          <div class="panel-header">
+            <h2 id="sec-roadmap-title">バージョン管理ロードマップ</h2>
+            <span class="panel-meta">v6.4 &rarr; v8.3</span>
+          </div>
+          <div id="roadmap-list" class="roadmap-list"></div>
+        </section>
+
+        <div class="stack-col">
+          <section class="panel" aria-labelledby="sec-audit-title">
+            <div class="panel-header">
+              <h2 id="sec-audit-title">監査・回帰修正履歴</h2>
+              <span class="panel-meta">P0/P1 &amp; DSP</span>
+            </div>
+            <ul id="audit-list" class="audit-list"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="sec-commits-title">
+            <div class="panel-header">
+              <h2 id="sec-commits-title">最新コミット</h2>
+              <span class="panel-meta mono" id="commits-count">--</span>
+            </div>
+            <ul id="commits-list" class="commits-list"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>ClearVoice Studio Research Dashboard</span>
+      <span>静的ファイル完結（GitHub Pages / ローカル LAN 両対応）</span>
+    </footer>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
