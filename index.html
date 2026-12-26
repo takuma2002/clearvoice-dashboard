@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101216" />
+  <title>ClearVoice Studio — 研究・ベンチマーク総合ポータル</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ヘッダー -->
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand-area">
+          <div class="brand-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <h1>ClearVoice Studio</h1>
+            <span class="pill pill-accent" id="mission-phase-badge">v15-C 完走 → v16 開発中</span>
+          </div>
+          <p class="mission-goal" id="mission-goal">
+            どんなマイクや部屋でも、本人の声を保ったまま低遅延・低負荷でノイマン級の自然な録音音質へ
+          </p>
+        </div>
+
+        <div class="header-controls">
+          <div class="updated-box">
+            <span class="meta-label">最終更新</span>
+            <time id="generated-at" class="mono">--</time>
+          </div>
+          <div class="reload-group" role="group" aria-label="自動更新間隔">
+            <button type="button" class="seg-btn" data-refresh-sec="60" aria-pressed="false">60秒</button>
+            <button type="button" class="seg-btn active" data-refresh-sec="0" aria-pressed="true">手動</button>
+          </div>
+          <button type="button" id="btn-refresh" class="btn-outline">再読込</button>
+        </div>
+      </div>
+
+      <div class="constraints-bar" id="constraints-bar" aria-label="実行条件と計算資源"></div>
+    </header>
+
+    <!-- スティッキー・ビュー切替ナビ（スマホ横スクロール対応） -->
+    <nav class="view-nav" id="view-nav" aria-label="表示切替">
+      <div class="view-nav-inner" role="tablist" aria-label="ページビュー">
+        <button type="button" class="view-tab active" data-view="all" role="tab" aria-selected="true">すべて</button>
+        <button type="button" class="view-tab" data-view="listen" role="tab" aria-selected="false">試聴スタジオ</button>
+        <button type="button" class="view-tab" data-view="ranking" role="tab" aria-selected="false">ランキング <span class="tab-count mono" id="nav-lb-count">29</span></button>
+        <button type="button" class="view-tab" data-view="research" role="tab" aria-selected="false">v16・研究</button>
+        <button type="button" class="view-tab" data-view="charts" role="tab" aria-selected="false">チャート・履歴</button>
+      </div>
+    </nav>
+
+    <div id="error-banner" class="alert-banner hidden" role="alert"></div>
+
+    <!-- KPI サマリー（王者比較） -->
+    <section class="kpi-strip" id="kpi-strip" aria-label="主要指標サマリー" data-views="all research"></section>
+
+    <!-- 進行中タスク & ETA -->
+    <section class="panel eta-panel hidden" id="sec-live-eta" aria-labelledby="title-live-eta" data-views="all research">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <h2 id="title-live-eta">進行中の作業と完了見込み（JST）</h2>
+          <span class="panel-sub" id="live-eta-sub">ライブ稼働状況</span>
+        </div>
+        <span class="pill pill-accent mono" id="live-eta-badge">LIVE ETA</span>
+      </div>
+      <div id="gate-r0-banner"></div>
+      <div class="eta-grid" id="live-eta-grid"></div>
+    </section>
+
+    <main class="portal-main">
+      <!-- 試聴スタジオ -->
+      <section class="panel listening-panel" id="sec-listening" aria-labelledby="title-listening" data-views="all listen">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 id="title-listening">48 kHz ロスレス試聴スタジオ</h2>
+            <span class="panel-sub" id="listening-subtitle">再生位置を保ったままモデルを瞬時切替・A/B 比較（商用クリーン・再配布可音源）</span>
+          </div>
+          <div class="listening-mode-bar" id="listening-mode-bar">
+            <span class="pill pill-ok mono" id="listening-source-badge">公開 6 場面</span>
+            <div class="filter-tabs hidden" id="listening-pack-switch" role="tablist" aria-label="試聴パック切替">
+              <button type="button" class="tab-btn active" data-pack="public" role="tab" aria-selected="true">公開 6 場面</button>
+              <button type="button" class="tab-btn" data-pack="local54" role="tab" aria-selected="false">ローカル 54 場面</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="listening-empty" class="listening-empty-card">
+          <div class="empty-title">試聴音声パックを読み込み中、または未配置です</div>
+          <p class="empty-desc">
+            公開用 6 場面 FLAC パック（<code>audio_manifest.json</code>）が配置されるとプレイヤーが表示されます。
+          </p>
+        </div>
+
+        <div id="listening-studio" class="listening-studio hidden">
+          <!-- ローカル 54 場面フィルタ -->
+          <div id="listening-local-filter" class="listening-local-filter hidden">
+            <input type="search" id="listening-scene-search" class="search-input" placeholder="場面ID・カテゴリで検索（例: room_5, mic）" aria-label="場面検索" />
+            <div class="filter-tabs scroll-tabs" id="listening-cat-tabs" role="tablist" aria-label="場面カテゴリフィルタ"></div>
+          </div>
+
+          <!-- 1) シチュエーション選択 -->
+          <div class="sub-block">
+            <div class="sub-label">場面を選択</div>
+            <div class="listening-scene-tabs" id="listening-scene-tabs" role="tablist" aria-label="試聴シチュエーション"></div>
+            <div class="listening-scene-meta" id="listening-scene-meta"></div>
+          </div>
+
+          <!-- 2) 同期トランスポート & A/B 比較 -->
+          <div class="listening-transport" id="listening-transport">
+            <div class="transport-row-main">
+              <div class="transport-controls">
+                <button type="button" id="btn-audio-play" class="btn-play-main" aria-label="再生または一時停止">再生</button>
+                <button type="button" id="btn-audio-restart" class="btn-subtle" aria-label="先頭へ戻る">先頭</button>
+                <button type="button" id="btn-audio-loop" class="btn-subtle active" aria-pressed="true" aria-label="ループ再生">ループ</button>
+              </div>
+
+              <div class="transport-seek-wrap">
+                <span class="mono time-readout" id="audio-time-cur">0:00.0</span>
+                <input type="range" id="audio-seek" class="audio-seek" min="0" max="1000" value="0" step="1" aria-label="再生位置シーク" />
+                <span class="mono time-readout" id="audio-time-dur">0:00.0</span>
+              </div>
+
+              <div class="transport-vol-wrap">
+                <span class="meta-label">音量</span>
+                <input type="range" id="audio-volume" class="audio-volume" min="0" max="1" value="0.9" step="0.02" aria-label="音量" />
+              </div>
+            </div>
+
+            <div class="transport-row-ab">
+              <div class="now-playing-info" id="listening-now-playing">
+                <span class="pill pill-accent">再生中モデル</span>
+                <strong id="np-model-name">--</strong>
+                <span class="mono np-stats" id="np-model-stats"></span>
+              </div>
+              <div class="ab-controls">
+                <button type="button" id="btn-set-a" class="btn-ab-set">Aにセット</button>
+                <button type="button" id="btn-ab-toggle" class="btn-ab-toggle">A ⇄ B 切替</button>
+                <button type="button" id="btn-set-b" class="btn-ab-set">Bにセット</button>
+                <span class="ab-summary mono" id="ab-slot-summary">A: -- / B: --</span>
+              </div>
+            </div>
+
+            <!-- ワンタップ A/B 比較プリセット -->
+            <div class="ab-presets-row" id="ab-presets-row" aria-label="おすすめ比較プリセット"></div>
+          </div>
+
+          <!-- 3) モデル世代フィルタ & モデル切替グリッド -->
+          <div class="sub-block">
+            <div class="model-filter-bar">
+              <span class="sub-label">モデルを選択</span>
+              <div class="filter-tabs scroll-tabs" id="listening-model-filter" role="tablist" aria-label="試聴モデル絞り込み">
+                <button type="button" class="tab-btn active" data-mfilter="featured" role="tab" aria-selected="true">注目 7</button>
+                <button type="button" class="tab-btn" data-mfilter="all" role="tab" aria-selected="false">すべて</button>
+                <button type="button" class="tab-btn" data-mfilter="v15" role="tab" aria-selected="false">v15</button>
+                <button type="button" class="tab-btn" data-mfilter="v14" role="tab" aria-selected="false">v14</button>
+                <button type="button" class="tab-btn" data-mfilter="legacy" role="tab" aria-selected="false">v13 以前</button>
+                <button type="button" class="tab-btn" data-mfilter="sota" role="tab" aria-selected="false">公開 SOTA</button>
+              </div>
+            </div>
+            <div class="listening-model-groups" id="listening-model-groups"></div>
+          </div>
+
+          <!-- 4) 非掲載モデル理由 -->
+          <div class="listening-excluded-note" id="listening-excluded-note"></div>
+        </div>
+      </section>
+
+      <!-- リーダーボード（PCテーブル / スマホカード自動切替） -->
+      <section class="panel" id="sec-leaderboard" aria-labelledby="title-leaderboard" data-views="all ranking">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 id="title-leaderboard">歴代モデル・公開 SOTA リーダーボード</h2>
+            <span class="panel-sub">Benchmark v5 (54場面)・NISQA・DNSMOS・CER・強弱一致・CPU 1T 速度（タップで 9 分類内訳を展開）</span>
+          </div>
+
+          <div class="lb-controls">
+            <div class="filter-tabs scroll-tabs" id="lb-filter-tabs" role="tablist" aria-label="モデル分類フィルタ">
+              <button type="button" class="tab-btn active" data-group="all" role="tab" aria-selected="true">すべて</button>
+              <button type="button" class="tab-btn" data-group="featured" role="tab" aria-selected="false">主要代表</button>
+              <button type="button" class="tab-btn" data-group="v14v15" role="tab" aria-selected="false">v14 / v15</button>
+              <button type="button" class="tab-btn" data-group="ours" role="tab" aria-selected="false">自作</button>
+              <button type="button" class="tab-btn" data-group="sota" role="tab" aria-selected="false">公開 SOTA</button>
+              <button type="button" class="tab-btn" data-group="baseline" role="tab" aria-selected="false">基準・正解</button>
+            </div>
+            <div class="lb-mode-toggle" role="group" aria-label="表示形式">
+              <button type="button" class="seg-btn" id="btn-lb-cards" data-lb-mode="cards" aria-pressed="false">カード</button>
+              <button type="button" class="seg-btn active" id="btn-lb-table" data-lb-mode="table" aria-pressed="true">表</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- スマホ向けソートバー（カード表示時） -->
+        <div class="lb-mobile-sort hidden" id="lb-mobile-sort">
+          <label for="lb-sort-select" class="meta-label">並び順</label>
+          <select id="lb-sort-select" class="sort-select" aria-label="リーダーボード並び替え">
+            <option value="v5_score:desc">v5.0（高い順）</option>
+            <option value="nisqa_54:desc">NISQA（高い順）</option>
+            <option value="dnsmos_54:desc">DNSMOS（高い順）</option>
+            <option value="wer_pct:asc">CER / WER（低い順）</option>
+            <option value="cpu_ms_mean:asc">CPU ms（速い順）</option>
+            <option value="v51_score:desc">v5.1（高い順）</option>
+          </select>
+        </div>
+
+        <!-- カードビュー（モバイル既定） -->
+        <div class="lb-cards-list hidden" id="leaderboard-cards"></div>
+
+        <!-- テーブルビュー（PC既定） -->
+        <div class="table-wrap lb-table-wrap" id="leaderboard-table-wrap">
+          <table class="data-table" id="leaderboard-table">
+            <thead>
+              <tr>
+                <th class="sortable sticky-col" data-sort="name">モデル <span class="th-sub">(世代・役割)</span></th>
+                <th class="num sortable active-sort" data-sort="v5_score" data-dir="desc">v5.0</th>
+                <th class="num sortable" data-sort="v51_score">v5.1</th>
+                <th class="num sortable" data-sort="nisqa_54">NISQA</th>
+                <th class="num sortable" data-sort="dnsmos_54">DNSMOS</th>
+                <th class="num sortable" data-sort="wer_pct">CER/WER <span class="th-sub">(低=良)</span></th>
+                <th class="num sortable" data-sort="match_24">強弱一致</th>
+                <th class="num sortable" data-sort="cpu_ms_mean">CPU ms <span class="th-sub">(平均 / p99)</span></th>
+                <th class="num">試聴</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+
+        <p class="table-footnote">
+          推定補完は行わず実測値のみ掲載しています。対象外セル（処理なし・非因果・大型非 RT 等）は理由を明記しています。全 29 モデルで内部評価指標の欠測はありません。
+        </p>
+      </section>
+
+      <!-- 世代別ブラインド聴取＆実音診断 -->
+      <section class="panel" id="sec-astra" aria-labelledby="title-astra" data-views="all research">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 id="title-astra">ブラインド聴取と実音診断（v8.2 → v15-C）</h2>
+            <span class="panel-sub" id="astra-subtitle">Clean 原音 = 100 点基準</span>
+          </div>
+          <span class="pill pill-ok">Clean = 100 点基準</span>
+        </div>
+
+        <!-- 最新焦点（v15-B vs v15-C） -->
+        <div id="listening-focus-box"></div>
+
+        <!-- 世代別推移タイムライン -->
+        <div class="listening-history-grid" id="listening-history-grid"></div>
+
+        <!-- 旧詳細（v8.2 vs v11 R4）折りたたみ -->
+        <details class="archive-details" id="astra-legacy-details">
+          <summary>過去のブラインド聴取詳細（v8.2 vs v11 R4・v13 step_01500）を開く</summary>
+          <div class="archive-details-body">
+            <div class="astra-grid" id="astra-grid"></div>
+            <ul class="note-list" id="astra-notes"></ul>
+            <div id="astra-v13-slot"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 視覚化チャート（純 SVG 4 種） -->
+      <section class="charts-section" id="sec-charts" aria-label="視覚化チャート" data-views="all charts">
+        <div class="charts-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h3>Benchmark v5.0 歴代推移</h3>
+                <span class="panel-sub">Clean = 100.0 基準（54 場面総合）</span>
+              </div>
+            </div>
+            <div class="svg-host" id="chart-v5-bars"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h3>v5.0 vs NISQA 分布</h3>
+                <span class="panel-sub">「正解への近さ」と「聞こえの綺麗さ」の両立位置</span>
+              </div>
+            </div>
+            <div class="svg-host" id="chart-v5-nisqa"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h3>CPU 1 スレッド処理時間（10 ms 枠）</h3>
+                <span class="panel-sub">目標 3.5 ms (RTF 0.35) と v15 / v16 実測・設計</span>
+              </div>
+            </div>
+            <div class="svg-host" id="chart-rtf-budget"></div>
+            <div class="macs-breakdown" id="macs-breakdown"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div class="panel-title-group">
+                <h3>Grafting 上限診断（v12 難関 24 場面）</h3>
+                <span class="panel-sub">一部だけを正解へ置換したときの NISQA 伸び幅</span>
+              </div>
+            </div>
+            <div class="svg-host" id="chart-grafting"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3つの壁と反証済み仮説 -->
+      <section class="panel" id="sec-diagnosis" aria-labelledby="title-diagnosis" data-views="all research">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 id="title-diagnosis">3 つの壁の現在地と反証済み仮説</h2>
+            <span class="panel-sub">2026-12-26 までの実測・0-CU 反証で確定した到達点と、再試行しないアプローチ</span>
+          </div>
+        </div>
+
+        <div class="walls-grid" id="walls-grid"></div>
+
+        <div class="refuted-block">
+          <h3 class="sub-heading">反証・0-CU 中止・見送り済みの仮説（10 件）</h3>
+          <div class="refuted-list" id="refuted-list"></div>
+        </div>
+
+        <details class="archive-details">
+          <summary>評価基盤刷新メモ（Benchmark v4.1 逆転欠陥の解消）を開く</summary>
+          <div class="archive-details-body">
+            <div id="eval-upgrade-card"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 世代進化マップ & v16 アーキテクチャ -->
+      <section class="panel" id="sec-wave1" aria-labelledby="title-wave1" data-views="all research">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 id="title-wave1">世代進化マップと v16 次世代設計</h2>
+            <span class="panel-sub">v11 R4 から v15-C（NISQA 3.60）を経て、ピッチ同期倍音コム＆超教師蒸留の v16 へ</span>
+          </div>
+        </div>
+
+        <div class="gen-timeline" id="gen-timeline"></div>
+        <div class="pillars-grid" id="v16-pillars-grid"></div>
+
+        <details class="archive-details">
+          <summary>過去の設計・監査アーカイブ（v13 Wave 1〜3・0-CU 実証・初期監査）を開く</summary>
+          <div class="archive-details-body">
+            <div class="wave1-badges" id="wave1-badges" style="margin-block-end:12px"></div>
+            <div class="wave2-g0-box" id="wave2-g0-box"></div>
+            <div class="wave1-theory-box" id="wave1-theory-box"></div>
+            <div class="wave1-audit-box" id="wave1-audit-box"></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 研究進行トラッカー & コミット履歴 -->
+      <section class="panel" id="sec-tracker" aria-labelledby="title-tracker" data-views="all charts research">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 id="title-tracker">研究進行トラッカー &amp; コミット履歴</h2>
+            <span class="panel-sub" id="tracker-summary-sub">全 Wave の完了・進行状況</span>
+          </div>
+          <div class="filter-tabs scroll-tabs" id="wave-filter-tabs" role="tablist" aria-label="Wave フィルタ"></div>
+        </div>
+
+        <div class="tracker-grid" id="tracker-grid"></div>
+
+        <div class="commits-card">
+          <h3>直近のコミット</h3>
+          <ul class="commits-list" id="commits-list"></ul>
+        </div>
+
+        <details class="archive-details">
+          <summary>保守・更新コマンド手順を開く</summary>
+          <div class="archive-details-body">
+            <ol class="ops-steps">
+              <li><code>docs/dashboard/status.json</code> を更新</li>
+              <li>監査付き確認: <code>python -B -X utf8 -m ml.dashboard.publish_gh_pages --no-fetch-colab --once --dry-run</code></li>
+              <li>公開: <code>python -B -X utf8 -m ml.dashboard.publish_gh_pages --no-fetch-colab --once</code></li>
+            </ol>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>ClearVoice Studio Research Portal v3.0</span>
+      <span>外部ライブラリ非依存・純 HTML/CSS/SVG（GitHub Pages 公開版）</span>
+    </footer>
+  </div>
+
+  <!-- スティッキー下部ミニプレイヤー（スクロール中・スマホ試聴用） -->
+  <div class="mini-dock hidden" id="mini-dock" role="region" aria-label="ミニ再生バー">
+    <div class="mini-dock-progress">
+      <div class="mini-dock-progress-fill" id="mini-dock-fill"></div>
+    </div>
+    <div class="mini-dock-row">
+      <button type="button" id="dock-btn-play" class="dock-btn-play" aria-label="再生または一時停止">再生</button>
+      <div class="mini-dock-meta">
+        <span class="mini-dock-model" id="dock-model-name">--</span>
+        <span class="mini-dock-scene mono" id="dock-scene-time">--</span>
+      </div>
+      <button type="button" id="dock-btn-ab" class="dock-btn-ab" aria-label="AとBを瞬時切替">A ⇄ B</button>
+    </div>
+  </div>
+
+  <!-- 共通ツールチップ -->
+  <div id="svg-tooltip" class="svg-tooltip hidden" role="tooltip"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

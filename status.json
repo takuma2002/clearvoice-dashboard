@@ -1,0 +1,3005 @@
+{
+  "schema_version": "2.0",
+  "project": "ClearVoice Studio",
+  "generated_at": "2026-12-26T22:01:31+09:00",
+  "generated_at_display": "2026-12-26 22:01:31 JST",
+  "mission": {
+    "goal": "どんなマイクや部屋でも、本人の声を保ったまま低遅延・低負荷でノイマン級の自然な録音音質へ",
+    "phase_badge": "★ v16.0 最終確定＆174 FLAC公開！(全指標欠測ゼロ・Astra 80.94・43.87µs/hop) ・ v16.1 0-CU棄却 → 本命 Phase 2: v17.0 (測地線＋2次PLL) へ直行！",
+    "constraints": {
+      "sample_rate": "48 kHz",
+      "runtime": "CPU 1スレッド INT8",
+      "max_rtf": 0.35,
+      "max_hop_ms": 3.5,
+      "license": "商用クリーン (CC0 / CC BY / MIT 等)",
+      "colab_cu_balance": 1385.15,
+      "colab_active_vm": 0
+    }
+  },
+  "v5_categories": [
+    {
+      "key": "keyboard",
+      "label": "打鍵"
+    },
+    {
+      "key": "steady",
+      "label": "定常雑音"
+    },
+    {
+      "key": "music",
+      "label": "音楽・BGM"
+    },
+    {
+      "key": "sudden",
+      "label": "突発音"
+    },
+    {
+      "key": "room",
+      "label": "残響"
+    },
+    {
+      "key": "room_noise",
+      "label": "残響＋雑音"
+    },
+    {
+      "key": "quiet",
+      "label": "静かな声"
+    },
+    {
+      "key": "microphone",
+      "label": "マイク癖"
+    },
+    {
+      "key": "clean",
+      "label": "雑音なし"
+    }
+  ],
+  "leaderboard": [
+    {
+      "id": "input",
+      "name": "未処理（マイク入力そのまま）",
+      "short_name": "未処理",
+      "code_name": "input",
+      "group": "baseline",
+      "tag": "基準",
+      "status": "baseline",
+      "v5_score": 51.3,
+      "v51_score": 48.4,
+      "v5_parts": {
+        "voice": 85.9,
+        "noise": 35.6,
+        "tone": 52.5,
+        "natural": 61.8
+      },
+      "v5_categories": {
+        "keyboard": 37.2,
+        "steady": 30.3,
+        "music": 47.3,
+        "sudden": 38.8,
+        "room": 64.8,
+        "room_noise": 36.1,
+        "quiet": 45.3,
+        "microphone": 62.3,
+        "clean": 100.0
+      },
+      "nisqa_54": 2.39,
+      "dnsmos_54": 2.25,
+      "wer_pct": 9.7,
+      "nisqa_24": 2.04,
+      "dnsmos_24": 2.03,
+      "wer_24_pct": 13.4,
+      "match_24": 0.529,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "処理なし",
+      "missing_reason": {
+        "cpu": "処理なし"
+      },
+      "note": "評価用54場面の未処理入力。雑音なしは100.0点（public.json 同一54場面ラン実測）。"
+    },
+    {
+      "id": "v54_default",
+      "name": "v5.4 製品版（旧世代ベスト・息保持重視）",
+      "short_name": "v5.4 製品版",
+      "code_name": "v54_default",
+      "group": "ours",
+      "tag": "旧世代",
+      "status": "archive",
+      "v5_score": 62.0,
+      "v51_score": 55.8,
+      "v5_parts": {
+        "voice": 74.7,
+        "noise": 50.5,
+        "tone": 63.6,
+        "natural": 74.2
+      },
+      "v5_categories": {
+        "keyboard": 51.7,
+        "steady": 51.0,
+        "music": 69.9,
+        "sudden": 57.0,
+        "room": 72.8,
+        "room_noise": 51.3,
+        "quiet": 56.8,
+        "microphone": 64.3,
+        "clean": 83.3
+      },
+      "nisqa_54": 2.81,
+      "dnsmos_54": 2.73,
+      "wer_pct": 10.8,
+      "nisqa_24": 2.55,
+      "dnsmos_24": 2.65,
+      "wer_24_pct": 17.1,
+      "match_24": 0.638,
+      "cpu_ms_mean": 2.8,
+      "cpu_ms_p99": 6.05,
+      "cpu_note": "ORT 1.23.2 CPU 1T (intra=1, inter=1, ORT_ENABLE_ALL), FP32, warmup 100 + 600 hop @ 48kHz/10ms",
+      "missing_reason": {},
+      "note": "旧世代ベスト基準。息保持は高いが雑音・残響除去は限定的（FP32 600 hop 実測補完済）。"
+    },
+    {
+      "id": "v62",
+      "name": "v6.2 製品版（中期ノイズ抑制強化）",
+      "short_name": "v6.2 製品版",
+      "code_name": "v62",
+      "group": "ours",
+      "tag": "中期世代",
+      "status": "archive",
+      "v5_score": 56.7,
+      "v51_score": 50.3,
+      "v5_parts": {
+        "voice": 63.0,
+        "noise": 52.1,
+        "tone": 55.9,
+        "natural": 63.8
+      },
+      "v5_categories": {
+        "keyboard": 48.7,
+        "steady": 46.0,
+        "music": 57.8,
+        "sudden": 50.5,
+        "room": 65.9,
+        "room_noise": 44.6,
+        "quiet": 48.0,
+        "microphone": 68.0,
+        "clean": 80.4
+      },
+      "nisqa_54": 2.83,
+      "dnsmos_54": 2.51,
+      "wer_pct": 15.8,
+      "nisqa_24": 2.71,
+      "dnsmos_24": 2.36,
+      "wer_24_pct": 25.0,
+      "match_24": 0.551,
+      "cpu_ms_mean": 5.34,
+      "cpu_ms_p99": 16.28,
+      "cpu_note": "ORT 1.23.2 CPU 1T (intra=1, inter=1, ORT_ENABLE_ALL), INT8 (QAT+SQ 動的量子化), warmup 100 + 600 hop @ 48kHz/10ms",
+      "missing_reason": {},
+      "note": "中期世代のノイズ抑制強化モデル。v5.0/v5.1/強弱一致/CPU 1T 実測補完済、Phase B 実測補完済（NISQA/DNSMOS/CER 全指標完備）。"
+    },
+    {
+      "id": "v82",
+      "name": "v8.2 旧主力（自然さ重視・聴取基準）",
+      "short_name": "v8.2 旧主力",
+      "code_name": "v82",
+      "group": "ours",
+      "tag": "旧主力",
+      "status": "archive",
+      "v5_score": 64.5,
+      "v51_score": 57.0,
+      "v5_parts": {
+        "voice": 65.8,
+        "noise": 63.1,
+        "tone": 58.7,
+        "natural": 77.4
+      },
+      "v5_categories": {
+        "keyboard": 61.2,
+        "steady": 57.3,
+        "music": 70.8,
+        "sudden": 59.9,
+        "room": 71.9,
+        "room_noise": 51.0,
+        "quiet": 57.0,
+        "microphone": 68.7,
+        "clean": 82.2
+      },
+      "nisqa_54": 3.42,
+      "dnsmos_54": 2.85,
+      "wer_pct": 9.5,
+      "nisqa_24": 3.29,
+      "dnsmos_24": 2.83,
+      "wer_24_pct": 11.9,
+      "match_24": 0.653,
+      "cpu_ms_mean": 3.13,
+      "cpu_ms_p99": 5.33,
+      "cpu_note": "ORT 1.23.2 CPU 1T (intra=1, inter=1, ORT_ENABLE_ALL), INT8 (動的混合量子化), warmup 100 + 600 hop @ 48kHz/10ms",
+      "missing_reason": {},
+      "note": "Astra 6.3 匿名聴取の旧比較基準（総合 81.35 / 自然さ 83.33）。INT8 CPU 1T 実測補完済、Phase B 実測補完済（NISQA/DNSMOS/CER 全指標完備）。"
+    },
+    {
+      "id": "global9",
+      "name": "v9 Global9（48kHz Schema-B 初代基盤）",
+      "short_name": "v9 Global9",
+      "code_name": "global9",
+      "group": "ours",
+      "tag": "48kHz初代",
+      "status": "archive",
+      "v5_score": 62.8,
+      "v51_score": 56.7,
+      "v5_parts": {
+        "voice": 73.5,
+        "noise": 52.5,
+        "tone": 63.8,
+        "natural": 75.5
+      },
+      "v5_categories": {
+        "keyboard": 54.0,
+        "steady": 53.7,
+        "music": 71.0,
+        "sudden": 58.9,
+        "room": 73.2,
+        "room_noise": 52.2,
+        "quiet": 57.0,
+        "microphone": 62.7,
+        "clean": 82.6
+      },
+      "nisqa_54": 2.82,
+      "dnsmos_54": 2.78,
+      "wer_pct": 10.4,
+      "nisqa_24": 2.53,
+      "dnsmos_24": 2.76,
+      "wer_24_pct": 14.8,
+      "match_24": 0.646,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "対象ONNX未収録",
+      "missing_reason": {
+        "cpu": "未計測"
+      },
+      "note": "48 kHz 3-Stem Schema-B 構成の初代基盤モデル。v5.0/v5.1/強弱一致 実測補完済。"
+    },
+    {
+      "id": "restore1200",
+      "name": "v11 R4（声の厚み復元・高速INT8基盤）",
+      "short_name": "v11 R4",
+      "code_name": "restore 1,200",
+      "group": "ours",
+      "tag": "高速INT8基盤",
+      "status": "candidate",
+      "v5_score": 68.1,
+      "v51_score": 61.8,
+      "v5_parts": {
+        "voice": 72.9,
+        "noise": 64.0,
+        "tone": 64.8,
+        "natural": 78.6
+      },
+      "v5_categories": {
+        "keyboard": 65.3,
+        "steady": 60.5,
+        "music": 74.7,
+        "sudden": 67.7,
+        "room": 72.2,
+        "room_noise": 58.3,
+        "quiet": 64.8,
+        "microphone": 68.0,
+        "clean": 81.9
+      },
+      "nisqa_54": 3.2,
+      "dnsmos_54": 2.86,
+      "wer_pct": 9.1,
+      "nisqa_24": 3.02,
+      "dnsmos_24": 2.86,
+      "wer_24_pct": 14.4,
+      "match_24": 0.687,
+      "cpu_ms_mean": 1.71,
+      "cpu_ms_p99": 2.07,
+      "cpu_note": "FastBiGRUInt8 (AVX-512 VNNI): 1.705ms / p99 2.066ms (RTF 0.171, 7.71MB, SQNR 53.58dB) | AVX2 FP32: 2.383ms | 現行 1,165ノード: 3.120ms (p99 3.902ms)",
+      "missing_reason": {},
+      "note": "Astra 6.3 聴取で v8.2 比 総合+5.94 / 自然さ+6.98。FastBiGRUInt8 で 1.705 ms 達成（24場面値も public.json 同一ランで回収済）。"
+    },
+    {
+      "id": "s1_b12000",
+      "name": "v12 基礎モデル（雑音3,621種 大規模学習）",
+      "short_name": "v12 基礎",
+      "code_name": "s1_b12000",
+      "group": "ours",
+      "tag": "雑音3,621種",
+      "status": "research",
+      "v5_score": 73.1,
+      "v51_score": 64.1,
+      "v5_parts": {
+        "voice": 69.8,
+        "noise": 79.4,
+        "tone": 68.3,
+        "natural": 80.6
+      },
+      "v5_categories": {
+        "keyboard": 74.8,
+        "steady": 71.0,
+        "music": 80.4,
+        "sudden": 75.1,
+        "room": 74.3,
+        "room_noise": 62.9,
+        "quiet": 66.9,
+        "microphone": 69.3,
+        "clean": 83.5
+      },
+      "nisqa_54": 3.15,
+      "dnsmos_54": 2.9,
+      "wer_pct": 8.0,
+      "nisqa_24": 2.86,
+      "dnsmos_24": 2.9,
+      "wer_24_pct": 12.3,
+      "match_24": 0.692,
+      "cpu_ms_mean": 3.51,
+      "cpu_ms_p99": 4.12,
+      "cpu_note": "R4 BWE-off と同一構造（実測 3.51ms / p99 4.12ms）",
+      "missing_reason": {},
+      "note": "実録雑音3,621件＋BWE停止の仕上げ前重み。24場面 WER は public.json 同一54場面ラン値 (12.3%) へ統一（参考: 別ラン graft_report は 12.8%）。"
+    },
+    {
+      "id": "follow_breath",
+      "name": "v12 ブレス保護版（小声・息継ぎ維持）",
+      "short_name": "v12 ブレス保護",
+      "code_name": "follow_breath",
+      "group": "ours",
+      "tag": "v12基準",
+      "status": "research",
+      "v5_score": 74.5,
+      "v51_score": 66.1,
+      "v5_parts": {
+        "voice": 72.7,
+        "noise": 78.0,
+        "tone": 70.1,
+        "natural": 81.3
+      },
+      "v5_categories": {
+        "keyboard": 74.7,
+        "steady": 71.6,
+        "music": 80.3,
+        "sudden": 75.6,
+        "room": 73.9,
+        "room_noise": 62.3,
+        "quiet": 69.9,
+        "microphone": 69.0,
+        "clean": 93.0
+      },
+      "nisqa_54": 3.13,
+      "dnsmos_54": 2.89,
+      "wer_pct": 8.5,
+      "nisqa_24": 2.85,
+      "dnsmos_24": 2.89,
+      "wer_24_pct": 13.8,
+      "match_24": 0.692,
+      "cpu_ms_mean": 1.7,
+      "cpu_ms_p99": 1.87,
+      "cpu_note": "FastBiGRUInt8 (AVX-512 VNNI): 1.696ms / p99 1.867ms (RTF 0.170, SQNR 49.35dB) | 純ONNX 999ノード: 2.916ms (p99 3.412ms)",
+      "missing_reason": {},
+      "note": "話し声＋息/笑い連結学習で息 0.02 dB / 笑い 1.20 dB を維持。v13 Stage-1B の出発点 (B_base)。"
+    },
+    {
+      "id": "shape_small",
+      "name": "v12 第2段・軽量整形（0.88M・不採用）",
+      "short_name": "v12 整形(小)",
+      "code_name": "shape_small",
+      "group": "ours",
+      "tag": "第2段・不採用",
+      "status": "rejected",
+      "v5_score": 74.1,
+      "v51_score": 66.8,
+      "v5_parts": {
+        "voice": 74.8,
+        "noise": 74.7,
+        "tone": 69.6,
+        "natural": 81.0
+      },
+      "v5_categories": {
+        "keyboard": 73.2,
+        "steady": 70.4,
+        "music": 79.9,
+        "sudden": 74.7,
+        "room": 74.4,
+        "room_noise": 62.2,
+        "quiet": 70.2,
+        "microphone": 69.0,
+        "clean": 92.8
+      },
+      "nisqa_54": 3.15,
+      "dnsmos_54": 2.89,
+      "wer_pct": 8.5,
+      "nisqa_24": 2.88,
+      "dnsmos_24": 2.88,
+      "wer_24_pct": 12.7,
+      "match_24": 0.689,
+      "cpu_ms_mean": 3.86,
+      "cpu_ms_p99": null,
+      "cpu_note": "第1段 3.51ms + shape_small 0.35ms (単体p99 0.42ms)",
+      "missing_reason": {},
+      "note": "製品サイズ第2段。NISQA +0.031 で不合格（20261224_shape_scores から dnsmos_54=2.89 を回収補完済）。"
+    },
+    {
+      "id": "shape_large",
+      "name": "v12 第2段・大型整形（7.67M・不採用）",
+      "short_name": "v12 整形(大)",
+      "code_name": "shape_large",
+      "group": "ours",
+      "tag": "第2段・不採用",
+      "status": "rejected",
+      "v5_score": 74.6,
+      "v51_score": 67.3,
+      "v5_parts": {
+        "voice": 75.1,
+        "noise": 75.5,
+        "tone": 70.3,
+        "natural": 80.9
+      },
+      "v5_categories": {
+        "keyboard": 74.0,
+        "steady": 70.7,
+        "music": 80.6,
+        "sudden": 75.2,
+        "room": 74.0,
+        "room_noise": 63.1,
+        "quiet": 71.6,
+        "microphone": 69.0,
+        "clean": 92.7
+      },
+      "nisqa_54": 3.15,
+      "dnsmos_54": 2.92,
+      "wer_pct": 8.7,
+      "nisqa_24": 2.91,
+      "dnsmos_24": 2.94,
+      "wer_24_pct": 13.5,
+      "match_24": 0.695,
+      "cpu_ms_mean": 7.5,
+      "cpu_ms_p99": null,
+      "cpu_note": "第1段 3.51ms + shape_large 3.99ms",
+      "missing_reason": {},
+      "note": "約9倍サイズ第2段。NISQA +0.056 で不合格（dnsmos_54=2.92 回収補完済）。モデル規模不足説を棄却。"
+    },
+    {
+      "id": "shape_future",
+      "name": "v12 第2段・先読み上限（非因果研究用）",
+      "short_name": "v12 先読み上限",
+      "code_name": "shape_future",
+      "group": "ours",
+      "tag": "非因果研究用",
+      "status": "rejected",
+      "v5_score": 75.1,
+      "v51_score": 68.0,
+      "v5_parts": {
+        "voice": 75.3,
+        "noise": 76.2,
+        "tone": 71.1,
+        "natural": 81.2
+      },
+      "v5_categories": {
+        "keyboard": 74.3,
+        "steady": 71.6,
+        "music": 80.6,
+        "sudden": 75.7,
+        "room": 74.7,
+        "room_noise": 64.2,
+        "quiet": 72.6,
+        "microphone": 68.7,
+        "clean": 93.4
+      },
+      "nisqa_54": 3.17,
+      "dnsmos_54": 2.92,
+      "wer_pct": 7.9,
+      "nisqa_24": 2.95,
+      "dnsmos_24": 2.94,
+      "wer_24_pct": 12.5,
+      "match_24": 0.697,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "非因果（研究用・先読み無限）",
+      "missing_reason": {
+        "cpu": "非因果（研究用）"
+      },
+      "note": "非因果研究用上限。v5.0 75.1 だが NISQA +0.092 で不合格（dnsmos_54=2.92 回収補完済）。"
+    },
+    {
+      "id": "v13_b_reg_w1000_1500",
+      "name": "v13 Wave 3 対照（低域強化のみ・GANなし）",
+      "short_name": "v13 対照(回帰)",
+      "code_name": "B_reg_W1000_1500",
+      "group": "ours",
+      "tag": "Wave3対照",
+      "status": "research",
+      "v5_score": 74.5,
+      "v51_score": 65.7,
+      "v5_parts": {
+        "voice": 71.9,
+        "noise": 79.1,
+        "tone": 69.8,
+        "natural": 81.3
+      },
+      "v5_categories": {
+        "keyboard": 74.8,
+        "steady": 71.8,
+        "music": 80.0,
+        "sudden": 75.5,
+        "room": 73.8,
+        "room_noise": 62.6,
+        "quiet": 70.0,
+        "microphone": 69.0,
+        "clean": 92.7
+      },
+      "nisqa_54": 3.17,
+      "dnsmos_54": 2.91,
+      "wer_pct": 7.7,
+      "nisqa_24": 2.89,
+      "dnsmos_24": 2.91,
+      "wer_24_pct": 11.6,
+      "match_24": 0.689,
+      "cpu_ms_mean": 1.82,
+      "cpu_ms_p99": 2.27,
+      "cpu_note": "追加推論遅延 0.00 ms（FastGRU v2 dfp_8.50MB 同一構造）",
+      "missing_reason": {},
+      "note": "Wave 3 提案B の回帰単独対照（W_(1000,1500]）。NISQA 3.1694 / 2.8852、頑健 CER 48場面 7.13% / 24場面 10.67%。"
+    },
+    {
+      "id": "v13_b_gan_w1000_1500",
+      "name": "v13 Wave 3 主力（反崩壊GAN・声の艶強化）",
+      "short_name": "v13 GAN主力",
+      "code_name": "B_gan_W1000_1500",
+      "group": "ours",
+      "tag": "Wave 3 主力",
+      "status": "candidate",
+      "v5_score": 74.7,
+      "v51_score": 66.0,
+      "v5_parts": {
+        "voice": 72.7,
+        "noise": 78.5,
+        "tone": 70.7,
+        "natural": 81.1
+      },
+      "v5_categories": {
+        "keyboard": 75.4,
+        "steady": 72.2,
+        "music": 79.9,
+        "sudden": 76.2,
+        "room": 73.7,
+        "room_noise": 62.9,
+        "quiet": 70.3,
+        "microphone": 69.0,
+        "clean": 92.8
+      },
+      "nisqa_54": 3.38,
+      "dnsmos_54": 2.91,
+      "wer_pct": 8.2,
+      "nisqa_24": 3.18,
+      "dnsmos_24": 2.91,
+      "wer_24_pct": 13.5,
+      "match_24": 0.684,
+      "cpu_ms_mean": 1.82,
+      "cpu_ms_p99": 2.27,
+      "cpu_note": "追加推論遅延 0.00 ms（FastGRU v2 dfp_8.50MB 同一構造）",
+      "missing_reason": {},
+      "note": "Wave 3 主力（W_(1000,1500]・追加遅延 0.00 ms）。NISQA 3.3849 (+0.256) / 3.1826 (+0.330)・頑健CER 7.67% (-0.83pp) / 11.91%・v5.0 74.73。Astra 30場面は +0.00 (劣化 0/30)。"
+    },
+    {
+      "id": "v13_fullchain_native",
+      "name": "v13 フル構成（GAN主力＋純Cマイク癖＆空気感）",
+      "short_name": "v13 フル構成(純C)",
+      "code_name": "B_gan_W + MicAir C",
+      "group": "ours",
+      "tag": "v13 純C統合",
+      "status": "candidate",
+      "v5_score": 74.8,
+      "v51_score": 66.0,
+      "v5_parts": {
+        "voice": 72.8,
+        "noise": 78.5,
+        "tone": 70.8,
+        "natural": 81.0
+      },
+      "v5_categories": {
+        "keyboard": 75.4,
+        "steady": 72.2,
+        "music": 79.9,
+        "sudden": 76.2,
+        "room": 73.7,
+        "room_noise": 62.9,
+        "quiet": 70.3,
+        "microphone": 69.5,
+        "clean": 92.8
+      },
+      "nisqa_54": 3.37,
+      "dnsmos_54": 2.91,
+      "wer_pct": 7.9,
+      "nisqa_24": 3.15,
+      "dnsmos_24": 2.91,
+      "wer_24_pct": 13.0,
+      "match_24": 0.684,
+      "cpu_ms_mean": 2.21,
+      "cpu_ms_p99": 3.48,
+      "cpu_note": "監査承認済 native AVX-512 FastGRU v2 + 純C Mic/Air (OOD ON), 真の有声フル稼働 600 hop (mic_on=600/600, air_active=516/600, CPU 1T)",
+      "missing_reason": {},
+      "note": "v13 GAN主力＋純C mic_air_native.c (OODガードON)。v5.0 74.77 (マイク +0.45pt・クリーン無傷)・真の有声フル稼働 mean 2.2144 / p99 3.4789 ms <= 3.50 ms 監査正式 PASS！"
+    },
+    {
+      "id": "deepfilternet3",
+      "name": "DeepFilterNet3（外部公開リアルタイム系）",
+      "short_name": "DeepFilterNet3",
+      "code_name": "deepfilternet3",
+      "group": "sota",
+      "tag": "公開SOTA",
+      "status": "sota",
+      "v5_score": 64.0,
+      "v51_score": null,
+      "v5_parts": {
+        "voice": 50.5,
+        "noise": 80.2,
+        "tone": 65.7,
+        "natural": 72.8
+      },
+      "v5_categories": {
+        "keyboard": 68.7,
+        "steady": 62.7,
+        "music": 73.2,
+        "sudden": 65.8,
+        "room": 66.3,
+        "room_noise": 58.1,
+        "quiet": 52.0,
+        "microphone": 66.3,
+        "clean": 62.9
+      },
+      "nisqa_54": 3.52,
+      "dnsmos_54": 2.8,
+      "wer_pct": 10.5,
+      "nisqa_24": 3.56,
+      "dnsmos_24": 2.77,
+      "wer_24_pct": 15.0,
+      "match_24": null,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "外部未計測（同一CPU条件）",
+      "missing_reason": {
+        "v51": "Colab計測待機（W5-R0後）",
+        "match_24": "Colab計測待機（W5-R0後）",
+        "cpu": "外部未計測"
+      },
+      "note": "公開リアルタイムSOTA。NISQA 3.52だが声保持 (50.5) と息/笑い (16.5/15.3dB減衰) に弱点（24場面値も public.json から回収済）。"
+    },
+    {
+      "id": "mossformer2_48k",
+      "name": "MossFormer2 48k（外部公開大型マスク系）",
+      "short_name": "MossFormer2 48k",
+      "code_name": "mossformer2_48k",
+      "group": "sota",
+      "tag": "公開SOTA",
+      "status": "sota",
+      "v5_score": 68.4,
+      "v51_score": null,
+      "v5_parts": {
+        "voice": 60.3,
+        "noise": 82.7,
+        "tone": 64.3,
+        "natural": 75.4
+      },
+      "v5_categories": {
+        "keyboard": 73.1,
+        "steady": 65.5,
+        "music": 79.4,
+        "sudden": 70.6,
+        "room": 65.9,
+        "room_noise": 54.1,
+        "quiet": 61.9,
+        "microphone": 67.5,
+        "clean": 77.8
+      },
+      "nisqa_54": 3.68,
+      "dnsmos_54": 2.82,
+      "wer_pct": 9.5,
+      "nisqa_24": 3.61,
+      "dnsmos_24": 2.75,
+      "wer_24_pct": 13.1,
+      "match_24": null,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "大型非RT",
+      "missing_reason": {
+        "v51": "Colab計測待機（W5-R0後）",
+        "match_24": "Colab計測待機（W5-R0後）",
+        "cpu": "大型非RT"
+      },
+      "note": "大型除去モデル。NISQA 3.68だが残響に弱く (3.00)、息/笑いを 39.8/34.0dB 消す（24場面値も public.json から回収済）。"
+    },
+    {
+      "id": "sidon",
+      "name": "Sidon（外部公開生成SOTA・約2.5億重み）",
+      "short_name": "Sidon (生成SOTA)",
+      "code_name": "sidon",
+      "group": "sota",
+      "tag": "公開生成SOTA",
+      "status": "sota",
+      "v5_score": 66.6,
+      "v51_score": null,
+      "v5_parts": {
+        "voice": 60.0,
+        "noise": 73.9,
+        "tone": 67.9,
+        "natural": 74.8
+      },
+      "v5_categories": {
+        "keyboard": 72.3,
+        "steady": 70.2,
+        "music": 72.4,
+        "sudden": 72.6,
+        "room": 65.2,
+        "room_noise": 64.3,
+        "quiet": 49.3,
+        "microphone": 72.6,
+        "clean": 60.6
+      },
+      "nisqa_54": 3.98,
+      "dnsmos_54": 3.12,
+      "wer_pct": 6.1,
+      "nisqa_24": 4.21,
+      "dnsmos_24": 3.36,
+      "wer_24_pct": 10.0,
+      "match_24": null,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "大型非RT（約2.5億重み）",
+      "missing_reason": {
+        "v51": "Colab計測待機（W5-R0後）",
+        "match_24": "Colab計測待機（W5-R0後）",
+        "cpu": "大型非RT"
+      },
+      "note": "48kHz復元モデル (MIT)。NISQA 3.98・WER 6.2%だが囁き 22.2点・笑い 30.1点・VCTK/JSUT重複懸念。24場面値は public.json 同一ランへ統一（参考: 別ラン graft_report は NISQA 4.22 / WER 10.5%）。"
+    },
+    {
+      "id": "s1_b12000_then_sidon",
+      "name": "v12基礎 → Sidon 2段連結（生成上限参照）",
+      "short_name": "v12→Sidon参照",
+      "code_name": "s1_b12000_then_sidon",
+      "group": "sota",
+      "tag": "生成上限参照",
+      "status": "sota",
+      "v5_score": 66.3,
+      "v51_score": null,
+      "v5_parts": {
+        "voice": 56.3,
+        "noise": 76.4,
+        "tone": 68.6,
+        "natural": 74.0
+      },
+      "v5_categories": {
+        "keyboard": 75.4,
+        "steady": 69.5,
+        "music": 73.9,
+        "sudden": 69.9,
+        "room": 65.1,
+        "room_noise": 58.2,
+        "quiet": 56.0,
+        "microphone": 71.6,
+        "clean": 57.2
+      },
+      "nisqa_54": 4.0,
+      "dnsmos_54": 3.05,
+      "wer_pct": 9.4,
+      "nisqa_24": 4.15,
+      "dnsmos_24": 3.27,
+      "wer_24_pct": 15.3,
+      "match_24": null,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "大型非RT",
+      "missing_reason": {
+        "v51": "Colab計測待機（W5-R0後）",
+        "match_24": "Colab計測待機（W5-R0後）",
+        "cpu": "大型非RT"
+      },
+      "note": "v12基礎出力を Sidon で復元。NISQA 4.00（24場面 4.15）だが v5.0 66.3点・WER 9.4%（24場面 15.3%）。"
+    },
+    {
+      "id": "reference",
+      "name": "正解音声 Clean（理想上限・100点基準）",
+      "short_name": "正解 Clean",
+      "code_name": "reference",
+      "group": "reference",
+      "tag": "上限基準",
+      "status": "reference",
+      "v5_score": 100.0,
+      "v51_score": 100.0,
+      "v5_parts": {
+        "voice": 100.0,
+        "noise": 100.0,
+        "tone": 100.0,
+        "natural": 100.0
+      },
+      "v5_categories": {
+        "keyboard": 100.0,
+        "steady": 100.0,
+        "music": 100.0,
+        "sudden": 100.0,
+        "room": 100.0,
+        "room_noise": 100.0,
+        "quiet": 100.0,
+        "microphone": 100.0,
+        "clean": 100.0
+      },
+      "nisqa_54": 4.07,
+      "dnsmos_54": 3.03,
+      "wer_pct": 0.0,
+      "nisqa_24": 4.44,
+      "dnsmos_24": 3.18,
+      "wer_24_pct": 0.0,
+      "match_24": 1.0,
+      "cpu_ms_mean": null,
+      "cpu_ms_p99": null,
+      "cpu_note": "理想上限基準",
+      "missing_reason": {
+        "cpu": "処理なし"
+      },
+      "note": "Benchmark v5.0 / v5.1 の 100.0 点基準（NISQA 4.07 / DNSMOS 3.03 / WER 0.0%）。"
+    },
+    {
+      "id": "v14_0_div4",
+      "name": "v14.0 Wave 1（知覚MRD＋選択的残響除去）",
+      "short_name": "v14.0 Wave 1",
+      "code_name": "v14.0 div4 W250-500",
+      "group": "ours",
+      "tag": "v14 主力",
+      "status": "candidate",
+      "cpu_ms_mean": 1.82,
+      "cpu_ms_p99": 2.27,
+      "cpu_note": "追加推論遅延 0.00 ms（v13 FastGRU v2 dfp_8.50MB 同一推論構造）",
+      "missing_reason": {},
+      "note": "v14.0 Wave 1（W_(250,500] 窓平均・因果 +0 ms）。v5.0 75.1 / v5.1 66.8 で非因果研究上限を因果単体で突破、NISQA 3.50（3.4960）・小声保護 quiet +3.3pt。",
+      "v5_score": 75.1,
+      "v51_score": 66.8,
+      "v5_parts": {
+        "voice": 74.1,
+        "noise": 77.1,
+        "tone": 71.8,
+        "natural": 81.2
+      },
+      "v5_categories": {
+        "keyboard": 76.6,
+        "steady": 72.3,
+        "music": 79.9,
+        "sudden": 76.0,
+        "room": 73.7,
+        "room_noise": 62.9,
+        "quiet": 73.2,
+        "microphone": 69.0,
+        "clean": 92.5
+      },
+      "nisqa_54": 3.5,
+      "nisqa_24": 3.41,
+      "dnsmos_54": 2.9,
+      "dnsmos_24": 2.9,
+      "wer_pct": 9.1,
+      "wer_24_pct": 14.9,
+      "match_24": 0.689
+    },
+    {
+      "id": "v14_0_full_mic_v3",
+      "name": "v14.0 フル構成（Wave 1＋純C＋Mic v3 3秒較正）",
+      "short_name": "v14.0 Full",
+      "code_name": "v14.0 + Mic v3 C",
+      "group": "ours",
+      "tag": "v14 Full",
+      "status": "candidate",
+      "cpu_ms_mean": 1.82,
+      "cpu_ms_p99": 2.27,
+      "cpu_note": "v14.0 Wave 1（1.82/2.27 ms）＋純C mic_v3_native.c（0.18 µs/hop・追加遅延 0.00 ms）",
+      "missing_reason": {},
+      "note": "v14.0 Wave 1＋3秒本人音色校正（Mode C）。v5.0 77.4 / v5.1 67.8・NISQA 3.50（3.5047、リアルタイム因果史上初の 3.50 突破）・CER 7.2%・clean 93.2 / mic 80.9。",
+      "v5_score": 77.4,
+      "v51_score": 67.8,
+      "v5_parts": {
+        "voice": 73.5,
+        "noise": 78.7,
+        "tone": 81.0,
+        "natural": 81.0
+      },
+      "v5_categories": {
+        "keyboard": 79.6,
+        "steady": 73.3,
+        "music": 81.4,
+        "sudden": 78.3,
+        "room": 72.8,
+        "room_noise": 62.8,
+        "quiet": 74.0,
+        "microphone": 80.9,
+        "clean": 93.2
+      },
+      "nisqa_54": 3.5,
+      "nisqa_24": 3.44,
+      "dnsmos_54": 2.9,
+      "dnsmos_24": 2.9,
+      "wer_pct": 7.2,
+      "wer_24_pct": 11.3,
+      "match_24": 0.689
+    },
+    {
+      "id": "v14_1_w250_500_a050",
+      "name": "v14.1 Wave 2（スープ最適化・v15凍結親）",
+      "short_name": "v14.1 Wave 2",
+      "code_name": "v14.1 W250-500 a050",
+      "group": "ours",
+      "tag": "v14.1 凍結親",
+      "status": "candidate",
+      "cpu_ms_mean": 1.82,
+      "cpu_ms_p99": 2.27,
+      "cpu_note": "追加推論遅延 0.00 ms（v14.0 同一推論構造・50:50 重みスープ）",
+      "missing_reason": {},
+      "note": "v14.1（TailIntent＋GatedPhase＋w_sel=0.12）と v14.0 の 50:50 スープ。v5.0 75.09 / v5.1 66.64 / match_24 0.693・NISQA 3.51（3.5111、因果単体初の 3.51 突破）・CER 8.4%（-0.76pp改善）・room_5 67.0 (+1.1pt、高域残響 -3.15 dB 浄化)。v15 凍結親へ採用。",
+      "v5_score": 75.1,
+      "v51_score": 66.6,
+      "v5_parts": {
+        "voice": 73.6,
+        "noise": 77.5,
+        "tone": 71.8,
+        "natural": 81.3
+      },
+      "v5_categories": {
+        "keyboard": 76.8,
+        "steady": 72.3,
+        "music": 79.8,
+        "sudden": 76.0,
+        "room": 73.8,
+        "room_noise": 62.8,
+        "quiet": 72.9,
+        "microphone": 69.0,
+        "clean": 92.4
+      },
+      "match_24": 0.693,
+      "nisqa_54": 3.51,
+      "nisqa_24": 3.43,
+      "dnsmos_54": 2.89,
+      "dnsmos_24": 2.9,
+      "wer_pct": 8.4,
+      "wer_24_pct": 13.0
+    },
+    {
+      "id": "v14_1_full_mic_v3",
+      "name": "v14.1 Full（Wave 2＋純C＋Mic v3 3秒較正）",
+      "short_name": "v14.1 Full",
+      "code_name": "v14.1 + Mic v3 C",
+      "group": "ours",
+      "tag": "v14.1 Full",
+      "status": "candidate",
+      "cpu_ms_mean": 1.82,
+      "cpu_ms_p99": 2.27,
+      "cpu_note": "v14.1 Wave 2（1.82/2.27 ms）＋純C mic_v3_native.c（0.18 µs/hop・追加遅延 0.00 ms）",
+      "missing_reason": {},
+      "note": "v14.1 Wave 2＋3秒本人音色校正（Mode C）。v5.0 77.35 / v5.1 67.68・NISQA 54=3.52（3.5150 / 24=3.4544）・DNSMOS OVRL 2.90（2.8976）・match_24 0.694・CER 8.3%。",
+      "v5_score": 77.3,
+      "v51_score": 67.7,
+      "v5_parts": {
+        "voice": 72.9,
+        "noise": 79.2,
+        "tone": 81.2,
+        "natural": 81.1
+      },
+      "v5_categories": {
+        "keyboard": 79.8,
+        "steady": 73.4,
+        "music": 81.4,
+        "sudden": 78.5,
+        "room": 72.7,
+        "room_noise": 62.7,
+        "quiet": 73.6,
+        "microphone": 80.9,
+        "clean": 93.1
+      },
+      "match_24": 0.694,
+      "nisqa_54": 3.52,
+      "nisqa_24": 3.45,
+      "dnsmos_54": 2.9,
+      "dnsmos_24": 2.9,
+      "wer_pct": 8.3,
+      "wer_24_pct": 12.9
+    },
+    {
+      "id": "v15_stage15a2",
+      "name": "v15 Stage 15-A2（純C 因果 ConvNeXt-Vocos）",
+      "short_name": "v15 Stage 15-A2",
+      "code_name": "v15 A2 step300 native",
+      "group": "ours",
+      "tag": "v15 純C初版",
+      "status": "candidate",
+      "cpu_ms_mean": 1.84,
+      "cpu_ms_p99": 2.3,
+      "cpu_note": "凍結親 v14.1（1.82/2.27 ms）＋純C v15_native.dll（AVX-512 VNNI 0.0212 ms/hop・SQNR 79.81 dB）",
+      "missing_reason": {},
+      "note": "原音保護ゲート付き因果 ConvNeXt-Vocos（loss_rev=a2 4点外科手術・300 step・0.53 CU）。v5.0 75.08 / v5.1 66.66 (+0.015 vs 親) / NISQA 3.5066 (24: 3.4270) / DNSMOS 2.8917 (BAK 3.8833) / CER 8.91% (24: 14.20%) / match_24 0.693。clean_1 97.83 無傷 (SNR 93.25 dB)・発話収縮ゼロ・純C 0.0212 ms/hop。",
+      "v5_score": 75.1,
+      "v51_score": 66.7,
+      "v5_parts": {
+        "voice": 73.6,
+        "noise": 77.5,
+        "tone": 71.8,
+        "natural": 81.3
+      },
+      "v5_categories": {
+        "keyboard": 76.7,
+        "steady": 72.2,
+        "music": 79.9,
+        "sudden": 76.0,
+        "room": 73.7,
+        "room_noise": 62.8,
+        "quiet": 72.9,
+        "microphone": 69.0,
+        "clean": 92.4
+      },
+      "match_24": 0.693,
+      "nisqa_54": 3.51,
+      "nisqa_24": 3.43,
+      "dnsmos_54": 2.89,
+      "dnsmos_24": 2.9,
+      "wer_pct": 8.9,
+      "wer_24_pct": 14.2
+    },
+    {
+      "id": "v15_full_mic_v3",
+      "name": "v15 Full（純C ConvNeXt-Vocos＋Mic v3 3秒較正）",
+      "short_name": "v15 Full",
+      "code_name": "v15 A2 + Mic v3 C",
+      "group": "ours",
+      "tag": "v15 A2 Full",
+      "status": "candidate",
+      "cpu_ms_mean": 1.84,
+      "cpu_ms_p99": 2.3,
+      "cpu_note": "v15 Stage 15-A2（1.84/2.30 ms）＋純C mic_v3_native.c（0.18 µs/hop・追加遅延 0.00 ms）",
+      "missing_reason": {},
+      "note": "v15 Stage 15-A2（純C 0.0212 ms/hop）＋3秒本人音色校正（Mode C）。v5.0 77.36（77.358）/ v5.1 67.69 (+0.011 vs 親) / NISQA 3.5108 (24: 3.4450) / DNSMOS 2.8981 (24: 2.9043) / CER 8.19% (-0.11 pp vs v14.1 Full) / match_24 0.694。clean_1/2/4 完全無傷。",
+      "v5_score": 77.4,
+      "v51_score": 67.7,
+      "v5_parts": {
+        "voice": 72.9,
+        "noise": 79.2,
+        "tone": 81.3,
+        "natural": 81.1
+      },
+      "v5_categories": {
+        "keyboard": 79.7,
+        "steady": 73.4,
+        "music": 81.5,
+        "sudden": 78.4,
+        "room": 72.8,
+        "room_noise": 62.8,
+        "quiet": 73.6,
+        "microphone": 81.0,
+        "clean": 93.1
+      },
+      "match_24": 0.694,
+      "nisqa_54": 3.51,
+      "nisqa_24": 3.44,
+      "dnsmos_54": 2.9,
+      "dnsmos_24": 2.9,
+      "wer_pct": 8.2,
+      "wer_24_pct": 13.1
+    },
+    {
+      "id": "v15_stage15b",
+      "name": "v15 Stage 15-B（共同微調整・純C ConvNeXt-Vocos）",
+      "short_name": "v15 Stage 15-B",
+      "code_name": "v15 15B step500 native",
+      "group": "ours",
+      "tag": "単体総合最高・CER 8.0%",
+      "status": "candidate",
+      "cpu_ms_mean": 1.84,
+      "cpu_ms_p99": 2.3,
+      "cpu_note": "共同微調整親（1.82/2.27 ms）＋純C v15_native.dll（AVX-512 VNNI 0.0215 ms/hop・SQNR 75.84 dB）",
+      "missing_reason": {},
+      "note": "親 refiner/df_out 共同微調整＋L_env64/L_HF＋loss_rev=a2（500 step・0.96 CU 完走）。v5.0 75.154（単体最高）/ v5.1 66.700 / NISQA 3.5096 (24: 3.4373) / DNSMOS 2.8932 (BAK 3.8868) / CER 8.004% (-0.363 pp vs 親) / match_24 0.694。全9分類無劣化・純C 0.0215 ms/hop。",
+      "v5_score": 75.2,
+      "v51_score": 66.7,
+      "v5_parts": {
+        "voice": 73.6,
+        "noise": 77.7,
+        "tone": 71.9,
+        "natural": 81.4
+      },
+      "v5_categories": {
+        "keyboard": 76.8,
+        "steady": 72.3,
+        "music": 80.1,
+        "sudden": 76.1,
+        "room": 73.8,
+        "room_noise": 62.9,
+        "quiet": 72.9,
+        "microphone": 69.0,
+        "clean": 92.4
+      },
+      "match_24": 0.694,
+      "nisqa_54": 3.51,
+      "nisqa_24": 3.44,
+      "dnsmos_54": 2.89,
+      "dnsmos_24": 2.9,
+      "wer_pct": 8.0,
+      "wer_24_pct": 12.8
+    },
+    {
+      "id": "v15b_full_mic_v3",
+      "name": "v15-B Full（共同微調整 ConvNeXt-Vocos＋Mic v3 3秒較正）",
+      "short_name": "v15-B Full",
+      "code_name": "v15 15B + Mic v3 C",
+      "group": "ours",
+      "tag": "総合王者 v5.0 77.4",
+      "status": "candidate",
+      "cpu_ms_mean": 1.84,
+      "cpu_ms_p99": 2.3,
+      "cpu_note": "v15 Stage 15-B（1.84/2.30 ms）＋純C mic_v3_native.c（0.18 µs/hop・追加遅延 0.00 ms）",
+      "missing_reason": {},
+      "note": "v15 Stage 15-B（純C 0.0215 ms/hop）＋3秒本人音色校正（Mode C）。v5.0 77.407（全世代最高・初の77.4突破）/ v5.1 67.709 / NISQA 3.5140 (24: 3.4625) / DNSMOS 2.9008（初の2.90突破・24: 2.9070）/ CER 24=12.622% (-0.301 pp) / match_24 0.695。clean_1/2/4 完全無傷。",
+      "v5_score": 77.4,
+      "v51_score": 67.7,
+      "v5_parts": {
+        "voice": 72.8,
+        "noise": 79.4,
+        "tone": 81.3,
+        "natural": 81.1
+      },
+      "v5_categories": {
+        "keyboard": 79.7,
+        "steady": 73.5,
+        "music": 81.6,
+        "sudden": 78.5,
+        "room": 72.9,
+        "room_noise": 62.8,
+        "quiet": 73.6,
+        "microphone": 81.0,
+        "clean": 93.1
+      },
+      "match_24": 0.695,
+      "nisqa_54": 3.51,
+      "nisqa_24": 3.46,
+      "dnsmos_54": 2.9,
+      "dnsmos_24": 2.91,
+      "wer_pct": 8.5,
+      "wer_24_pct": 12.6
+    },
+    {
+      "id": "v15_stage15c",
+      "name": "v15 Stage 15-C（ブレーキ解除＋GAN/HuBERT・純C）",
+      "short_name": "v15 Stage 15-C",
+      "code_name": "v15 15C step500 native",
+      "group": "ours",
+      "tag": "単体 NISQA 3.58",
+      "status": "candidate",
+      "cpu_ms_mean": 1.84,
+      "cpu_ms_p99": 2.3,
+      "cpu_note": "凍結親 v14.1（1.82/2.27 ms）＋純C v15_native.dll（AVX-512 VNNI 0.0207 ms/hop・固定=動的INT8一致・SQNR 60.66 dB）",
+      "missing_reason": {},
+      "note": "4大ブレーキ解除＋40ms語頭保護 ACSelectiveTailLoss＋6-head MRD GAN＋HuBERT SSL（500 step・0.93 CU 完走）。NISQA 3.5758 (+0.0662・24: 3.5417 +0.1044) / DNSMOS 2.8898 (24 BAK 3.9162) / CER 9.67% / v5.0 74.957 / match_24 0.690。clean_1 完全保護 (72.77 dB)・純C 0.0207 ms/hop。",
+      "v5_score": 75.0,
+      "v51_score": 66.5,
+      "v5_parts": {
+        "voice": 73.2,
+        "noise": 77.7,
+        "tone": 71.5,
+        "natural": 81.2
+      },
+      "v5_categories": {
+        "keyboard": 76.6,
+        "steady": 72.1,
+        "music": 79.8,
+        "sudden": 75.9,
+        "room": 73.5,
+        "room_noise": 62.6,
+        "quiet": 72.9,
+        "microphone": 69.0,
+        "clean": 92.4
+      },
+      "match_24": 0.69,
+      "nisqa_54": 3.58,
+      "nisqa_24": 3.54,
+      "dnsmos_54": 2.89,
+      "dnsmos_24": 2.9,
+      "wer_pct": 9.7,
+      "wer_24_pct": 14.4
+    },
+    {
+      "id": "v15c_full_mic_v3",
+      "name": "v15-C Full（ブレーキ解除＋GAN/HuBERT＋Mic v3 3秒較正）",
+      "short_name": "v15-C Full",
+      "code_name": "v15 15C + Mic v3 C",
+      "group": "ours",
+      "tag": "知覚王者 NISQA 3.60",
+      "status": "candidate",
+      "cpu_ms_mean": 1.84,
+      "cpu_ms_p99": 2.3,
+      "cpu_note": "v15 Stage 15-C（1.84/2.30 ms）＋純C mic_v3_native.c（0.18 µs/hop・追加遅延 0.00 ms）",
+      "missing_reason": {},
+      "note": "v15 Stage 15-C（純C 0.0207 ms/hop）＋3秒本人音色校正（Mode C, auto_align=False 厳密化）。NISQA 54=3.6016 (+0.0876・全世代初の3.60突破) / NISQA 24=3.6044 (+0.1419・9分類8勝1分0敗) / DNSMOS 2.8968 (24: 2.9015) / CER 8.439% (-0.109 pp vs 15-B) / v5.0 77.252 / match_24 0.691。",
+      "v5_score": 77.3,
+      "v51_score": 67.6,
+      "v5_parts": {
+        "voice": 72.5,
+        "noise": 79.4,
+        "tone": 81.1,
+        "natural": 81.0
+      },
+      "v5_categories": {
+        "keyboard": 79.6,
+        "steady": 73.4,
+        "music": 81.1,
+        "sudden": 78.3,
+        "room": 72.7,
+        "room_noise": 62.7,
+        "quiet": 73.5,
+        "microphone": 80.9,
+        "clean": 93.1
+      },
+      "match_24": 0.691,
+      "nisqa_54": 3.6,
+      "nisqa_24": 3.6,
+      "dnsmos_54": 2.9,
+      "dnsmos_24": 2.9,
+      "wer_pct": 8.4,
+      "wer_24_pct": 13.5
+    },
+    {
+      "id": "v16_0_winner_solo",
+      "name": "v16.0 倍音コム残響除去 (単体)",
+      "short_name": "v16.0 単体",
+      "code_name": "v16_0_winner_solo / blend_15_20 / Rev5 Pure-C",
+      "group": "ours",
+      "tag": "★v16.0出荷・43.9µs",
+      "status": "candidate",
+      "v5_score": 75.1,
+      "v51_score": 66.6,
+      "v5_parts": {
+        "voice": 73.4,
+        "noise": 77.7,
+        "tone": 71.8,
+        "natural": 78.7
+      },
+      "v5_categories": {
+        "keyboard": 76.8,
+        "steady": 72.3,
+        "music": 79.8,
+        "sudden": 76.0,
+        "room": 73.5,
+        "room_noise": 62.7,
+        "quiet": 72.9,
+        "microphone": 69.0,
+        "clean": 92.4
+      },
+      "nisqa_54": 3.51,
+      "nisqa_24": 3.43,
+      "dnsmos_54": 2.88,
+      "dnsmos_24": 2.87,
+      "wer_pct": 8.4,
+      "wer_24_pct": 13.0,
+      "match_24": 0.692,
+      "cpu_ms_mean": 1.86,
+      "cpu_ms_p99": 2.32,
+      "cpu_note": "凍結親 v14.1（1.82/2.27 ms）＋Rev5 Pure-C v16_native.dll（43.87 µs/hop・RTF 0.00439・+0.00 ms）",
+      "missing_reason": {},
+      "note": "v16.0 最終優勝モデル（blend_15_20 / Rev5 Pure-C 43.87 µs/hop）。v5.0 75.056 / v5.1 66.642 / match_24 0.692 / D_DTR +0.415 dB (12残響) / NISQA 3.5079 (NOI 3.5298 / DIS 3.8116 / COL 3.6551 / LOUD 3.7899) / DNSMOS OVRL 2.8783 (SIG 3.1674 / BAK 3.8718 / P808 3.4310) / CER 8.439% (233/2761・clean/quiet/mic すべて 0.000% 完全保護)。"
+    },
+    {
+      "id": "v16_0_winner_full",
+      "name": "v16.0 スタジオ統合 (+Mic v3)",
+      "short_name": "v16.0 統合",
+      "code_name": "v16_0_winner_full / blend_15_20 + Mic v3 (6場面限定)",
+      "group": "ours",
+      "tag": "★v16.0出荷・Astra 80.94",
+      "status": "candidate",
+      "v5_score": 76.4,
+      "v51_score": 67.7,
+      "v5_parts": {
+        "voice": 74.1,
+        "noise": 79.1,
+        "tone": 74.2,
+        "natural": 78.6
+      },
+      "v5_categories": {
+        "keyboard": 76.8,
+        "steady": 72.3,
+        "music": 79.8,
+        "sudden": 76.0,
+        "room": 73.5,
+        "room_noise": 62.7,
+        "quiet": 72.9,
+        "microphone": 81.0,
+        "clean": 92.4
+      },
+      "nisqa_54": 3.51,
+      "nisqa_24": 3.43,
+      "dnsmos_54": 2.88,
+      "dnsmos_24": 2.87,
+      "wer_pct": 8.4,
+      "wer_24_pct": 13.0,
+      "match_24": 0.692,
+      "cpu_ms_mean": 1.86,
+      "cpu_ms_p99": 2.32,
+      "cpu_note": "v16.0 単体（1.86/2.32 ms・v16_native 43.87 µs/hop）＋純C mic_v3_native.c（0.18 µs/hop・6場面限定厳密適用）",
+      "missing_reason": {},
+      "note": "v16.0 最終優勝モデル＋Mic v3 (microphone_1..6 限定適用・他48場面ビット一致素通し)。v5.0 76.383 / v5.1 67.747 / match_24 0.692 / D_DTR +0.415 dB / NISQA 3.5144 / DNSMOS OVRL 2.8811 (SIG 3.1678 / BAK 3.8780 / P808 3.4231) / CER 8.439% (clean/quiet/mic 0.000%) / astra-listening 匿名採点 80.94 (v15-B Full 対 0勝8分0敗・Clean=100・mic_4=100)。"
+    }
+  ],
+  "astra_listening": {
+    "evaluator": "Astra 6.3 low（匿名ブラインド・提示順入替2回採点）",
+    "scope": "日英各12場面（計24場面）・Clean原音 = 100点",
+    "comparison": "v8.2 vs v11 R4 (restore 1,200)",
+    "axes": [
+      {
+        "key": "noise",
+        "label": "ノイズ抑制",
+        "v82": 89.17,
+        "r4": 89.58,
+        "diff": 0.42,
+        "ci": "−2.71〜+3.85"
+      },
+      {
+        "key": "dereverb",
+        "label": "残響除去",
+        "v82": 94.48,
+        "r4": 95.62,
+        "diff": 1.15,
+        "ci": "−1.67〜+4.27"
+      },
+      {
+        "key": "naturalness",
+        "label": "声の自然さ",
+        "v82": 83.33,
+        "r4": 90.31,
+        "diff": 6.98,
+        "ci": "+2.92〜+12.29",
+        "significant": true
+      },
+      {
+        "key": "overall",
+        "label": "総合音質",
+        "v82": 81.35,
+        "r4": 87.29,
+        "diff": 5.94,
+        "ci": "+1.25〜+11.56",
+        "significant": true
+      }
+    ],
+    "notes": [
+      "どちらの提示順でも R4 が上: 6件 / 同点: 15件 / v8.2 が上: 1件 / 揺れ: 2件（改善なしの一貫悪化 0件）。",
+      "F0判定保留4場面を除いた20場面再集計: 声の自然さ +3.75 / 総合 +2.75。",
+      "v13 以降の世代別ブラインド聴取は下の『全世代ブラインド聴取の推移』に統合しました。"
+    ],
+    "v13_step1500_30": {
+      "evaluator": "Astra 6.3 low（30場面・AB/BA反転・全24ブロック・両方PyTorch FP32・消費 1.0%）",
+      "comparison": "B_base (follow_breath) vs B_gan_W1000_1500 (step_01500)",
+      "integrity": "対照 40/40 合格・欠測 0・波形 SNR 中央値 26.34 dB（同一ファイル混入なし）・3点識別 10/30（偶然水準 33.3%）・勝敗 0/30/0",
+      "conclusion": "壁1（自動指標 NISQA +0.330 / 頑健CER -0.83pp）の頭打ちは突破したが、デコーダ小幅微調整（声移動量 0.42 dB）だけでは耳でハッキリ分かる聴感差には未達（4軸とも +0.00）。ただし劣化も 0/30 敗でゼロ。残る大きな聴感天井は残響 (67.92)・残響＋雑音 (58.33)・声の自然さ (74.75) の二重響き・金属感・空洞感であり、W9 公平プローブ (1–4 kHz +0.1499 SUPPORTED) が示す出口圧縮層解凍 (W5-A) が次の本命。",
+      "axes": [
+        {
+          "label": "ノイズ抑制",
+          "base": 92.83,
+          "cand": 92.83,
+          "diff": 0.0
+        },
+        {
+          "label": "残響除去",
+          "base": 85.83,
+          "cand": 85.83,
+          "diff": 0.0
+        },
+        {
+          "label": "声の自然さ",
+          "base": 74.75,
+          "cand": 74.75,
+          "diff": 0.0
+        },
+        {
+          "label": "総合音質",
+          "base": 76.08,
+          "cand": 76.08,
+          "diff": 0.0
+        }
+      ],
+      "conditions": [
+        {
+          "label": "静粛クリーン",
+          "score": 100.0
+        },
+        {
+          "label": "静粛・小声",
+          "score": 90.0
+        },
+        {
+          "label": "マイク着色",
+          "score": 88.75
+        },
+        {
+          "label": "非定常雑音",
+          "score": 87.5
+        },
+        {
+          "label": "定常雑音",
+          "score": 73.75
+        },
+        {
+          "label": "残響（ボトルネック）",
+          "score": 67.92,
+          "bottleneck": true
+        },
+        {
+          "label": "残響＋雑音（最大課題）",
+          "score": 58.33,
+          "bottleneck": true
+        }
+      ],
+      "codex_remaining_pct": 35.0
+    }
+  },
+  "plateau_diagnosis": {
+    "walls": [
+      {
+        "id": "wall_1",
+        "num": "壁 1・知覚 3.60 突破 → v16 へ",
+        "title": "NISQA 3.60 突破済み、残る本丸は低声残響の箱鳴り（room_5）",
+        "severity": "high",
+        "headline": "v15-C Full で NISQA 54場面 3.6016（難関24場面 3.6044）を達成。一方、960 点 STFT 単一フレームでは F0=89 Hz の倍音間が割れません。",
+        "summary": "6-head MRD GAN と HuBERT 知覚損失＋4大ブレーキ解除で知覚品質は全世代最高を更新しましたが、ブラインド聴取では強残響の男性低声（room_5 = 50 点）の箱鳴りが残りました。",
+        "evidence": [
+          "v15-C Full: NISQA 54場面 3.5140 → 3.6016（+0.0876）、24場面 3.4625 → 3.6044（+0.1419・9分類 8勝1分0敗）",
+          "room_5 の 1-T0 周期相関（NCCF）は 0.682 → 0.679 と横ばいで、単一フレーム 960 点窓の解像限界を実証",
+          "0-CU 検証で v16 倍音コム特徴（H_v / U_v）は room_noise_5 +1.32 pt / NCCF +59.5%、room_5 NCCF +52.1% の強い分離シグナルを確認"
+        ],
+        "next_step": "v16 Stage 16-A の 0-CU 検挙 5 点（位相不整合収縮・LayerScale 等）を修正して再プローブし、Astra ultra Track A（サブバンド複素カルマン＆+10〜20 ms 比較）を接続します。"
+      },
+      {
+        "id": "wall_2",
+        "num": "壁 2・Mic v3 実戦投入 → v4-Slim 仕上げ",
+        "title": "3秒校正 Mic v3 で +2.3 pt、100% ブラインド Mic v4-Slim が 1.5 µs 達成",
+        "severity": "solved",
+        "headline": "Mic v3 で v5.0 が 75.1 → 77.4 へ向上。次世代 Mic v4-Slim は 1,096 パラメータ・ヒス誤発火 0/801・2 MB 冷状態 1.53 / 2.53 µs を実測済み。",
+        "summary": "安価なマイクの癖を直す工程をクリーン保護と両立させ、v14/v15 の全モデルで clean_1 / mic_4 の無傷保護（ブラインド 100.0 点）を達成しました。",
+        "evidence": [
+          "Mic v3 Mode C（純 C 0.18 µs/hop）統合で v15-B Full は v5.0 77.407・DNSMOS 2.9008、v15-C Full は NISQA 3.6016",
+          "Mic v4-Slim は無状態リレー Leg 2 で 13,374 → 1,096 params（バイナリ 9,920 B・CRT なし純 C11 DLL・動的確保 0）に圧縮",
+          "凍結 0-CU 評価器（0.943 秒）で現在 31/40 PASS・ヒス誤発火 0/801、Leg 3 で 40/40 keep へ仕上げ中"
+        ],
+        "next_step": "Leg 3 パッチで 40/40 keep 通過後に学習へ移行し、Astra ultra Track B（ノイマン級フルバンド 0–24 kHz 空気感合成）と直交統合します。"
+      },
+      {
+        "id": "wall_3",
+        "num": "壁 3・速度達成 → p99 3.0 ms 堅牢化",
+        "title": "純 C 推論 1.84 ms（RTF 0.18）を達成、統合ゼロ確保アリーナで p99 揺らぎ根絶へ",
+        "severity": "solved",
+        "headline": "v15 純 C ConvNeXt-Vocos はわずか 0.0207 ms/hop。Astra ultra 深層監査が既存 p99 3.48 ms の 82% が OS 揺らぎであることを突き止めました。",
+        "summary": "予算 3.50 ms/hop に対し平均 1.84 ms まで短縮完了。さらに製品統合前にスタック 91 KB・動的確保 128 回/hop・スレッド競合 5 箇所を全件洗い出しました。",
+        "evidence": [
+          "v15 Stage 15-C 純 C（v15_native.dll）は 0.02068 ms/hop・固定 INT8 と動的 INT8 の誤差ゼロ（min SQNR 52.14 dB）",
+          "v15-C Full 合算は mean 1.84 ms / p99 2.30 ms（RTF 0.18・目標 0.35 の約半分）",
+          "Astra ultra C++ 監査で 2.20 MiB 統合ゼロ確保アリーナ設計を確立し、フル稼働 p99 < 3.00 ms の道筋が確定"
+        ],
+        "next_step": "統合アリーナと DirectInline 非既定化・ロック排除を純 C 製品エンジンへ段階適用し、長時間連続ジッタ試験を通します。"
+      }
+    ],
+    "eval_upgrade": {
+      "title": "評価基盤の刷新：Benchmark v4.1 の欠陥解明 → Benchmark v5 へ完全移行",
+      "summary": "開発の頭打ちを正しく測るため旧評価系を監査したところ、v4.1 の正解逆転と Core38 無参照14場面の上限欠陥が判明。正解 Clean を厳密に 100.0 点とする Benchmark v5 と、NISQA・DNSMOS・WER・強弱一致の多軸評価へ移行した。",
+      "findings": [
+        {
+          "label": "Benchmark v4.1 の正解逆転（対あり24場面）",
+          "detail": "正解 Clean が 61.6 点に対し、初代 Global9 が 67.7 点（17/24場面で正解が減点）。音量 ±0.5 dB で 25〜90 点に乱高下する場面もあり、v4.1 は採否基準から廃止。",
+          "numbers": "Clean 61.6 < Global9 67.7（R4: 61.7 / v8.2: 60.0）"
+        },
+        {
+          "label": "Core38 無参照14場面の上限欠陥",
+          "detail": "床+7.5 dB 以上を全て声とみなすため、雑音や隣人の声を消すと「声の欠落」と誤減点。24場面を無参照採点すると正解 29.0 点 < 未処理 41.1 点と逆転し、Core38 総合は完璧でも約75点が上限だった。",
+          "numbers": "Clean 29.0 (欠落判定19/24) < 未処理 41.1 (5/24)"
+        }
+      ]
+    },
+    "refuted_hypotheses": [
+      {
+        "hypothesis": "モデルを約9倍に拡大すれば発話中の形が直る",
+        "result": "棄却",
+        "evidence": "v12 整形(大) は演算量 約9倍 (7.5 ms) で v5.0 +0.1 点・NISQA +0.02 に留まり、損失設計がボトルネックと判明。"
+      },
+      {
+        "hypothesis": "先読みを増やせば残響・雑音中の声が直る（単独マスク型）",
+        "result": "棄却",
+        "evidence": "非因果上限モデル（shape_future）でも NISQA 3.17 に留まり、因果単体 v14.0（3.50）が上回った。"
+      },
+      {
+        "hypothesis": "v15 960 点 STFT の単一フレーム損失微調整（Stage 15-D）",
+        "result": "0-CU 中止",
+        "evidence": "男性低声 F0=89 Hz は 1.78 ビン/倍音しかなく、v15-C でも 1-T0 NCCF 0.682 → 0.679・ブラインド 0勝0敗8分。v16 倍音コムへ転換。"
+      },
+      {
+        "hypothesis": "Stage-1B 後段での因果 WPE-RLS ＋ +20 ms 先読み拡張",
+        "result": "NO-GO",
+        "evidence": "0-CU 反証（#827）で理想 5 回反復オラクル WPE ですら room_5 箱鳴り +0.08 dB、+20 ms 差分 +0.000 dB。+0 ms を維持。"
+      },
+      {
+        "hypothesis": "語頭無保護の ACSelectiveTailLoss / w_box / valley_2048",
+        "result": "NO-GO",
+        "evidence": "7 アーム 0-CU 対決（#837）で過ゲートや胸声歪みを発生。40 ms 語頭保護付き Opus コア案（A2_OPUS）が圧勝。"
+      },
+      {
+        "hypothesis": "固定係数のピッチコムを音声出力へ直接乗算する後段 DSP",
+        "result": "NO-GO",
+        "evidence": "理想 F0 でも room_4 -4.91 pt・room_2 -0.92 pt 劣化（#899）。H_v / U_v はニューラル入力特徴量としてのみ採用。"
+      },
+      {
+        "hypothesis": "Stage 16-A 主経路での 1-NFE MeanFlow JVP 自己整合損失",
+        "result": "NO-GO",
+        "evidence": "0-CU 比較（#903）で +0.072 dB PTR（基準 +0.50 dB 未達・コスト 2.1 倍）。固定倍音位相 e-bar 案（+1.5–1.75 dB）を採用。"
+      },
+      {
+        "hypothesis": "RIR 位相不整合下の複素 MSE（L_harm_mean）直接適用・breath_head 初期投入",
+        "result": "0-CU 検挙",
+        "evidence": "Stage 16-A 0-CU プローブ（#921）で room_5 が -3.62 dB 収縮（v5.0 -7.08）・呼吸雑音が変化の 19% 占有。振幅＋過剰 U_v 主体と breath_ramp=0 へ修正。"
+      },
+      {
+        "hypothesis": "無学習固定傾斜 BWE による電話帯域マイクの高域拡張",
+        "result": "NO-GO",
+        "evidence": "room/mic_3 で LSD -0.33 dB 悪化かつ clean_1 / mic_4 で誤発火（#827）。学習型軽量包絡 MLP＋厳格バイパスで再設計。"
+      },
+      {
+        "hypothesis": "位相や声の合間の静けさ・強弱コントラストを単純に強調",
+        "result": "棄却",
+        "evidence": "v12 診断で合間を完全正解に置換しても NISQA 2.86 → 2.85、単純強調は不自然な脈動ノイズを誘発。"
+      }
+    ]
+  },
+  "charts": {
+    "rtf_budget": {
+      "target_ms": 3.5,
+      "hop_ms": 10.0,
+      "bars": [
+        {
+          "label": "v11 R4 BWE-on（旧・負荷時）",
+          "segments": [
+            {
+              "name": "全体推論",
+              "ms": 6.64,
+              "color": "#fb7185"
+            }
+          ],
+          "total_ms": 6.64,
+          "p99_ms": 10.71,
+          "status": "over"
+        },
+        {
+          "label": "v11 R4 1,165ノード（ベース）",
+          "segments": [
+            {
+              "name": "FP32 GRU 16層",
+              "ms": 1.55,
+              "color": "#f97316"
+            },
+            {
+              "name": "その他 INT8",
+              "ms": 1.57,
+              "color": "#38bdf8"
+            }
+          ],
+          "total_ms": 3.12,
+          "p99_ms": 3.9,
+          "status": "near"
+        },
+        {
+          "label": "v13 純C フル稼働（AVX-512）",
+          "segments": [
+            {
+              "name": "Stage-1 Native",
+              "ms": 2.05,
+              "color": "#64748b"
+            },
+            {
+              "name": "純C後段+結合",
+              "ms": 0.16,
+              "color": "#94a3b8"
+            }
+          ],
+          "total_ms": 2.21,
+          "p99_ms": 3.48,
+          "status": "ok"
+        },
+        {
+          "label": "v15-C Full（純C Vocos + Mic v3）",
+          "segments": [
+            {
+              "name": "FastGRU v2 親",
+              "ms": 1.82,
+              "color": "#38bdf8"
+            },
+            {
+              "name": "純C Vocos + Mic v3",
+              "ms": 0.021,
+              "color": "#34d399"
+            }
+          ],
+          "total_ms": 1.84,
+          "p99_ms": 2.3,
+          "status": "ok"
+        },
+        {
+          "label": "v16 統合アリーナ目標（設計予算）",
+          "segments": [
+            {
+              "name": "FastGRU v2 + 特徴",
+              "ms": 1.92,
+              "color": "#38bdf8"
+            },
+            {
+              "name": "Vocos + Mic v4-Slim",
+              "ms": 0.12,
+              "color": "#34d399"
+            }
+          ],
+          "total_ms": 2.04,
+          "p99_ms": 2.95,
+          "status": "ok"
+        }
+      ],
+      "macs_breakdown": [
+        {
+          "name": "GRU (16層・FP32残存)",
+          "macs": 34603008,
+          "pct": 49.6,
+          "color": "#f97316"
+        },
+        {
+          "name": "全結合 (Gemm)",
+          "macs": 22310912,
+          "pct": 32.0,
+          "color": "#38bdf8"
+        },
+        {
+          "name": "畳み込み (Conv)",
+          "macs": 6825448,
+          "pct": 9.8,
+          "color": "#a78bfa"
+        },
+        {
+          "name": "行列積 (MatMul)",
+          "macs": 6028288,
+          "pct": 8.6,
+          "color": "#34d399"
+        }
+      ],
+      "macs_total": 69767656,
+      "gru_time_pct": 39.2
+    },
+    "grafting_ceiling": {
+      "scope": "24場面（定常雑音・残響・残響＋雑音・打鍵、各6場面）",
+      "baseline_nisqa": 2.86,
+      "reference_nisqa": 4.44,
+      "items": [
+        {
+          "id": "ours",
+          "label": "v12 base そのまま",
+          "nisqa": 2.86,
+          "v5": 70.8,
+          "wer": 12.8,
+          "category": "base"
+        },
+        {
+          "id": "clean_pauses",
+          "label": "声の合間だけ正解",
+          "nisqa": 2.85,
+          "v5": 71.6,
+          "wer": 13.3,
+          "category": "low"
+        },
+        {
+          "id": "blurred_30ms",
+          "label": "481本（30msぼかし）",
+          "nisqa": 3.01,
+          "v5": 82.0,
+          "wer": 3.9,
+          "category": "low"
+        },
+        {
+          "id": "clean_phase",
+          "label": "位相だけ正解",
+          "nisqa": 3.06,
+          "v5": 71.2,
+          "wer": 12.1,
+          "category": "low"
+        },
+        {
+          "id": "only_put_back",
+          "label": "削れた音を戻すだけ",
+          "nisqa": 3.28,
+          "v5": 77.7,
+          "wer": 4.8,
+          "category": "mid"
+        },
+        {
+          "id": "band_32",
+          "label": "32帯域の音量だけ",
+          "nisqa": 3.42,
+          "v5": 82.3,
+          "wer": 2.6,
+          "category": "mid"
+        },
+        {
+          "id": "only_remove",
+          "label": "余分な音を消すだけ",
+          "nisqa": 3.64,
+          "v5": 76.9,
+          "wer": 3.6,
+          "category": "mid"
+        },
+        {
+          "id": "sidon_spec",
+          "label": "Sidon強さの形＋v12位相",
+          "nisqa": 3.76,
+          "v5": 66.6,
+          "wer": 8.8,
+          "category": "sota"
+        },
+        {
+          "id": "band_64",
+          "label": "64帯域の音量",
+          "nisqa": 3.83,
+          "v5": 84.1,
+          "wer": 1.9,
+          "category": "high"
+        },
+        {
+          "id": "below_4k",
+          "label": "481本（4kHz以下だけ）",
+          "nisqa": 3.91,
+          "v5": 80.3,
+          "wer": 1.7,
+          "category": "high"
+        },
+        {
+          "id": "band_128",
+          "label": "128帯域の音量",
+          "nisqa": 4.12,
+          "v5": 84.3,
+          "wer": 2.0,
+          "category": "high"
+        },
+        {
+          "id": "clean_spec",
+          "label": "481本 細部包絡（位相v12）",
+          "nisqa": 4.25,
+          "v5": 85.1,
+          "wer": 1.4,
+          "category": "target"
+        },
+        {
+          "id": "clean_speech",
+          "label": "発話区間すべて正解",
+          "nisqa": 4.38,
+          "v5": 98.4,
+          "wer": 0.8,
+          "category": "ref"
+        },
+        {
+          "id": "reference",
+          "label": "正解 Clean (24場面)",
+          "nisqa": 4.44,
+          "v5": 100.0,
+          "wer": 0.0,
+          "category": "ref"
+        }
+      ]
+    }
+  },
+  "v13_tracker": [
+    {
+      "id": "w1-research-opus",
+      "wave": "Wave 1",
+      "title": "v13 理論書 ＆ 監査統合追補（3本柱・事前固定ゲート確定）",
+      "owner": "research-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "3本柱・追補(#15)・G0 10項目・v5.0凍結/v5.1併記確定",
+      "summary": "壁1・壁2の統一病理を定式化し、監査(#10)との統合追補で0-CU検証手順を確定完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w1-auditor-astra",
+      "wave": "Wave 1",
+      "title": "ML・C++ DSP・Rust RT・評価基盤 総合コード監査",
+      "owner": "auditor-astra",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "全17件特定 (Critical 4 / High 10 / Medium 3) ・ Codex 残量 36.0%",
+      "summary": "restore 3重バグ、acoustics/shape欠陥、V10 PDC 40ms不整合、v5 Band 0死バンド、Rust RT欠陥、16-GRU FP32放置を完全特定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w1-impl-neon",
+      "wave": "Wave 1",
+      "title": "0-CU ベースライン欠測補完 ＆ Stage-1 RTF 壁突破 (1.70 ms)",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "follow_breath 1.696 ms (RTF 0.170) / R4 1.705 ms (1.83×高速化)",
+      "summary": "DPRNN 999ノード化＋19KB CustomOp (FastBiGRUInt8) で壁3を突破。AVX2でも 2.383 ms。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w1-pages-neon",
+      "wave": "Wave 1",
+      "title": "研究・ベンチマーク総合ポータル刷新＆継続ライブ公開",
+      "owner": "pages-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "全14モデル・監査17+6件・RTF突破・Opus 5.6最終決定・MCP反映",
+      "summary": "GitHub Pages ポータル v2.0 を構築・継続更新し、公開前セキュリティ監査 PASS 状態でライブ配信中。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "opus56-review",
+      "wave": "Wave 2",
+      "title": "Claude Opus 5.6 ブレークスルー再設計 ＆ 最終E1決定 (#40)",
+      "owner": "research-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "提案B 2腕 (0.00ms, 8.3〜11.8 CU) 採択・8バグ特定・P1〜P14仕様確定",
+      "summary": "既存GAN死文化(1.9908)と8箇所の先行バグを特定し、提案B 2腕(B_reg vs B_gan)＋D単独warmup＋P1〜P14 preflight 仕様を確定完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "fastgru-audit",
+      "wave": "Wave 2",
+      "title": "fast_gru_op.c C/SIMD/RT 安全性監査（実DLLスイープ検証）",
+      "owner": "auditor-astra",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "採用推奨（統合前 Critical 2 / High 3 修正要）・Codex残量 36.0%",
+      "summary": "0-Alloc/0-Lock/VNNI余裕690倍を確認。FG-01〜FG-05 の修正仕様を確定し FastGRU v2 班へ引き継ぎ。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "env-opt",
+      "wave": "Wave 2",
+      "title": "開発環境最適化 ＆ 常駐 MCP App「ClearVoice Research」構築 (#42)",
+      "owner": "env-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "doctor PASS=6/0/0 ・ MCP App JSON-RPC 5/5 PASS ・ Refresh HTTP 200",
+      "summary": "AGENT.md/cv_env.ps1/doctor.py整備に加え、サイドバー常駐ライブ監視 MCP App プラグインを構築・即時反映完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w2-impl-g0-mic-e1",
+      "wave": "Wave 2",
+      "title": "0-CU G0 決定的実証・柱2 マイク v1・E1 preflight",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "pytest 19/19 PASS / G0-D0(1.9908)・G0-3(6.62dB)・G0-4(0.00dB)・v5.1逆転実証",
+      "summary": "既存GAN完全死文化・低域DF未活用・116帯域トラフ改善0.00dB・v5.1逆転を0 CUで完全実証。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w25-acoustics-spec",
+      "wave": "Wave 2.5",
+      "title": "Opus 5.6 音響物理・柱2 v2 数理仕様 ＆ C++/Rust 最小差分設計 (#43)",
+      "owner": "research-acoustics-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "claude-opus-5-6 / 残量 5h 48.3%・7d 81.3% / @impl-mic へ引き継ぎ済",
+      "summary": "P2_T6/G0_7/P2_T7/狭Qディエッサの厳密数式と、C++ pureOnnxStem・V10 PDC・MicStageV2・Rust SPSC 最小差分設計を完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w25-stage1b-prep",
+      "wave": "Wave 2.5",
+      "title": "提案B P1〜P14 全 14/14 PASS ＆ Pre-GPU 独立監査 CONDITIONAL GO",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "P1 val_auc=0.9258 / l_disc=1.5932 / 近道 0.499〜0.505 / P6 -158.89 dBFS / 45/45 PASS",
+      "summary": "純6ヘッド WeightNorm MRD と空間マスク付き深層FMで全14ゲート・45単体テスト完全PASS。auditor-astra 独立監査で PG-01/02/03 約20行修正後即 GO 判定を獲得。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w25-fastgru-v2",
+      "wave": "Wave 2.5",
+      "title": "FastGRU v2 (dfp_8.50MB) 製品統合承認 ＆ 独立 SIMD/RT 監査 PASS",
+      "owner": "impl-fastgru / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "FG-01..06完治・8T並列競合0・54場面パリティPASS・AVX-512 ~1.9ms / AVX2 ~2.5ms",
+      "summary": "COFF .data=0B / スタック<4KB / 8T×200反復ファズ全ISA差0.0。dfp_8.50MB 単一モデルで54場面パリティ(Δ=-0.121/-0.098)と無音0.0を独立監査で承認。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w25-mic-v2",
+      "wave": "Wave 2.5",
+      "title": "柱2 マイク v2 (mic_v13_v2.py) 実装・独立監査合格（研究ゲート承認）",
+      "owner": "impl-mic",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "独立監査 PASS (リーク0・7/7 PASS) / 良好28場面 -0.001pt / 近接FP 1.0% / 0.1236ms",
+      "summary": "auditor-astra 独立監査でデータ分離・リークゼロ・7/7 PASS を確認し研究ゲート承認（C++統合時の指摘3点も確定）。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "wave3-g4-pilot",
+      "wave": "Wave 3",
+      "title": "Wave 3 step_01500 完走・W9 公平プローブ・Astra 6.3 30場面聴取 完了",
+      "owner": "train-lead / qa-lead",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "NISQA +0.256/+0.330・CER -0.83pp / Astra 30場面 +0.00 (0/30/0) / W9 +0.1499 SUPPORTED",
+      "summary": "自動指標は突破・劣化0だがデコーダ微調整(0.42dB)では聴感差未達と誠実に確定。W9公平プローブ(+0.1499, 5/5 fold正)と静穏時交互RTF(AVX-512 mean 2.426/2.785ms, p99 C++課題)を完了。Colab 1,402.41 CU / Codex 35.0%。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w4-opus56-spec",
+      "wave": "Wave 3",
+      "title": "Wave 4 Opus 5.6 設計完了（10倍高速学習 ＆ Neumann Air 4.8–20 kHz）",
+      "owner": "research-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "L_hc gather化 (5.4→0.4〜0.6s/step, G4 2.1〜3.1CU) / Neumann Air ≤0.35ms・7重門",
+      "summary": "OPUS56_WAVE4_NEUMANN_AIR_AND_FAST_TRAIN.md 完了。reuse=1 ビット一致プリフェッチと追加FFT 0・7重反ハルシネーション門の設計を確定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w4-fasttrain-neumann",
+      "wave": "Wave 3",
+      "title": "Wave 4 実装 ＆ 独立監査 PASS（10倍高速学習 ＆ NeumannAirV13）",
+      "owner": "impl-fastgru / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "fast_prefetch 2.91x/L_hc 6.20x (差0.0) / NeumannAir 害ゼロ27場面0発火 / フル構成 2.11ms (RTF 0.21)",
+      "summary": "auditor-systems 独立監査で fast_prefetch.py 本番承認・neumann_air_v13.py 害ゼロ＆反ハルシネーション全PASS（テスト16/16 PASS、Codex 0回・残量 36.0%維持）。Stage-1 + Mic v2 + NeumannAir 合計 ~2.11–2.14 ms (RTF 0.21)。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w5-opus56-roadmap",
+      "wave": "Wave 3",
+      "title": "Opus 5.6 精密診断 (CER ゆれ実証) ＆ Wave 5 ロードマップ策定 (#142)",
+      "owner": "research-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "Claude 残量 5h 68.7%・7d 97.4% / W_(1000,1500]・頑健CER・W5-A/W5-P 4分岐確定",
+      "summary": "24場面 CER の 1.6pp beam=1 ゆれを原票実証し、頑健CER・B_base混入0%窓平均・DPRNN最終2層+出口結合層解凍 (W5-A) と片側オンセット損失 (W5-P) の決定木を確定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w5-zero-cu-prep",
+      "wave": "Wave 3",
+      "title": "Wave 5 0-CU 先行実装（窓平均・stage1_b_fast・頑健CER・Mic直列分析）",
+      "owner": "impl-fastgru / impl-mic / env-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "extract_ema_window / 頑健CER(0.11pp PASS) / stage1_b_fast / 履歴同期 完了",
+      "summary": "step_01500 完走待ちの間に W_(1000,1500] 抽出器、stage1_b_fast.py (W5-A/W5-P)、頑健CER (beam=5, 8条件)、Mic v2 直列低下切り分け、履歴同期を並列実装中。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w5a-next-breakthrough",
+      "wave": "Wave 3",
+      "title": "対照 Track 1: W5-A step_00500 爆速実音聴取で EARLY STOP 確定 (~1.1 CU 節約 → v14 本番へ)",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "18場面+実音聴取(2m17s): room_noise_5 J7 +51窓・music_2 voice -12.01pt・room_5 J4 +0.53dB → EARLY STOP (~1.1 CU節約)",
+      "summary": "step_00500 の 0-CU 途中評価と爆速実音聴取の両方で旧パイプライン3大欠陥による声欠落・語尾残響膨張を確認し、後半 500 step を即停止。節約した ~1.1 CU を Phase B (~0.02 CU) と v14 本番 div4_job.py (~1.63 CU) へ集中投入！",
+      "updated_at": "2026-12-25",
+      "eta": "~20:35 JST 開始 → ~22:15 JST 頃"
+    },
+    {
+      "id": "w5r-reverb-trio",
+      "wave": "Wave 3",
+      "title": "Wave 5R 3者並列診断・設計確定（4大真犯人特定 ＆ +20ms FutureTapBranch）",
+      "owner": "auditor-astra / research-opus / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "4大真犯人特定 / +20ms 150-350Hz CV-NMSE -4.015→-4.340dB (+30ms -4.627dB) / <0.01ms負荷",
+      "summary": "20ms反射込み教師(+11.2dB)・粗い射影P盲点＆識別器1/7.4反応・L_off 96.16%勾配ゼロ・非最小位相一次反射(p90 30.8dB)の4大真犯人を特定。W5-R0 (+0ms) vs W5-R20 (+20ms, +6,528 params) の公平対決設計を確定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w5r-impl-0cu",
+      "wave": "Wave 3",
+      "title": "Track 2 W5-R 0-CU 4ゲート決着 ＆ Pre-GPU 再監査 PASS（GPU GO）",
+      "owner": "impl-fastgru / impl-mic",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "L_phi P9 3.17e-8 / L_LF 1.000x / 9/9 pytest PASS / step_01500 2step実走 PASS",
+      "summary": "Blocker 1〜4 すべて完治し、auditor-systems 独立再監査で W5-R0・W5-A 両方とも PASS（GPU GO）を取得完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w5r-gate-r0",
+      "wave": "Wave 3",
+      "title": "Gate R0 現行 20 ms 教師天井実測（Astra 6.3 8場面ブラインド）",
+      "owner": "impl-mic",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "ref2.wav 総合 98.44/100点 (残響+雑音 100.00・残響 96.88・8/8勝) / 対B_base +38.44 / Codex消費 0.0%",
+      "summary": "現行 20ms 教師自体が Clean 比 98.44 点と判明し「教師変更不要」を確定。距離拡張＋L_tail＋箱鳴り射影＋未来先読みで教師水準へ引き上げる方針が確定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w5r-colab-train",
+      "wave": "Wave 3",
+      "title": "Track 2: W5-R0 実音聴取で撤退確定（黄金 step_00250 raw 保全 → Wave 6 へ切替）",
+      "owner": "impl-neon / impl-fastgru",
+      "status": "done",
+      "progress_pct": 100,
+      "eta": "step_500 ~20:30〜20:33 / 完走 ~21:25〜21:30 JST",
+      "metrics": "30 WAV実音聴取済(Codex 0%) / room_5 J4 -0.95dB 改善 vs quiet_6(J7 144→244)・music_2(voice -5.91)・高域子音(-3.04dB)削れ / 残高 1,398.81 CU",
+      "summary": "一律 w_tail=0.30 の二律背反を 30 WAV 実音聴取で確定し、step_00500 で撤退。無歪みで v5.1 +1.163・quiet_6 +10.84・J7 -229窓を達成した黄金 step_00250 raw を保全し、Wave 6（B0子音保護＋選択的尾損失＋異方性WPE）へ直行決定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-fasttools-done",
+      "wave": "Wave 3",
+      "title": "先行高速検証ツール整備（fast_test_v13 / eval_w5r_midflight）",
+      "owner": "impl-mic / env-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "日常45テスト 18.33秒 / W5-R0 18場面途中評価 ウォーム 33.63秒",
+      "summary": "GPU待ちゼロ開発を支える超高速スモークテストと凍結前段キャッシュ付き18場面途中評価器を整備完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-v14-discovery",
+      "wave": "Wave 3",
+      "title": "純C Full-Chain p99突破 (1.957/3.168ms) ＆ Wave 6 hybrid_rir.py 完了",
+      "owner": "impl-neon / research-opus / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "Full-Chain p99 3.168ms PASS / 純C後段 0.010ms / OOD clean_5 0.000pt / hybrid_rir 5/5 PASS",
+      "summary": "純C mic_air_native.c で製品速度 p99 壁を完全突破し、OOD 非会話ガードで clean_5 (-21.68→0.000pt) を完全解消。colab/v14/hybrid_rir.py (5/5 PASS) も実装完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-c0-b0-pass",
+      "wave": "Wave 3",
+      "title": "Wave 6 (v14) 0-CU 反証ゲート C-0 ＆ B0 — 両方 PASS (GO / READY)",
+      "owner": "auditor-astra",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "C-0: T60誤差 14.17/13.50% (≤20%) / B0: 語頭40ms勾配 0.0・40–150ms -2.233dB・こもり -0.0001dB",
+      "summary": "48 kHz 物理補完 RIR (hybrid_rir.py) の帯域隠し反証 C-0 と語頭40ms歯擦音保護つき高域尾減衰 B0 が 0 CU で完全合格。Codex 残量 35.0% 維持。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w5-native-audit-patch",
+      "wave": "Wave 3",
+      "title": "純C Full-Chain 独立監査 正式 PASS（製品 src/dsp/ 統合承認！）",
+      "owner": "auditor-systems / impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "PASS昇格: M-1(213→0ビン)・M-2(0除算0)・B-1(p99 3.4789ms)・未定義シンボル0・警告0",
+      "summary": "auditor-systems 独立スポット再検証により CONDITIONAL PASS → 正式 PASS（製品 src/dsp/ 統合承認）へ昇格完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-trainer-audit",
+      "wave": "Wave 3",
+      "title": "Wave 6 (v14) 統合トレーナー先行実装 (7/7 PASS) ＆ 監査 CONDITIONAL",
+      "owner": "impl-neon / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "W6-M1/M3 完治・9/9 PASS (4.15s) / コミット cbfa4b2 済",
+      "summary": "stage1_b_v14_w6.py 先行実装・W6-M1/M3 完治・9/9 PASS (4.15s) 完了（コミット cbfa4b2 / afbb1d5 済）。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-opus56-4div-research",
+      "wave": "Wave 3",
+      "title": "Claude Opus 5.6 (opus[1m]) 全4部門（＋第4部門第2波）完全コンプリート！",
+      "owner": "research-opus / acoustics / arch / data (Opus 5.6)",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "NISQA 3.385→3.85+ 予算(+0.465: ①+0.120 ②+0.050 ③+0.060 ④+0.235) / 第3: 0.02-0.06ms HPF-Resynth / 第4W2: 両側逆補正+ERB重みMRD(<=3CU)",
+      "summary": "第1(SelectiveTailLoss+B0)・第2(+0ms 0.109ms 異方性WPE)・第3(960点Vorbis窓0.18dB限界解明＆0.02-0.06ms時間領域ピッチ適応コムHPF-Resynth)・第4&W2(両側逆補正＋ERB知覚MRD＋ソフト可聴マスク<=3CU)の全設計を完走。現在 0-CU 反証＆Carbon High 競合監査へ連鎖中。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-div4-probe-breakthrough",
+      "wave": "Wave 3",
+      "title": "0-CU 反証 probe_div4 歴史的大実証（GAN aud_m 16.8倍回復 ＆ C-0 RWCP 37室 PASS）",
+      "owner": "impl-neon / research-data-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "aud_m 4.5→2.25: 誤通過 94.83%→0.00%・声の芯勾配 2.90%→48.77% (16.8倍) / C-0 beta=1.00: T60誤差 5.96%・MAE 0.856dB PASS / 着色混入 70.10%",
+      "summary": "Opus 5.6 第4部門の仮説を 0-CU 実測で完全裏取り。現行 GAN の aud_m (-90dB) 素通しバグにより高域へ 87.4% 吸い取られていた勾配が 1 行修正で声の芯へ 16.8 倍回復し、C-0 も実測 RWCP 37 室で堂々 PASS。直ちに Wave 6 新モジュール実装へ進行中。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-div2-wpe-probe-done",
+      "wave": "Wave 3",
+      "title": "第2部門 0-CU 反証 probe_lookahead_wpe 完了（WPE/先読み棄却・過去-240ms疎拡張 +0.228dB 発掘）",
+      "owner": "impl-mic / research-acoustics-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "WPE RETREAT (オラクル J4 -0.077dB) / 未来+10–30ms NO-GO (ΔJ4 -0.0002dB) / 節約 4.6–6.0 CU / 金脈: +0ms 過去-240ms疎拡張 +0.228dB (10/12勝・深残響4/4)",
+      "summary": "6分・0.00 CU で後段単一ビン線形WPEと未来先読みを完全棄却し 4.6–6.0 CU を節約。一方 +0 ms のまま過去受容野を -240 ms へ疎拡張 (sparse_long) する方向でのみ +0.228 dB (tail +0.361 dB, clean悪化 0/4) の明確な残響情報を発掘。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-core-modules-19pass",
+      "wave": "Wave 3",
+      "title": "Wave 6 核心2モジュール実装完了 ＆ 19/19 テスト完全 PASS（0.00 CU）",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "PerceptualDiscriminator (声の芯 3.60%→26.21% = 7.3倍 / hard2.25 7.6倍) / SelectiveTailLoss (誤発火0.0・room_5捕捉0.9812・w_sel<=0.05) / 19/19 PASS",
+      "summary": "PerceptualDiscriminator＋両側マイク逆補正 GS（末尾 STFT ゼロ除算 8,908 バグ事前完治）＋remap_snr と SelectiveTailLoss (P1–P5) を新規実装し全 19 テスト完全合格。直ちに本番統合トレーナー div4_train.py 実装へ移行。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-carbon-audit-div12",
+      "wave": "Wave 3",
+      "title": "Carbon High 異種モデル競合数理監査 (Div1/Div2) 完了 — DIV1-B1/B2 事前防止",
+      "owner": "auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "CONDITIONAL GO / detach漏れ0・非残響行勾配0.0確認 / DIV1-B1(P14抜け道→OFF)・DIV1-B2(floor_db)・DIV2-B1/B2 摘出",
+      "summary": "Opus 5.6 第1/2部門の数理仕様を独立コード反証。voiced_off_ceiling の 0.8x P14 抜け道 (DIV1-B1) と無音帯域 st 張り付き (DIV1-B2) を GPU 起動前に完全摘出し div4_train.py へ即反映。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-div3-hpf-probe-done",
+      "wave": "Wave 3",
+      "title": "第3部門 HPF-Resynth 0-CU 反証完了（L4/L6 PASS・Arm 1a v5.1 +2.71・216 WAV保存）",
+      "owner": "impl-mic / research-arch-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "L4特異性(5c逆符号)・L6 9重保護(無音/囁き/打鍵 0発火, 息0.01/笑い0.05dB) PASS / Arm1a v5.1 +2.707pt / P0位相枝 0CU棄却",
+      "summary": "24場面×10腕＋54場面保護を136秒・0CUで反証。ピッチ同期谷除去の物理特異性と9重保護を実証し、P0位相枝を0CU棄却。Phase B NISQA相乗り用216 WAVを保存済。現在 +0ms 過去疎拡張 sparse_past_horizon 深掘り中。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-sparse-past-negctrl-done",
+      "wave": "Wave 3",
+      "title": "0-CU 陰性対照反証 probe_sparse_past_horizon 完了（偽金脈暴破・Wave 6 本線集中確定）",
+      "owner": "impl-mic",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "2秒シフト陰性対照 +0.567dB > sparse_360 +0.134dB (固定疎タップ NO-GO) / 本物信号: 深残響 100–2.5kHz 実数包絡 -240〜-480ms (+0.283dB)",
+      "summary": "同一区間・16タップ固定・2秒シフト陰性対照の4重反証により #388 の sparse_long は複素Ridge過学習軽減アーチファクトと100%特定。不要な実装・CU投資を完全回避し、既存DPRNN/GRU再帰＋Wave 6本線へ全集中確定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-div4-train-26pass",
+      "wave": "Wave 3",
+      "title": "Wave 6 (v14) div4_train ＆ div4_job 完全 GPU GO 確定！（32/32 PASS・ワンコマンド即発射待機）",
+      "owner": "impl-neon / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "div4_train 29/29 + div4_job 3/3 PASS (0CU) / 28ファイル SHA-256照合 / 500 step 試算 T4 1.625 CU・G4 2.375 CU",
+      "summary": "div4_train.py (D4-B1〜B4b/M1 完治) に加え専用 Colab ラッパー div4_job.py (2構成 dry-run PASS・Active 0 自動検証) も完成。W5-A 完了＆23:31 JST Claude 第2波直後にワンコマンド即発射可能。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-mic-v3-and-phase-b",
+      "wave": "Wave 3",
+      "title": "Mic v3 実音聴取25本 GO確定 (未知区間 tone +29.7pt・スマホ3秒ペア校正UX) ＆ Phase B パック完成",
+      "owner": "impl-mic",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "25 WAV実音聴取 GO (Codex 0%) / 未知3-8s +26.5〜+29.7pt / リンギング・サ行刺さり0 / clean_5無傷 / Phase B ~0.02 CU",
+      "summary": "実音聴取で安価マイクの箱鳴りやラベリアの硬さが大口径コンデンサー風の艶に激変することを確認し製品 UX 採用 GO！スマホ MEMS 3秒同時録音ペア校正＋有声連動正ブースト保護＋端帯域クランプ (+6/-8 dB) の3要件を確定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "v14-v15-two-stage-rocket",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "「別次元の手」v14 (1-NFE +8.41dB) ＆ v15 実音声学習 0-CU 完全 PASS (γ 368倍開閉・SNR +8.30dB)！",
+      "owner": "impl-neon / Opus 5.6 4部門",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "v15実音声25step: clean_1 γ=0.0019 (SNR 43.96dB) vs room_5 γ=0.7003 (368倍・複素L1 -62.2%・SNR +8.30dB) / 1-hop 3.81e-6 / 3-Stem -142.33dB / 0.123ms",
+      "summary": "v15_hybrid_prototype.py (1.225M・18KB・INT8+iSTFT 0.123ms) が実音声 clean_1 を 43.96 dB 無傷保護しながら room_5 の複素残差を直接学習できることを 0-CU で完全実証！23:31 JST Claude 第2波へ全実測データ直結済。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "v14-phase-coherent-distill-done",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "v14 位相コヒーレンス損失 (100.1%保持) ＆ 非因果特権教師 1-step 蒸留フック 5/5 PASS",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "MSE 1.55%/L1 9.16% → PhaseCoherence 100.1% (尖度 99.85%) / room_5 位相誤差: 入力1.477→B_gan 1.425 (0.05差!) / +0ms 学生 1-step 蒸留 3.541→3.480",
+      "summary": "瞬時周波数・群遅延位相コヒーレンス損失と非因果特権教師 1-step 分布整合蒸留フックを 0-CU 実装＆5/5 PASS。現行 B_gan の残響位相ボトルネック（入力比 0.05 改善止まり）を数値直撃し、23:31 JST Claude 第2波へ直結。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "w6-mic-v3-product-54eval",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "Mic v3 製品版 (Mode B/C) 実装＆54場面実測完了（v5.0 76.04 [+1.31]・0.0099 ms/hop・無音床完治）",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "Mode C: all54 v5.0 76.04(+1.31)/v5.1 67.05(+1.09)・mic 80.87(+11.83)・tone 66.95(+22.17)・0.0099ms/hop・12B状態 / Mode B: mic4..6 tone +12.42",
+      "summary": "端帯域+6/-8dBクランプ＋有声ゲート正ブーストを組み込んだ製品版 mic_v3_mode_bc.py を実装 (7/7 PASS) し54場面実測。旧版+4.5〜+8.2dBの無音床悪化を全6場面完治 (-1.21〜+0.02dB) しつつ clean 無傷・超軽量 0.0099ms/hop を実証。現在純C版実装中。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "v15-native-budget-audit",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "v15 因果 ConvNeXt-Vocos 純C / AVX-512 INT8 事前予算監査 — CONDITIONAL GO（合算 p99 3.311ms）",
+      "owner": "auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "INT8重み 1.26MB(-73.2%) / L1dホット 38.19KB / 1.216M MACs/hop / 純C AVX-512 合算 mean 2.023・p99 3.311ms <= 3.50ms (AVX2 3.371ms GO)",
+      "summary": "ORT第2セッション直列は p99 3.78ms で不採用、純C Freestanding 単一アリーナ統合なら Full-Chain 合算 p99 3.311ms (マージン +0.189ms) で成立と確定。γ=0 スキップ時のリング凍結防止等 3 大リスクを整理し Claude Div 3 第2波へ接続。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "v14-mic-v3-native-audit-pass",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "Mic v3 純C Freestanding (mic_v3_native.c) 実装＆独立安全性監査 完全 PASS（0.18 µs/hop）",
+      "owner": "impl-neon / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "0.18 µs/hop (10msの0.002%) / 12B状態 / 警告0・未定義シンボル0 / 実音声誤差 2.98e-8 / 独立監査 PASS(ブロッカー0)・6/6 PASS (0f3ac4d)",
+      "summary": "CRT/libm 非依存 Freestanding DLL として実装し、大振幅 1e30f・Denormal・NaN/±Inf 自己回復・8スレッド並列・端帯域+6/-8dB境界すべて独立監査 PASS。サニタイズ2点も完治し DspEngine.cpp ドロップイン統合準備完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "v14-v15-opus56-wave2-4div",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "Claude Opus 5.6 (opus[1m]) 4部門 第2波 — 4/4 全部門完走 ＆ v14.1 6/6 PASS！",
+      "owner": "Opus 5.6 4部門 (research-*)",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "Div1(v141_losses 6/6 PASS, 38fcd45) / Div2+3(V15_UNIFIED_CONTRACT, ac0de6f) / Div4(hubert-base-ls960 3軸クリーン・Mic v3無改変DSP統合)",
+      "summary": "全4部門の第2波設計が完全完走。v14.1 独立損失モジュールは全0-CUゲート6/6 PASS (構造下限対比96.8%圧縮)、v15は単一正本契約 V15_UNIFIED_CONTRACT (1.265MiB単一アリーナ・P7違反0/10万) へ一本化、Div 4は3軸商用クリーンSSL選定とMic v3無改変DspEngine.cpp統合仕様を確定。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "v14-wave1-div4-t4-live",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "★ 本命 v14.0 Wave 1 完走 (1.59 CU) — 54場面歴代最高更新 (単体 75.13 / Full 77.35)！",
+      "owner": "impl-fastgru",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "v14.0単体: v5.0 75.13/v5.1 66.76/NISQA 3.496/CER 9.13% / Full+Mic v3: v5.0 77.35/v5.1 67.77/NISQA 3.505(因果初3.50突破!)/CER 7.17% — 21系統正式登録済",
+      "summary": "全500 step エラーゼロ完走 (1.59 CU・Active 0 照合済)。因果 +0ms 単体で非因果研究上限 (75.1) を突破し、Mic v3 Mode C 併用で v5.0 77.35 / v5.1 67.77 の歴史的新記録を達成！公開試聴スタジオへ 2 系統 (12 FLAC) を即追加完了。",
+      "updated_at": "2026-12-25"
+    },
+    {
+      "id": "v15-unified-model-5pass",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "v15 単一正本契約モデル (v15_unified_model.py) 5/5 PASS (f4125d0) → Pure-C カーネル実装中",
+      "owner": "impl-neon / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "1,201,955 params / P7違反 0/100,048 / 3-ISA整数差 0 / 3-Stem -140.7dB / clean_1 SNR 136.51dB・room_5 +3.86dB / Div 4 競合レビュー CONDITIONAL GO",
+      "summary": "V15_UNIFIED_CONTRACT 100% 準拠の統一モデルを 0-CU 実装＆全 5 統合ゲート 5/5 PASS。Div 4 競合レビューも 5 点の実装トラップを事前撃墜し CONDITIONAL GO。直ちに Pure-C Freestanding カーネル v15_native.c 実装へ進行中。",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "v15-native-kernel-t1t5-pass",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "★ v15 純 C カーネル (v15_native.c) 独立安全性監査 完全 PASS — VNNI p99 0.0538ms (合算 3.260ms)！",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "独立監査 PASS (ブロッカー0) / 単独再実測 VNNI 0.0374/p99 0.0538ms (合算 3.260ms)・AVX2 合算 3.266ms / 8T並列ビット一致 0.0 / 4OBJ同時リンク衝突 0",
+      "summary": "70パターン異常値・Denormal 2.47µs・C++20 4オブジェクト同時リンク・8スレッド4,000hop並列・CRC32/OOB改ざん拒否すべて独立監査 PASS！DspEngine.cpp 統合 GO 確定。",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "v15-train-and-v141-ssl-complete",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "★ v15_train.py (4/4 PASS) ＆ v14.1 clean_ssl_loss.py (4/4 PASS) 完成 — 全0-CUパーツ100%揃い！",
+      "owner": "impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "v15_train: 4/4 PASS (f8a4b63, --resume 0.0, DLL実機照合PASS, 勾配比<=0.60) / clean_ssl_loss: 4/4 PASS (hubert-base-ls960 3軸クリーン・残響尾勾配 0.0)",
+      "summary": "v15 フル学習トレーナー（V15ResynthTargetConfig 1フラグ差替・2段階backward・QAT）と v14.1 商用クリーン SSL 知覚損失（G-SSL-1〜5 全合格）が完成。v14.1 と v15 の全 0-CU 事前実装・独立監査が 100% コンプリート！",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "phase-b-complete-and-hpf-nogo",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "★ Phase B 11系統完走 — 自社全13モデル欠測完全ゼロ ＆ HPF-Resynth 第2関門 NO-GO 確定",
+      "owner": "impl-mic / pages-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "6モデル27指標実測補完 (~0.13 CU, dnsmos True, 欠測0) / HPF-Resynth: Arm1a +0.094 (<+0.30)・Arm1b +0.028 (<+0.10) → NO-GO (v15 studio_early20 一本化)",
+      "summary": "Phase B 11系統を一括実測し自社全13モデルの NISQA/DNSMOS/WER 欠測を完全解消（v13 フル構成 3.37/2.91/7.9%）。同時に第3部門 HPF-Resynth 第2関門を仮説棄却し、v15 ターゲットを studio_early20 へ一本化確定。",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "dashboard-listening-studio-102flac",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "★ 比較サイト試聴スタジオ公開（6場面×29系統 = 174 FLAC・v16.0 最終優勝モデル 2 系統収録！）",
+      "owner": "impl-mic / impl-neon / pages-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "174 FLAC (39.45 MB <= 100 MB) / 29系統 (v16_0_winner_solo & v16_0_winner_full 追加・既存162本SHA-256完全不変) / 監査違反 0 件",
+      "summary": "v14〜v15 全世代に続き Phase 0 出荷確定の v16.0 倍音コム残響除去 (単体) と v16.0 スタジオ統合 (+Mic v3) を増分追加し、全 29 系統・174 本の 48 kHz ロスレス FLAC を同期 A/B 比較試聴スタジオとして公開。",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "v141-t4-r2-live",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "★ v14.1 完走＆NISQA 3.5150 歴代最高更新！（全23モデル内部欠測完全ゼロ達成）",
+      "owner": "impl-fastgru / impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "v14.1単体: NISQA 3.5111(24:3.434)・CER 8.37%(-0.76pp)・v5.0 75.09 / Full: NISQA 3.5150(歴代最高!)・DNSMOS 2.8976・match_24 0.694・v5.0 77.35",
+      "summary": "全500 step エラーゼロ完走 (1.67 CU) 後、4点モデルスープ＆実音聴取で W250-500 a=0.50 を v14.1 正式版および v15 凍結親へ満場一致選定。54場面評価と 126 FLAC 試聴スタジオ増分追加を完了！",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "workspace-slim-and-v15-launch-plan",
+      "wave": "Wave 4 (v14/v15)",
+      "title": "ワークスペース -129.7 GB スリム化 ＆ v15 本学習移行完了",
+      "owner": "impl-neon / env-neon / pages-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "容量 218GB→88.3GB (-129.7GB, fast_test 45/45 PASS) / v15 Pre-Flight ~04:10 → Stage 15-A 突入 ~04:28 → 全評価＆Astra盲検 ~05:25–05:45 JST",
+      "summary": "研究資産 100% 温存のまま 129.7 GB を削減完了。現在 v15_job.py の実機重み総点検と試聴スタジオ v15 増分対応を進めており、v14.1 完走直後の ~04:28 JST に v15 Stage 15-A 本学習へ自動突入予定。",
+      "updated_at": "2026-12-26",
+      "eta": "完了"
+    },
+    {
+      "id": "v15-stage15a-gpu-live",
+      "wave": "Wave 5 (v15)",
+      "title": "★ v15 Stage 15-A2 全指標実測完了 — 全25モデル内部欠測完全ゼロ・v15 Full DNSMOS 2.8981 歴代最高＆CER 8.19%！",
+      "owner": "impl-fastgru / impl-neon",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "v15単体: v5.0 75.08/NISQA 3.5066/DNSMOS 2.8917/CER 8.91% / v15 Full: v5.0 77.358/NISQA 3.5108/DNSMOS 2.8981 (24: 2.9043 歴代最高!)/CER 8.185% (-0.109pp) / 純C 0.02122ms",
+      "summary": "loss_rev='a2' 4点外科手術により 0.53 CU で完走後、隔離 CPU VM にて 54場面 NISQA/DNSMOS/CER をエラー 0/54 で全項目実測完了。全 25 モデルの内部欠測完全ゼロを達成し、v15 Full は v5.0・DNSMOS ともに歴代最高を更新！",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "v15-stage15b-audit-pass",
+      "wave": "Wave 5 (v15)",
+      "title": "★ 新王者 v15 Stage 15-B 全指標実測完了 — 全27モデル欠測ゼロ・Full DNSMOS 2.9008 初の2.90突破！",
+      "owner": "impl-neon / auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "単体: v5.0 75.154/NISQA 3.5096/DNSMOS 2.8932/CER 8.004% (-0.363pp) / Full: v5.0 77.407/NISQA 3.5140 (24: 3.4625)/DNSMOS 2.9008 (初の2.90突破!)/CER 24=12.622% / 0.96+0.06 CU・Active 0",
+      "summary": "500 step・0.96 CU 完走後、隔離 CPU VM (0.06 CU) にて 54場面 NISQA/DNSMOS/CER をエラー 0/54 で全項目実測完了。全27モデルの内部音質欠測完全ゼロを達成し、v15-B Full は v5.0 77.407・DNSMOS 2.9008・NISQA 24=3.4625・match_24 0.695 の全世代最高を更新！",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "v15-stage15c-audible-breakthrough",
+      "wave": "Wave 5 (v15)",
+      "title": "★ 歴史的快挙！v15 Stage 15-C 全指標確定 — Full NISQA 3.6016 (24: 3.6044) 初の 3.60 突破＆全29モデル欠測ゼロ！",
+      "owner": "research-arch-opus / research-opus / impl-neon / impl-fastgru",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "v15-C単体: NISQA 3.5758(+0.0662)/24:3.5417(+0.1044)・DNSMOS 2.8898(BAK 3.9162)・CER 9.67% / v15-C Full: NISQA 3.6016(+0.0876 初の3.60突破!)/24:3.6044(+0.1419・9分類8勝1分0敗)・DNSMOS 2.8968・CER 8.439%(-0.109pp) / Active 0",
+      "summary": "6-head MRD GAN＋HuBERT SSL の効果が 54場面 NISQA で歴史的に炸裂！v15-C Full は 5軸全面向上・9分類8勝1分0敗で全世代初の NISQA 3.60 突破を達成し、全29モデル内部音質欠測完全ゼロを実現（0.93+0.06 CU・残高 1,388.55 CU）。",
+      "updated_at": "2026-12-26"
+    },
+    {
+      "id": "v16-stage16a-and-micv4",
+      "wave": "Wave 6 (v16)",
+      "title": "★ Phase 0: v16.0 最終出荷確定（全指標欠測ゼロ・Astra 80.94・43.87µs/hop・174 FLAC公開！）",
+      "owner": "impl-fastgru / research-arch-opus",
+      "status": "done",
+      "progress_pct": 100,
+      "metrics": "単体: v5.0 75.056 / NISQA 3.5079 / DNSMOS 2.8783 / CER 8.439% / D_DTR +0.415dB | 統合(+Mic v3 6場面限定): v5.0 76.383 / v5.1 67.747 / NISQA 3.5144 / Astra 80.94 (0W8T0L・Clean/mic_4=100) / 0.05 CU・Active 0",
+      "summary": "v16.0 最終優勝モデル (blend_15_20 / Rev5 Pure-C) の 54場面 NISQA/DNSMOS/CER 全指標実測が完了（欠測 0・clean/quiet/mic CER 0.000%）。v16.1 は 0-CU 反証でスキップ確定し、本命 Phase 2: v17.0 へ直行！",
+      "updated_at": "12/26 14:29",
+      "eta": "~15:20 JST"
+    },
+    {
+      "id": "v16-mic-v4-slim-relay",
+      "wave": "Wave 6 (v16)",
+      "title": "Mic v4-Slim 無状態リレー Leg 6 完了（誤発火 0・狭帯域 K2 採用整理）",
+      "owner": "impl-neon",
+      "status": "completed",
+      "progress_pct": 100,
+      "eta": "完了",
+      "metrics": "全帰無誤発火 0 hop / 単一4族符号 90.9% / K2 100% / 冷 L2 1.86/2.93 µs",
+      "summary": "Leg 6 で叫び声含む全帰無誤発火 0 hop と独立多話者全 5 族初発火を達成。完成資産の狭帯域 K2 を V15.1-A / v16-C へ採用整理し一区切り。",
+      "updated_at": "12/26 14:29"
+    },
+    {
+      "id": "v16-astra-ultra-3tracks",
+      "wave": "Wave 6 (v16)",
+      "title": "GPT-6.3 Astra ultra 5 トラック全完遂 ＆ v16-B +10/+20 ms 反証 NO-GO",
+      "owner": "auditor-systems / research-acoustics / research-data / auditor-astra / research-opus / impl-mic",
+      "status": "completed",
+      "progress_pct": 100,
+      "eta": "完了",
+      "metrics": "5 トラック全完了 / Track F→Rev4 7/7 貢献 / v16-B +10/+20 ms NO-GO (+0.00 ms 維持)",
+      "summary": "Track A/B/C/E/F 全完了。Track F が Rev4 7/7 突破に直結し、Track A ベースの v16-B 0-CU 反証で追加遅延不要（+0.00 ms 維持）を確定。",
+      "updated_at": "12/26 14:29"
+    },
+    {
+      "id": "v15-cpp-p99-audit",
+      "wave": "Wave 5 (v15)",
+      "title": "Astra ultra C/C++ リアルタイムエンジン深層監査（2.20 MiB 統合アリーナ設計）",
+      "owner": "auditor-systems",
+      "status": "done",
+      "progress_pct": 100,
+      "eta": "完了",
+      "metrics": "p99 3.48 ms の 82% が OS 揺らぎと特定 / スタック 91 KB / alloc 128回/hop",
+      "summary": "既存 p99 悪化要因と競合 5 箇所を完全特定し、p99 < 3.00 ms を狙う 2.20 MiB ゼロ確保統合アリーナ設計を完了。",
+      "updated_at": "12/26 10:15"
+    },
+    {
+      "id": "v17-geodesic-pll-phase2",
+      "wave": "Wave 7 (v17.0)",
+      "title": "★ Phase 2: v17.0（原音アンカー測地線＋2次連続PLL）0-CU 反証テスト T01..T15 ＆ 上限比較 Arm A..E 稼働中！",
+      "owner": "impl-fastgru / coordinator",
+      "status": "in_progress",
+      "progress_pct": 25,
+      "metrics": "v16.1 0-CU 棄却 (~25 CU節約) → T01..T15 反証＋Arm A..E × {+0,+10,+20ms} (~22:25–40 JST) → H100⇄G4 本学習 → 実機アプリ/VST3",
+      "summary": "v16.1 を 0-CU 反証で完全スキップし、残高 1,385.15 CU を本命 v17.0 へ集中投入。現在 0-CU で原音アンカー測地線・2次 Type-II PLL の反証テストと先読み遅延上限を検証中。",
+      "updated_at": "2026-12-26"
+    }
+  ],
+  "recent_commits": [
+    {
+      "hash": "9b8a1e4",
+      "date": "2026-12-26 18:33",
+      "subject": "v16: Stage 16-A Rev5, 41us Pure-C native runtime, 54-scene eval & V15.1-A+K2 probe"
+    },
+    {
+      "hash": "85ac64a",
+      "date": "2026-12-26 14:30",
+      "subject": "v16: Stage 16-A Rev4 7/7 GO, v16-B 0-CU NO-GO, Track A/F & Mic v4-Slim Leg 6"
+    },
+    {
+      "hash": "9b47564",
+      "date": "2026-12-26 13:05",
+      "subject": "v16: batch commit 7 completed tracks, Stage 16-A Rev2 54/54 PASS, V15.1-A G0 & metrics"
+    },
+    {
+      "hash": "ae2e8f9",
+      "date": "2026-12-26 12:08",
+      "subject": "v16: commit Mic v4-Slim Leg 3 ref & report (39/40 PASS)"
+    },
+    {
+      "hash": "2db938b",
+      "date": "2026-12-26 12:03",
+      "subject": "dashboard/v16: revamp public dashboard, add Stage 16-A 0-CU probe & V15.1-A unified spec"
+    },
+    {
+      "hash": "5000358",
+      "date": "2026-12-26 11:30",
+      "subject": "v15/v16: record Stage 15-C final metrics/blind audit, v16 specs & core 38/38 PASS"
+    },
+    {
+      "hash": "169c9ef",
+      "date": "2026-12-26 10:16",
+      "subject": "v15: add Opus V15.1-A spec, Astra ultra audits, and eval/listening pack bug fixes"
+    },
+    {
+      "hash": "4ec365c",
+      "date": "2026-12-26 09:43",
+      "subject": "v15: add audited Stage 15-C implementation, tests, and Astra ultra research policy"
+    },
+    {
+      "hash": "5a0b8de",
+      "date": "2026-12-26 09:11",
+      "subject": "v15: record Wave A Astra designs, 0-CU WPE/BWE & Stage 15-C A/B probes, and 27-model complete metrics"
+    },
+    {
+      "hash": "0f1268a",
+      "date": "2026-12-26 08:28",
+      "subject": "feat(v15): record Stage 15-B completion/blind test, Stage 15-C 0-CU unlock proof & 3 Opus specs + history sync"
+    }
+  ],
+  "wave1_audit": {
+    "doc": "docs/research_notes/v13/SYSTEM_AND_CODE_AUDIT.md",
+    "total": 17,
+    "counts": {
+      "critical": 4,
+      "high": 10,
+      "medium": 3
+    },
+    "codex_quota_remaining_pct": 35.0,
+    "codex_quota_note": "gpt-6.3-astra 7日間残量 35.0%（30場面聴取消費わずか 1.0%、保全枠 10〜15% に対し十分温存）",
+    "top_findings": [
+      {
+        "severity": "critical",
+        "area": "ML / restore",
+        "title": "restore (step_01200) が R4 (70.5→68.1) と v12 (73.1→70.6) を双方悪化させた3重バグ",
+        "details": [
+          "BiasCorrectedModelEMA を num_updates=0 で再生成（Step 1 で単一バッチ生重み 81.8% 混入し12,000 step分のEMA平滑表現を破壊）＋ AdamW モーメント破棄 ＋ ウォームアップ0での 20倍 LR ジャンプ",
+          "AlignedPolishLoss の無音床判定 silent = power.sum(-1) == 0.0 が実録音発話クリップの 100% で恒等 False（休止ノイズ抑制勾配が崩壊: v12 Noise 79.4→74.3）",
+          "step=1200 では GAN・HuBERT・LTASS Judge がすべて無効なまま Frame-CVaR (0.35) が倍音山谷を平均化し、全帯域 thump_loss (cutoff_hz=0.0) が男性 F0 帯を削る（v12 Tone 68.3→63.2）"
+        ]
+      },
+      {
+        "severity": "critical",
+        "area": "ML / Data & Loss",
+        "title": "acoustics.py の安価マイク癖の正解ターゲット焼き込み ＆ shape.py:116 マスク漏れ",
+        "details": [
+          "sample_mic_filter を教師 voice 自体に畳み込み、かつ実録音ノイズには非適用で合成ノイズのみ適用の物理矛盾",
+          "第2段 shape.py:116 の fine 損失に self.on マスクが漏れ、休止床を -67 dBFS からコーパス暗騒音 -55 dBFS へ引き戻し",
+          "mic_stage.py:71 の無減衰 self.top 永久凍結も特定"
+        ]
+      },
+      {
+        "severity": "critical",
+        "area": "C++ DSP",
+        "title": "V10系3フラグの PDC・Dry 整列 40 ms (1,920 samples) 不整合",
+        "details": [
+          "enableV10Frozen / enableV10_1 / enableV10_1_1 が UltraLow (1,008 samples) 強制に対し、getLatencySamples・prepare・reset・process* の6箇所で StudioMax (2,928 samples) のまま動作"
+        ]
+      },
+      {
+        "severity": "high",
+        "area": "Eval & C++ ギャップ",
+        "title": "Benchmark v5 数理バグ ＆ 出荷プリセット乖離（盲目 StudioMicMatcher 既定ON）",
+        "details": [
+          "ml/benchmark_v5/score.py: Band 0 (62.5 Hz) が 0ビン死バンド＆<70.3 Hz 全採点外、voice 重み計 0.75、学習ノイズ投稿者2名リーク",
+          "出荷4プリセットで 10/10 話者悪化実証済みの盲目 StudioMicMatcher (0.50〜0.65) が既定ON、--preset clean_stem でも6層改変が混入"
+        ]
+      },
+      {
+        "severity": "high",
+        "area": "Rust RT & ONNX RTF",
+        "title": "RT コールバック安全性欠陥 ＆ 16-GRU FP32 放置ボトルネック",
+        "details": [
+          "usb_mic.rs: MMCSS 1ms スレッドでの Mutex::lock 二重取得とブロッキング TCP write_all / ffi.rs: 64スピン打ち切りによる推論中 prepare/reset 失敗",
+          "export_int8.py: MACs 50% を占める 16個の GRU・Conv・/refiner/・/df_dec/ が全て FP32 放置で 3.51 ms > 3.50 ms"
+        ]
+      }
+    ],
+    "fastgru_audit": {
+      "doc": "docs/research_notes/v13/AUDIT_WAVE25_FASTGRU_V2.md",
+      "verdict": "FastGRU v2・Mic v2・Wave 4・純Cフルチェーン すべて正式 PASS（製品 src/dsp/ 統合承認済）",
+      "counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 2,
+        "total": 2
+      },
+      "codex_quota_remaining_pct": 35.0,
+      "items": [
+        {
+          "id": "FastGRU v2",
+          "sev": "ok",
+          "text": "FG-01..06 全完治・COFF .data=0B / 最大スタック 3,960 B < 4 KB / 8T×200反復+異常値ファズ全ISA最大差 0.0・pytest 5/5 PASS"
+        },
+        {
+          "id": "dfp_8.50MB",
+          "sev": "ok",
+          "text": "単一8.50MB (/enc/dprnn_df/ 32 MatMul FP32保護) で54場面パリティ完全達成: AVX-512 (v5.0 Δ=-0.121 / SQNR 50.48dB)・AVX2 (Δ=-0.098 / 50.64dB)・無音 0.0"
+        },
+        {
+          "id": "RTF換算",
+          "sev": "ok",
+          "text": "無負荷換算 AVX-512 ~1.82–1.97 ms (p99 ~2.27 ms) / AVX2 ~2.49–2.60 ms (p99 ~3.45 ms) — 双方 <= 3.5 ms 達成"
+        },
+        {
+          "id": "Mic v2 監査",
+          "sev": "ok",
+          "text": "auditor-astra 独立監査合格（リークゼロ・7/7 PASS・研究ゲート承認・Codex残量 36.0%維持）"
+        },
+        {
+          "id": "Mic C++統合",
+          "sev": "high",
+          "text": "C++統合時メモ3点: ①差分EQ/3ステム経路接続 ②ProximityEstimatorV2 の因果化(片側リークピーク) ③大声リセットの冒頭0.5s限定ガード"
+        },
+        {
+          "id": "Pre-GPU 監査",
+          "sev": "ok",
+          "text": "P1〜P14 14/14 PASS・45/45 pytest PASS・stage1_b_job VM終了保証 PASS。PG-01(GPU D-gate fail-fast)・PG-02(再開時二重warmup防止)・PG-03(save_every=250等) 約20行修正後即 GO（Codex残量 36.0%維持）"
+        },
+        {
+          "id": "Wave 4 Prefetch",
+          "sev": "ok",
+          "text": "fast_prefetch.py 本番承認 PASS: reuse=1固定・clips=8強制・ビット完全一致 max_diff=0.0・供給 2.91x (重畳待ち中央値 2.91ms)・L_hc 6.20x 高速化 (勾配差 0.00)・リーク 0"
+        },
+        {
+          "id": "Wave 4 NeumannAir",
+          "sev": "ok",
+          "text": "neumann_air_v13.py 害ゼロ・反ハルシネーション全 PASS: v5 27場面発火 0 (Δ=0.000pt)・R24 -78.8 dBFS / R21 -82.8 dBFS・VCTK LPF 8-14kHz LSD +3.64〜+18.32 dB・mic_1..3 全3場面改善 (Chain-FB +0.927pt)・CPU 1T 最重 0.1961 ms (閉鎖時 0.0541 ms)"
+        },
+        {
+          "id": "フル構成 RTF",
+          "sev": "ok",
+          "text": "Stage-1 FastGRU v2 (1.82 ms) + Mic v13 v2 (0.12 ms) + NeumannAirV13 (0.17 ms, 最重 0.20 ms) = 合計 ~2.11–2.14 ms / 10 ms hop (RTF 0.21 << 目標 0.35)"
+        },
+        {
+          "id": "純C Full-Chain監査",
+          "sev": "ok",
+          "text": "正式 PASS (#315 製品 src/dsp/ 統合承認): M-1(213→0ビン)・M-2(ゼロ除算0)・B-1(mic_on 600/600・air 516/600 で mean 2.2144 / p99 3.4789ms <= 3.50ms、後段 0.0247/0.0445ms)・未定義シンボル0・可変グローバル0・警告0。"
+        }
+      ]
+    },
+    "env_optimization": {
+      "status": "doctor PASS=6/0/0 ・ MCP App JSON-RPC 5/5 PASS",
+      "items": [
+        "常駐ライブ監視 MCP App プラグイン ClearVoice Research 完成 (#42): stdio JSON-RPC 5/5 PASS・RefreshMcpServers HTTP 200・3タブ(進行トラック/スコア比較/実証&文書)＋15秒自動更新＋Colab CUライブ取得",
+        "AGENT.md 更新 (#24): Antigravity 内蔵 Claude/GPT 枠禁止・CLI ブリッジ徹底（Gemini 系ホスト固定・Astra 用 Codex 7日枠 10〜15% 温存）・v4.1/Core38 の罠・EMA/無音床不変条件を明文化",
+        "scripts/cv_env.ps1 / doctor.py / project_history.py (Rust対応): doctor PASS=6/WARN=0/FAIL=0 (2.10s)・pytest 7 passed・history check OK (40 files)"
+      ]
+    }
+  },
+  "v13_theory": {
+    "doc": "OPUS56_W5R_REVERB_AND_DEHOLLOW_DESIGN.md / CARBON_HIGH_W5R_REVERB_LOSS_AUDIT.md / REVERB_METALLIC_ROOT_CAUSE_AUDIO_DIAGNOSIS.md",
+    "unified_diagnosis": "壁1と壁2は「決めきれない量を決定論的に平均へ寄せる」同一病理。第2段3種の縮み σ_pred/(ρσ_y) = 0.77 / 0.84 / 0.86（説明分散約10%）。棄却済み仮説 18 件を体系整理。",
+    "gates": [
+      {
+        "stage": "P1〜P14",
+        "label": "14/14 PASS ＆ テスト 45/45 PASS",
+        "detail": "P1 val_auc=0.9258 / l_disc=1.5932 / 近道 0.499〜0.505 / P6 -158.89 dBFS / Pre-GPU 監査 CONDITIONAL GO"
+      },
+      {
+        "stage": "提案B 2腕",
+        "label": "Wave 3 本番学習 (RTX 4070, 0.00 CU)",
+        "detail": "Colab一時混雑(3h・237回, 0.00 CU安全停止)を受け、ローカル RTX 4070 (12GB / FP32 29.1 TFLOPS)＋隔離venvへピボット。20261225_v13_stage1b_rtx4070 稼働中"
+      },
+      {
+        "stage": "統合承認済",
+        "label": "FastGRU v2 + Mic v2",
+        "detail": "dfp_8.50MB 製品統合承認 (1.82〜1.97 / 2.49〜2.60 ms) ・ Mic v2 研究ゲート承認 (0.1236 ms)"
+      },
+      {
+        "stage": "Astra",
+        "label": "Astra 6.3 匿名聴取",
+        "detail": "保全済みの Codex 残量 36.0% を活用し独立ブラインド聴取で製品昇格判定"
+      }
+    ],
+    "pillars": [
+      {
+        "num": "柱 1・最終確定",
+        "title": "提案B 2腕 (B_reg vs B_gan, +0.00 ms) ＆ restore 廃止",
+        "budget": "8.3〜11.8 CU（停止線 13.5 CU / --max-cu 15）",
+        "summary": "Opus 5.6 最終決定(#40)により旧第2段を見送り、backbone.enc 凍結共有＋erb_dec/df_dec(96本複素DF)/refiner/alpha_head 直接微調整を採択。直交粗密分離射影P (bins 7..480)＋WeightNorm新識別器D-gate＋低域LF項で壁1と低域残響を同時突破。"
+      },
+      {
+        "num": "柱 2・6/7突破",
+        "title": "ゼロ参照・話者不変マイク物理エンジン v2 (0.1236 ms/hop)",
+        "budget": "0 CU・テスト 7/7 PASS・誤発火 0/28",
+        "summary": "mic_v13_v2.py で P2-T1(1.94dB)・P2-T3(0.00%)・P2-T4(4.37dB)・P2-T5(DAPS 2.31/1.32dB)・P2-T6(良好28場面 -0.001pt)・G0-7(FP 1.0%/距離誤差26.4%) を突破。P2-T7 騒音部屋は受入100%・1.40〜2.00 dB へ大幅改善（無雑音下限 1.29 dB により平均≤1.2 dB のみ未達）。"
+      },
+      {
+        "num": "柱 3・統合承認済",
+        "title": "FastGRU v2 単一 8.50 MB (AVX-512 ~1.9ms / AVX2 ~2.5ms)",
+        "budget": "FG-01..06 完治・8T並列競合0・54場面パリティPASS",
+        "summary": "auditor-systems 独立監査合格（製品 src/dsp/ 統合承認）。dfp_8.50MB 単一モデルで AVX-512 (Δ=-0.121 / SQNR 50.48 dB)・AVX2 (Δ=-0.098 / SQNR 50.64 dB) 両立、無音 0.0、COFF .data=0B / スタック <4KB を機械証明。"
+      }
+    ],
+    "opus56_review": {
+      "model": "Claude Opus 5.6 (claude-opus-5-6 / opus[1m], effort=high)",
+      "quota": "Claude 残量: 5時間枠 32.7% / 7日間枠 94.4%",
+      "findings": [
+        {
+          "tag": "Wave 5R 確定 (#210/213/214)",
+          "title": "残響・二重響き・金属感の 4大真犯人特定 ＆ 小幅先読み +20 ms FutureTapBranch (<0.01 ms)",
+          "detail": "4大真犯人: ①正解・識別器本物が20ms反射込み(最大+11.2dB)、②30ms×300Hz粗い射影Pで箱鳴り誤差の約半分が盲点化＋識別器の二重響き反応が白色雑音の1/7.4、③L_offの96.16%が勾配ゼロ＆L_LF/L_phi校正逆転で声移動量0.42dBに圧縮、④非最小位相一次反射は過去タップのみで解けない(＋room_2複素DF谷深p90 30.8dB)。解禁された小幅遅延+20msに対し、ゼロ初期化FutureTapBranch (+6,528 params・<0.01 ms) で W5-R0 (+0ms) vs W5-R20 (+20ms) を同一前段共有で公平対決（+20msで150–350Hz複素CV-NMSE -4.015→-4.340 dB、+30msで-4.627 dB）。"
+        },
+        {
+          "tag": "Wave 5 計画 (#142)",
+          "title": "0-CU 窓平均 W_(1000,1500]・頑健 CER 決着・W5-A (DPRNN最終2層+出口解凍) / W5-P 決定木",
+          "detail": "CER +1.43pp の約 1.6pp beam=1 測定ゆれを原票突合で実証（未決着扱い・頑健CER 8条件 beam=5 で決着）。step_01500 到着後は B_base 混入 0% の厳密差分窓平均 W_(1000,1500] を第1順位採点し、4分岐決定木で Astra 6.3 聴取 / W5-P (語中子音オンセット片側損失 L_on) / W5-A (DPRNN blocks[6:8]＋出口結合層解凍, 1,000 step, +0.00ms, 挑戦目標 NISQA54 3.80〜4.05) へ進む。"
+        },
+        {
+          "tag": "Wave 4 設計 (#122)",
+          "title": "10倍高速学習基盤 (0.40〜0.60 s/step) ＆ 高域 4.8–20 kHz Neumann Air (≤0.35 ms)",
+          "detail": "① L_hc (compute_harmonic_contrast_hinge) の Python 二重ループ GPU 添字参照 (2〜3秒占有) を CPU インデックス生成＋GPU gather 1回へベクトル化し、reuse=1 ビット一致プリフェッチ (clips=8)＋32本一括順伝播で 5.4 → 0.40〜0.60 s/step (本学習 10〜15分 / G4 2.1〜3.1 CU) を実現。② 高域復元器 neumann_air_v13.py (追加FFT 0・先読み0・≤0.35ms): 偶数ビン平行移動 {72,144,216}＋256フレーム周期 Vorbis STFT 雑音表＋7重インターロック反ハルシネーション門 G_air（G_air=0 時は1ビットも変更せず素通し）。"
+        },
+        {
+          "tag": "最終E1決定 (#40)",
+          "title": "提案B 2腕 (B_reg vs B_gan, +0.00 ms) 採択・見積り 8.3〜11.8 CU",
+          "detail": "旧E1第2段を見送り、凍結 backbone.enc (DPRNN 8層・演算約87%) の出力を両腕共有して erb_dec/df_dec(96本×9タップ複素DF)/refiner/alpha_head のみ学習（D単独warmup 300step＋本学習1,500step、停止線13.5 CU）。GPU起動前に WeightNorm化・真の話者分離・近道検査・l_low 200倍バグ等8箇所修正と P1〜P14 preflight を必須化。"
+        },
+        {
+          "tag": "音響・柱2 v2仕様 (#43)",
+          "title": "オンラインWelford＋GLRT近接分離＋参照側雑音加算Newton法＋狭Qディエッサ",
+          "detail": "P2_T6: O(1)オンラインWelford＋多フレーム対数尤度比ヒステリシス(OFF完全素通し)。G0_7: 音量条件付き形状回帰GLRT＋1D MAP/カルマン追跡(見込みFP 2〜3%・距離誤差16〜25%)。P2_T7: 参照側雑音加算の単調Newton法＋帯域逆変換。動的狭Qディエッサ(5〜10kHz, 0.02〜0.04ms/hop)。"
+        }
+      ]
+    }
+  },
+  "wave2_g0": {
+    "doc": "docs/research_notes/v13/WAVE2_G0_AND_MIC_RESULTS.md",
+    "summary": "0 CU・ローカルCPUで実施した G0 診断群と単体テスト 19/19 PASS により、これまでの頭打ち原因を 4 点の決定的数値で完全実証。",
+    "discoveries": [
+      {
+        "id": "G0-D0 / G0-9a",
+        "badge": "既存GAN死文化",
+        "severity": "danger",
+        "headline": "l_disc 末尾100平均 1.9908（≥1.9 割合 99.9%）",
+        "detail": "follow_breath 全2,000更新履歴で l_fm=0.0087、学習済みD勾配比 r0=0.0977 (<0.15埋没)。Opus 5.6 が指摘した既存 Phase3StudioDiscriminator の完全死文化を 100% 実証。"
+      },
+      {
+        "id": "G0-3",
+        "badge": "低域DF 6.62dB未活用",
+        "severity": "accent",
+        "headline": "150–250Hz: +9.31 → +4.52 → DF-6 CV -2.10 dB",
+        "detail": "残響12場面で因果線形 DF-6 (60ms) の CV が -2.10 dB (Oracle -2.71 dB / DF-32 -3.70 dB)。現行 9 タップ複素 DF ですら 6.62 dB 未活用であり、提案B (df_dec 微調整) を強く支持。"
+      },
+      {
+        "id": "G0-4",
+        "badge": "116帯域の物理限界",
+        "severity": "warn",
+        "headline": "4kHz以下倍音-トラフ比: Clean 18.00 vs shape 15.39 (改善 0.00 dB)",
+        "detail": "24場面有声の倍音−トラフ比は Clean 18.00 dB (≤1.5k: 26.66) に対し follow_breath 15.39 dB、shape_{small,large,future} すべて 15.39 dB (変化 0.00 dB)。ERB実数ゲインの限界を実証し複素DF直接微調整へ傾く決定的証拠。"
+      },
+      {
+        "id": "G0-B5",
+        "badge": "v5.1 順位逆転",
+        "severity": "purple",
+        "headline": "v5.1: follow_breath 66.08 < shape_small 66.79 (+0.71 pt)",
+        "detail": "Band 0修正・voice正規化・リーク2場面除外併記の v5.1 (Spearman 0.9879) で v5.0 の順位が逆転（shape_large 67.34 / shape_future 67.95）。"
+      }
+    ],
+    "other_g0": [
+      "G0-A6: shape_small の off 差し戻しで RMS -2.15 dB・v5.1 noise +0.720 pt [+0.433, +1.040] 回復（fine マスク漏れを実証、残り劣化対策に入力 +3 dB 上限が必須）",
+      "G0-A5: 実録雑音48例 mic 統一差 +0.076 dB (95% CI [-0.077, +0.252] ≤ 0.3 dB) → optional（E2 必須から除外可）",
+      "G0-8: intra_gru 32方向 z 平均 0.7059（層範囲 0.416〜0.864 で長期保持と局所追従が層別分化 → 現行重み＋CustomOp 路線が最適）"
+    ],
+    "mic_v1": {
+      "speed_ms": 0.1236,
+      "passed": [
+        "P2-T1 O(1) 話者予測: 1.9378 dB（≤2.0 dB PASS / 不変誤差 5.26e-13 dB）",
+        "P2-T3 Surrey 平坦110試行: 誤作動 0.00% / 最大損傷 0.000 dB（PASS）",
+        "P2-T4 POLIPHONE 400実録: 適用 4.60→4.37 dB / 非クリップ 3.38 dB（PASS）",
+        "P2-T5 DAPS 評価専用120組: 非クリップ 2.68→2.31 dB / 本人 1.44→1.32 dB（accept 100%）",
+        "P2-T6 Bench v5: 良好28場面 -0.314→-0.001 pt（誤発火 0/28）/ 色付き6場面 +0.167 pt（PASS）",
+        "G0-7 近接 vs 声量: 誤検出 18.0%→1.0% / 距離誤差 75.1%→mean 26.4%・med 21.4%（PASS）",
+        "速度・安全性: 0.1236 ms/hop (p99 0.4331 ms)・無音 0.0・因果差 0.0・テスト 7/7 PASS"
+      ],
+      "remaining": [
+        "P2-T7 騒音部屋自己声(10/20/30 dB): 受入100% PASS・誤差 3.11/3.33/2.98 → 2.00/1.58/1.40 dB（個人内内容差の無雑音下限 1.29 dB により全18試行平均 ≤1.2 dB 未達と正直記録）"
+      ]
+    },
+    "e1_preflight": {
+      "status": "P1〜P14 全 14/14 PASS ・ v13 テスト 45/45 PASS ・ Pre-GPU 監査 CONDITIONAL GO",
+      "detail": "純6ヘッド WeightNorm Log-STFT MRD による CPU D-gate (P1, step=550) が 4/4 完全PASS（val_auc=0.9258 [0.8826, 0.9673]・val_l_disc=1.5932 ≤ 1.60・近道3検査 0.4993/0.5011/0.5054・gap=0.0356）。P6 3成分再構成 -158.89 dBFS、P7 直交射影誤差 0.0。auditor-astra 独立監査で PG-01/02/03（約20行パッチ）適用後即 GO を取得し、Wave 3 G4 パイロット (≤15.0 CU) 発射直前。"
+    }
+  },
+  "wave3_midflight": {
+    "step": "1,500 / 1,500 完走・Astra 30場面聴取完了（Colab 1,402.41 CU [累計 0.29 CU] / Codex 残量 35.0%）",
+    "nisqa_wer_status": "Astra 30場面 +0.00 (劣化 0/30) ・ W9 公平プローブ SUPPORTED (+0.1499)",
+    "headline": "自動指標 (NISQA +0.330 / 頑健CER -0.83pp / v5.0 74.727) は突破、Astra 30場面は +0.00 (0/30/0) → W9 実証に基づき次本命 W5-A へ！",
+    "highlights": [
+      "Astra 6.3 30場面 FP32 聴取 (#193): 対照 40/40 合格・波形 SNR 中央値 26.34 dB で 4軸とも +0.00 (総合 76.08 / ノイズ 92.83 / 残響 85.83 / 自然さ 74.75)・勝敗 0/30/0・3点識別 10/30（偶然水準）。条件別課題は残響 67.92・残響＋雑音 58.33。",
+      "W9 公平プローブ (#188): 17話者 5-fold・PCA 512d 統一で 1–4 kHz 声包絡が出口圧縮層で +0.1499 (対称 +0.1142, 5/5全話者fold正) 欠落を実証 (SUPPORTED) → 次本命 W5-A の科学的根拠を確定。",
+      "静穏時交互 600 hop RTF (#188): AVX-512 平均 2.426 ms (単体) / 2.785 ms (直列) PASS、ただし Windows 背景負荷 (9.89%) 下 p99 は 3.723 / 4.414 ms（C++ 単体プロセス p99 実証と Python DSP の C++ 移植が製品化課題）。"
+    ],
+    "rows": [
+      {
+        "name": "B_base (follow_breath)",
+        "v50": 74.493,
+        "nisqa54": "3.1285",
+        "nisqa24": "2.8531",
+        "cer54": "8.50%",
+        "cer24": "12.48%",
+        "g04_4k": "15.39 / 22.39",
+        "g04_15k": "v5.1 66.08",
+        "ratio_tf": "pause +0.868dB",
+        "best": false
+      },
+      {
+        "name": "B_reg_W1000_1500",
+        "v50": 74.49,
+        "nisqa54": "3.1694 (+0.041)",
+        "nisqa24": "2.8852 (+0.032)",
+        "cer54": "7.13%",
+        "cer24": "10.67%",
+        "g04_4k": "回帰単独対照",
+        "g04_15k": "v5.1 65.99",
+        "ratio_tf": "pause -0.817dB",
+        "best": false
+      },
+      {
+        "name": "B_gan_ema (第2順位)",
+        "v50": 74.6,
+        "nisqa54": "3.2999 (+0.171)",
+        "nisqa24": "3.0755 (+0.222)",
+        "cer54": "8.04%",
+        "cer24": "12.56%",
+        "g04_4k": "全保護PASS",
+        "g04_15k": "v5.1 66.31",
+        "ratio_tf": "pause -0.365dB",
+        "best": false
+      },
+      {
+        "name": "B_gan_W1000_1500 ★",
+        "v50": 74.727,
+        "nisqa54": "3.3849 (+0.256)",
+        "nisqa24": "3.1826 (+0.330)",
+        "cer54": "7.67% (-0.83pp)",
+        "cer24": "11.91% (-0.57pp)",
+        "g04_4k": "≤1.5k +1.89dB",
+        "g04_15k": "v5.1 65.96",
+        "ratio_tf": "pause -0.657dB",
+        "best": true
+      }
+    ]
+  },
+  "live_eta": {
+    "updated_jst": "22:00 JST",
+    "gate_r0": {
+      "headline": "★ Phase 0: v16.0 最終確定（全31モデル欠測ゼロ・174 FLAC公開・Astra 80.94）→ v16.1 0-CU 棄却 → 本命 Phase 2: v17.0（原音アンカー測地線＋2次PLL）へ直行！",
+      "detail": "① v16.0 最終優勝モデル（blend_15_20 / Rev5 Pure-C 43.87 µs/hop・D_DTR +0.415 dB・CER 8.439%・clean/quiet/mic 0.000%・Astra 80.94）が全指標欠測 0 で出荷確定し、31 モデルリーダーボード＆174 本 48 kHz FLAC 試聴スタジオへ公開完了（残高 1,385.15 CU・Active 0 / 0.00/hr）！ ② v16.1 は 0-CU 反証（G0 初期反射 0/22 閉門 ＆ BWE 解析ベース優勢）で丸ごとスキップ確定し、確定ロードマップ [Phase 0: v16.0 出荷済 → Phase 2: v17.0 原音アンカー測地線＋2次PLL → Phase 3: 実機アプリ/VST3] へ前進！"
+    },
+    "items": [
+      {
+        "id": "eta-v17-t01-t15-g0-live",
+        "status": "running",
+        "title": "★ 稼働中 (0-CU): Phase 2: v17.0 第1関門 反証テスト T01..T15 ＆ 理想制御上限 Arm A..E × {+0, +10, +20 ms} 比較",
+        "eta": "完了見込 ~22:25〜22:40 JST (0.00 CU・CPU 1T)",
+        "detail": "原音アンカー測地線 V*exp(g_A*l + j*g_phi*psi) と 2次 Type-II PLL の 15 反証テストおよび 5 アーム×3 遅延上限を検証し、位相回転・先読み遅延の本命構成を確定。"
+      },
+      {
+        "id": "eta-v17-e2e-break-plateau-live",
+        "status": "running",
+        "title": "★ 稼働中 (0-CU): v14 天井突破 End-to-End v17.0 並列 5 トラック設計＆上限反証（Astra ultra×4 ＋ Opus 5.6×1）",
+        "eta": "完了見込 ~22:30〜22:50 JST (0.00 CU・CPU 1T)",
+        "detail": "①生入力Xマスク前複雑残響除去 ②Stage-1凍結解除＆容量拡張 ③全9カテゴリ残り25点解剖 ④Raw-X vs Post-V 0-CU比較 ⑤ゼロベース最強リアルタイムモデル提言を一斉稼働中。"
+      },
+      {
+        "id": "eta-v17-train-plan",
+        "status": "pending",
+        "title": "次ステップ: Phase 2: v17.0 H100 ⇄ G4 大規模本学習 → Phase 3: 実機 Windows 仮想マイクアプリ / VST3 プラグイン",
+        "eta": "v17.0 Pre-GPU 監査後 H100/G4 投入予定 (残高 1,385.15 CU・Active 0)",
+        "detail": "T01..T15 と G0 上限確認を通過次第、v16.1 を見送って温存した H100 ⇄ G4 予算を本命 v17.0 へ集中投入し、実機アプリ/VST3 出荷へ直結。"
+      },
+      {
+        "id": "eta-v161-zero-cu-skip",
+        "status": "done",
+        "title": "★ v16.1 0-CU 反証ゲート大金星（G0 初期反射 0/22 閉門・BWE 400-step 検証）→ 無駄学習 ~25 CU 完全回避・スキップ確定",
+        "eta": "完了 (21:56 JST・0.00 CU)",
+        "detail": "初期反射上限 +0.36/+0.70 pt および mic_3 主因が低域 -7.0 dB 不足であることを 0-CU で完全実証し、v16.1 丸ごとスキップ→v17.0 直行を決定。"
+      },
+      {
+        "id": "eta-v160-ship-done",
+        "status": "done",
+        "title": "★ Phase 0: v16.0 最終優勝モデル全指標実測（欠測 0・0.05 CU・Active 0）＆ 174 FLAC 試聴スタジオ公開完了",
+        "eta": "完了 (22:00 JST・残高 1,385.15 CU)",
+        "detail": "v16.0 単体 (NISQA 3.5079 / CER 8.439%) ＆ スタジオ統合 (v5.0 76.383 / NISQA 3.5144 / Astra 80.94 / 43.87 µs/hop) を 31 モデル＆174 FLAC へ公開。"
+      }
+    ]
+  },
+  "listening_progression": {
+    "summary": "Clean 原音を 100 点基準に、世代ごとのブラインド聴取と実音トリアージで「実際に耳で何が良くなり、何がまだ残っているか」を追跡しています。",
+    "current_focus": {
+      "title": "v15-B Full vs v15-C Full（Astra 6.3 匿名聴取 ＆ Gemini 実音診断）",
+      "date": "2026-12-26",
+      "badge": "対照 10/10 合格・音切れ 0 件",
+      "verdict": "自動指標 NISQA は難関 24 場面で 3.46 → 3.60（+0.14・9分類 8勝1分0敗）へ大きく伸びた一方、8 場面ブラインド採点は 81.88 vs 81.88（0勝0敗8分・確信識別 0/8）でした。",
+      "axes": [
+        {
+          "label": "ノイズ抑制",
+          "base": 98.44,
+          "cand": 98.44,
+          "diff": 0.0
+        },
+        {
+          "label": "残響除去",
+          "base": 87.5,
+          "cand": 87.5,
+          "diff": 0.0
+        },
+        {
+          "label": "声の自然さ",
+          "base": 80.94,
+          "cand": 80.94,
+          "diff": 0.0
+        },
+        {
+          "label": "総合音質",
+          "base": 81.88,
+          "cand": 81.88,
+          "diff": 0.0
+        }
+      ],
+      "conditions": [
+        {
+          "label": "クリーン保護 (clean_1)",
+          "score": 100.0,
+          "bottleneck": false
+        },
+        {
+          "label": "良質マイク保護 (mic_4)",
+          "score": 100.0,
+          "bottleneck": false
+        },
+        {
+          "label": "電話帯域マイク (mic_3)",
+          "score": 87.5,
+          "bottleneck": false
+        },
+        {
+          "label": "強残響の男性低声 (room_5)",
+          "score": 50.0,
+          "bottleneck": true
+        }
+      ],
+      "insight": "残響 room_5 が 50.0 点にとどまる物理原因は、単一フレーム 960 点 STFT では男性低声（F0 = 89 Hz）の倍音間隔が 1.78 ビンしかなく、倍音間の箱鳴りを削れないためです（1-T0 周期相関 NCCF: 0.682 → 0.679）。この診断結果を受け、v15 の単一フレーム損失微調整（Stage 15-D）を 0 CU で中止し、ピッチ同期倍音コム特徴量を持つ v16 へ方針転換しました。"
+    },
+    "history": [
+      {
+        "gen": "v8.2 → v11 R4",
+        "scope": "24場面（日英各12）",
+        "result": "自然さ +6.98 / 総合 +5.94（有意改善）",
+        "detail": "旧世代から INT8 高速基盤へ移行し、両順序一貫勝ち 6 件・一貫負け 0 件を達成。"
+      },
+      {
+        "gen": "v12 → v13 step_01500",
+        "scope": "30場面（AB/BA 反転）",
+        "result": "同点 30/30（確信識別は偶然水準 33%）",
+        "detail": "自動指標の壁1（NISQA 3.13 → 3.38）を突破した一方、発話中の箱鳴りはまだ耳に明確な差が出ないことを確認。"
+      },
+      {
+        "gen": "v13 → v15-B Full",
+        "scope": "8場面（AB/BA 反転）",
+        "result": "0勝0敗8分（clean_1/mic_4 = 100点）",
+        "detail": "v5.0 77.41・DNSMOS 2.90 を達成しつつ、残響 room_5（50 点）の 200–900 Hz 箱鳴りを最優先課題として特定。"
+      },
+      {
+        "gen": "v15-B → v15-C Full",
+        "scope": "8場面（AB/BA 反転）＋ 54場面自動評価",
+        "result": "0勝0敗8分（NISQA 24場面 +0.14・史上初 3.60 突破）",
+        "detail": "960 点 STFT 単一フレーム限界（NCCF 0.679）を証明し、Stage 15-D を 0 CU 中止して v16 倍音コムへ移行確定。"
+      }
+    ]
+  },
+  "generation_architecture": {
+    "timeline": [
+      {
+        "gen": "v11 R4 → v12",
+        "title": "高速 INT8 基盤と 3 つの壁の解明",
+        "metrics": "v5.0 68.1 → 74.5 / NISQA 3.13 / 1.70 ms",
+        "summary": "雑音 3,621 種学習とブレス保護を確立。一方、マスク型回帰損失による「平均崩壊」と 3 つの壁を特定。",
+        "state": "done"
+      },
+      {
+        "gen": "v13 Wave 1–3",
+        "title": "反崩壊 GAN ＆ FastGRU v2 純 C 高速化",
+        "metrics": "v5.0 74.8 / NISQA 3.38 / p99 3.48 ms",
+        "summary": "直交射影 GAN で NISQA を +0.25 突破し、純 C FastGRU v2 で CPU 1T リアルタイム予算を初クリア。",
+        "state": "done"
+      },
+      {
+        "gen": "v14.0 → v14.1",
+        "title": "知覚 MRD・重みスープ・Mic v3 3秒校正",
+        "metrics": "v5.0 77.35 / NISQA 3.5150 / CER 8.3%",
+        "summary": "因果単体で初めて NISQA 3.51 を突破し、3 秒本人音色校正（Mic v3 純 C 0.18 µs）で実用完成度を大幅に向上。",
+        "state": "done"
+      },
+      {
+        "gen": "v15-B → v15-C",
+        "title": "因果 ConvNeXt-Vocos・史上初 NISQA 3.60 突破",
+        "metrics": "v5.0 77.41 (15-B) / NISQA 3.6016 (15-C) / 純C 1.84 ms",
+        "summary": "マスク型を卒業する保護ゲート付きフーリエ再合成を純 C 0.021 ms で統合。NISQA 24場面 3.6044 を達成し、低声残響の単一フレーム限界を特定。",
+        "state": "done"
+      },
+      {
+        "gen": "v16（現在進行中）",
+        "title": "ピッチ同期倍音コム・Mic v4-Slim・商用超教師蒸留",
+        "metrics": "コア 38/38 PASS / Mic v4-Slim 1.53 µs / 0-CU 検挙5点修正中",
+        "summary": "低声の倍音間箱鳴りを直接見分ける特徴量（H_v / U_v）と、Astra ultra 並列研究・無状態リレー検証器で「耳で明確に勝つ」段階へ挑戦中。",
+        "state": "active"
+      }
+    ],
+    "pillars_v16": [
+      {
+        "num": "柱 1",
+        "budget": "コア 38/38 PASS・0-CU 修正中",
+        "title": "ピッチ同期チャープ倍音コム ＆ 5 群勾配正規化",
+        "summary": "前後対称チャープ整合で H_v（声の倍音）と U_v（倍音間の残響・箱鳴り）を 136 次元特徴として抽出。0-CU プローブで検挙した位相不整合収縮等の 5 点を最小パッチで修正し、Colab T4 500 step 本学習へ投入します。"
+      },
+      {
+        "num": "柱 2",
+        "budget": "Astra ultra Track A 設計中",
+        "title": "サブバンド複素カルマン ＆ +10〜20 ms 低遅延比較",
+        "summary": "DSRS 室内モード SSM（23.5 KiB）と組み合わせ、+0.00 ms 標準モードと +10〜20 ms 高音質モードの両方で男性低声残響（room_5 = 50 pt → 80+ pt）の突破条件を検証します。"
+      },
+      {
+        "num": "柱 3",
+        "budget": "冷状態 1.53 / 2.53 µs・0/801 ヒス",
+        "title": "Mic v4-Slim（1,096 params 純 C）＆ フルバンド空気感",
+        "summary": "CRT なし純 C11 DLL（9,920 B）でゼロ参照ブラインド補正を実現し、Astra ultra Track B で安価マイクの 8–20 kHz 倍音密度と近接効果を安全に補完します。"
+      },
+      {
+        "num": "柱 4",
+        "budget": "<= 3.5〜4.0 CU・商用クリーン",
+        "title": "43.95M 超教師蒸留 ＆ 無状態リレー高速検証",
+        "summary": "100% 商用クリーン Bi-Conformer 超教師（Opus × Astra ultra 競合設計）で NISQA 3.85+ とブラインド勝ち越しを狙い、凍結 0-CU 評価器（< 2 秒）で学習前の無駄打ちを防ぎます。"
+      }
+    ]
+  }
+}
