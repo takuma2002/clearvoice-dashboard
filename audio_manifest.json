@@ -1,0 +1,2202 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-26T22:01:13+09:00",
+  "mode": "public",
+  "sample_rate": 48000,
+  "format": "FLAC 16-bit mono",
+  "total_files": 174,
+  "total_size_mb": 39.45,
+  "license_notice": "公開試聴パックの音声は CC-BY-4.0 (CSTR VCTK Corpus)、CC0-1.0 (Freesound 193816 by geoneo0)、および純粋物理合成ノイズ・RIR (MIT コード生成) のみを使用しています。非商用 (NC)・継承 (SA)・Sampling+ 音源は一切含まれません。",
+  "excluded_models": {
+    "sidon": "非商用データ混入・大型非リアルタイム外部モデルのため公開試聴の対象外",
+    "mossformer2_48k": "大型非リアルタイム外部モデル（手元出力 WAV 非保持）のため公開試聴の対象外",
+    "s1_b12000_then_sidon": "Sidon 後段結合（非リアルタイム・研究上限比較用）のため公開試聴の対象外"
+  },
+  "models": [
+    {
+      "id": "input",
+      "label": "未処理入力（ノイズ・残響あり）",
+      "short_name": "入力",
+      "group": "baseline",
+      "note": "モデルへ入力する前の元音声"
+    },
+    {
+      "id": "reference",
+      "label": "正解原音（スタジオ目標音）",
+      "short_name": "原音",
+      "group": "baseline",
+      "note": "クリーンな理想ターゲット音声"
+    },
+    {
+      "id": "v54_default",
+      "label": "v5.4 初期リアルタイム版",
+      "short_name": "v5.4",
+      "group": "ours",
+      "note": "初期世代（Benchmark v5.0 62.0）"
+    },
+    {
+      "id": "v62",
+      "label": "v6.2 旧世代",
+      "short_name": "v6.2",
+      "group": "ours",
+      "note": "旧世代（v5.0 56.7 / NISQA 2.83）"
+    },
+    {
+      "id": "v82",
+      "label": "v8.2 旧主力（自然さ重視）",
+      "short_name": "v8.2",
+      "group": "ours",
+      "note": "旧聴取基準（v5.0 64.5 / NISQA 3.42）"
+    },
+    {
+      "id": "global9",
+      "label": "v10/v11 土台（Global9）",
+      "short_name": "Global9",
+      "group": "ours",
+      "note": "DPDFNet48HR 基盤（v5.0 62.8）"
+    },
+    {
+      "id": "restore1200",
+      "label": "v11 リビルド（Restore1200）",
+      "short_name": "Restore",
+      "group": "ours",
+      "note": "声の復元強化（v5.0 68.1 / NISQA 3.20）"
+    },
+    {
+      "id": "s1_b12000",
+      "label": "v12 Stage-1 基盤",
+      "short_name": "v12 S1",
+      "group": "ours",
+      "note": "v12 新土台（v5.0 73.1 / NISQA 3.15）"
+    },
+    {
+      "id": "follow_breath",
+      "label": "v12 声質基準（Follow Breath）",
+      "short_name": "v12 基準",
+      "group": "ours",
+      "note": "息・囁き保護の基準（v5.0 74.5）"
+    },
+    {
+      "id": "shape_small",
+      "label": "v12 第2段 小型（+0 ms）",
+      "short_name": "Shape小",
+      "group": "ours",
+      "note": "116帯域 2段目（v5.0 74.1）"
+    },
+    {
+      "id": "shape_large",
+      "label": "v12 第2段 大型（+0 ms）",
+      "short_name": "Shape大",
+      "group": "ours",
+      "note": "大型因果 2段目（v5.0 74.6）"
+    },
+    {
+      "id": "shape_future",
+      "label": "v12 第2段 非因果（研究上限）",
+      "short_name": "Shape非因果",
+      "group": "ours",
+      "note": "未来参照の研究上限（v5.0 75.1）"
+    },
+    {
+      "id": "v13_b_reg_w1000_1500",
+      "label": "v13 Wave 3 回帰対照",
+      "short_name": "v13 回帰",
+      "group": "ours",
+      "note": "GANなし対照（v5.0 74.5 / NISQA 3.17）"
+    },
+    {
+      "id": "v13_b_gan_w1000_1500",
+      "label": "v13 Wave 3 主力（反崩壊GAN）",
+      "short_name": "v13 GAN",
+      "group": "ours",
+      "note": "声の艶を強化（v5.0 74.7 / NISQA 3.38）"
+    },
+    {
+      "id": "v13_fullchain_native",
+      "label": "v13 フル構成（純C Mic/Air）",
+      "short_name": "v13 フル",
+      "group": "ours",
+      "note": "純C後段統合（v5.0 74.8 / p99 3.48 ms）"
+    },
+    {
+      "id": "v14_mic_v3_mode_c",
+      "label": "v14 Mic v3 Mode C（3秒本人校正）",
+      "short_name": "v14 Mic v3",
+      "group": "ours",
+      "note": "v13 GAN主力＋3秒音色校正（端帯域クランプ＋有声ゲート）"
+    },
+    {
+      "id": "v14_0_div4",
+      "label": "v14.0 Wave 1（W250-500 窓平均）",
+      "short_name": "v14.0 W1",
+      "group": "ours",
+      "note": "反崩壊GAN＋新損失統合の最新リアルタイム主力"
+    },
+    {
+      "id": "v14_0_full_mic_v3",
+      "label": "v14.0 フル構成（+ Mic v3 3秒校正）",
+      "short_name": "v14.0 Full",
+      "group": "ours",
+      "note": "v14.0 Wave 1＋3秒本人音色校正（Mode C）統合版"
+    },
+    {
+      "id": "v14_1_w250_500_a050",
+      "label": "v14.1 Wave 2（スープ最適化）",
+      "short_name": "v14.1 W2",
+      "group": "ours",
+      "note": "v14.0×v14.1後半成熟窓スープ（高域残響-3.15dB浄化・因果+0ms）"
+    },
+    {
+      "id": "v14_1_full_mic_v3",
+      "label": "v14.1 Full（+ Mic v3 3秒校正）",
+      "short_name": "v14.1 Full",
+      "group": "ours",
+      "note": "v14.1 Wave 2＋3秒本人音色校正（Mode C）統合版"
+    },
+    {
+      "id": "v15_stage15a2",
+      "label": "v15 Stage 15-A2（純C ConvNeXt-Vocos）",
+      "short_name": "v15 A2",
+      "group": "ours",
+      "note": "凍結親 v14.1＋因果 ConvNeXt-Vocos 原音保護ゲート付再合成ヘッド（純C 0.021ms/10ms）"
+    },
+    {
+      "id": "v15_full_mic_v3",
+      "label": "v15 Full（+ Mic v3 3秒校正）",
+      "short_name": "v15 Full",
+      "group": "ours",
+      "note": "v15 Stage 15-A2＋Mic v3 Mode C 3秒本人校正（54場面 v5.0 77.358 / v5.1 67.687 歴代最高）"
+    },
+    {
+      "id": "v15_stage15b",
+      "label": "v15 Stage 15-B（共同微調整・純C）",
+      "short_name": "v15 B",
+      "group": "ours",
+      "note": "親 refiner/df_out 限定共同微調整＋L_env64/L_HF＋純C ConvNeXt-Vocos（54場面 v5.0 75.154 単体歴代最高）"
+    },
+    {
+      "id": "v15b_full_mic_v3",
+      "label": "v15-B Full（+ Mic v3 3秒校正）",
+      "short_name": "v15-B Full",
+      "group": "ours",
+      "note": "v15 Stage 15-B＋Mic v3 Mode C 3秒本人校正（54場面 v5.0 77.407 / v5.1 67.709 全世代歴代最高）"
+    },
+    {
+      "id": "v15_stage15c",
+      "label": "v15 Stage 15-C（ブレーキ解除・知覚GAN+HuBERT・純C）",
+      "short_name": "v15 C",
+      "group": "ours",
+      "note": "凍結親v14.1＋6-head MRD GAN＋HuBERT SSL＋純C無改造（54場面 v5.0 74.957 / v5.1 66.482）"
+    },
+    {
+      "id": "v15c_full_mic_v3",
+      "label": "v15-C Full（+ Mic v3 3秒校正）",
+      "short_name": "v15-C Full",
+      "group": "ours",
+      "note": "v15 Stage 15-C＋Mic v3 Mode C 3秒本人校正（54場面 v5.0 77.252 / v5.1 67.558）"
+    },
+    {
+      "id": "v16_0_winner_solo",
+      "label": "v16.0 倍音コム残響除去 (単体)",
+      "short_name": "v16.0 単体",
+      "group": "ours",
+      "note": "v16_0_winner_solo / blend_15_20 / Rev5 Pure-C 43.87µs/hop・D_DTR +0.415dB・CER 8.44%・clean/quiet/mic 0.00%"
+    },
+    {
+      "id": "v16_0_winner_full",
+      "label": "v16.0 スタジオ統合 (+Mic v3)",
+      "short_name": "v16.0 統合",
+      "group": "ours",
+      "note": "v16_0_winner_full / blend_15_20 + Mic v3 (6場面限定)・NISQA 3.5144・Astra 80.94 (0W8T0L・Clean/mic_4=100)"
+    },
+    {
+      "id": "deepfilternet3",
+      "label": "DeepFilterNet3（48kHz Live ONNX）",
+      "short_name": "DFNet3",
+      "group": "external",
+      "note": "外部リアルタイム SOTA（MIT/Apache-2.0, dfnet3_48khz_live.onnx 実推論）"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "room_5",
+      "title": "強残響の部屋（RT60 0.9秒 / 距離 2.0m）",
+      "category": "room",
+      "duration_sec": 8.0,
+      "bandwidth_hz": 24000,
+      "highlight": "発話語尾に長くまとわりつく部屋鳴り（残響尾）がどれだけスッキリ消え、声の芯が前に出るかを聴き比べられます。",
+      "license": "CC-BY-4.0 (CSTR VCTK Corpus p245 + 物理残響シミュレーション)",
+      "tracks": {
+        "input": {
+          "url": "./audio/room_5/input.flac",
+          "bytes": 257329,
+          "v5_score": 49.0,
+          "voice": 73.4,
+          "noise": 37.4,
+          "tone": 55.9,
+          "natural": 34.9,
+          "rms_dbfs": -25.65,
+          "peak_dbfs": -5.59
+        },
+        "reference": {
+          "url": "./audio/room_5/reference.flac",
+          "bytes": 168541,
+          "v5_score": 100.0,
+          "voice": 100.0,
+          "noise": 100.0,
+          "tone": 100.0,
+          "natural": 100.0,
+          "rms_dbfs": -42.95,
+          "peak_dbfs": -20.18
+        },
+        "v54_default": {
+          "url": "./audio/room_5/v54_default.flac",
+          "bytes": 221809,
+          "v5_score": 60.5,
+          "voice": 67.6,
+          "noise": 48.2,
+          "tone": 70.4,
+          "natural": 61.9,
+          "rms_dbfs": -33.89,
+          "peak_dbfs": -12.97
+        },
+        "v62": {
+          "url": "./audio/room_5/v62.flac",
+          "bytes": 228486,
+          "v5_score": 52.3,
+          "voice": 52.9,
+          "noise": 52.4,
+          "tone": 60.2,
+          "natural": 44.6,
+          "rms_dbfs": -29.44,
+          "peak_dbfs": -10.27
+        },
+        "v82": {
+          "url": "./audio/room_5/v82.flac",
+          "bytes": 229339,
+          "v5_score": 64.1,
+          "voice": 56.5,
+          "noise": 65.8,
+          "tone": 75.5,
+          "natural": 63.3,
+          "rms_dbfs": -29.03,
+          "peak_dbfs": -6.68
+        },
+        "global9": {
+          "url": "./audio/room_5/global9.flac",
+          "bytes": 218455,
+          "v5_score": 61.9,
+          "voice": 58.7,
+          "noise": 56.5,
+          "tone": 72.1,
+          "natural": 66.0,
+          "rms_dbfs": -34.09,
+          "peak_dbfs": -13.21
+        },
+        "restore1200": {
+          "url": "./audio/room_5/restore1200.flac",
+          "bytes": 201230,
+          "v5_score": 62.6,
+          "voice": 58.1,
+          "noise": 61.2,
+          "tone": 69.6,
+          "natural": 65.1,
+          "rms_dbfs": -34.4,
+          "peak_dbfs": -14.9
+        },
+        "s1_b12000": {
+          "url": "./audio/room_5/s1_b12000.flac",
+          "bytes": 210678,
+          "v5_score": 68.8,
+          "voice": 66.7,
+          "noise": 64.2,
+          "tone": 78.0,
+          "natural": 70.5,
+          "rms_dbfs": -34.64,
+          "peak_dbfs": -15.28
+        },
+        "follow_breath": {
+          "url": "./audio/room_5/follow_breath.flac",
+          "bytes": 216382,
+          "v5_score": 67.7,
+          "voice": 69.6,
+          "noise": 60.7,
+          "tone": 74.6,
+          "natural": 69.5,
+          "rms_dbfs": -34.5,
+          "peak_dbfs": -14.83
+        },
+        "shape_small": {
+          "url": "./audio/room_5/shape_small.flac",
+          "bytes": 215460,
+          "v5_score": 66.2,
+          "voice": 70.5,
+          "noise": 56.5,
+          "tone": 75.9,
+          "natural": 66.7,
+          "rms_dbfs": -34.69,
+          "peak_dbfs": -14.8
+        },
+        "shape_large": {
+          "url": "./audio/room_5/shape_large.flac",
+          "bytes": 213458,
+          "v5_score": 63.6,
+          "voice": 70.0,
+          "noise": 53.6,
+          "tone": 67.6,
+          "natural": 66.8,
+          "rms_dbfs": -36.19,
+          "peak_dbfs": -15.29
+        },
+        "shape_future": {
+          "url": "./audio/room_5/shape_future.flac",
+          "bytes": 210615,
+          "v5_score": 65.5,
+          "voice": 75.9,
+          "noise": 52.1,
+          "tone": 71.2,
+          "natural": 68.0,
+          "rms_dbfs": -36.06,
+          "peak_dbfs": -15.52
+        },
+        "v13_b_reg_w1000_1500": {
+          "url": "./audio/room_5/v13_b_reg_w1000_1500.flac",
+          "bytes": 213615,
+          "v5_score": 67.9,
+          "voice": 70.6,
+          "noise": 60.2,
+          "tone": 75.7,
+          "natural": 68.8,
+          "rms_dbfs": -34.71,
+          "peak_dbfs": -15.43
+        },
+        "v13_b_gan_w1000_1500": {
+          "url": "./audio/room_5/v13_b_gan_w1000_1500.flac",
+          "bytes": 218718,
+          "v5_score": 66.5,
+          "voice": 71.3,
+          "noise": 57.8,
+          "tone": 72.8,
+          "natural": 67.8,
+          "rms_dbfs": -34.66,
+          "peak_dbfs": -15.0
+        },
+        "v13_fullchain_native": {
+          "url": "./audio/room_5/v13_fullchain_native.flac",
+          "bytes": 218701,
+          "v5_score": 66.5,
+          "voice": 71.5,
+          "noise": 57.6,
+          "tone": 72.8,
+          "natural": 67.8,
+          "rms_dbfs": -34.67,
+          "peak_dbfs": -15.0
+        },
+        "v14_mic_v3_mode_c": {
+          "url": "./audio/room_5/v14_mic_v3_mode_c.flac",
+          "bytes": 225917,
+          "v5_score": 66.5,
+          "voice": 79.3,
+          "noise": 48.5,
+          "tone": 80.8,
+          "natural": 67.3,
+          "rms_dbfs": -33.62,
+          "peak_dbfs": -12.93
+        },
+        "deepfilternet3": {
+          "url": "./audio/room_5/deepfilternet3.flac",
+          "bytes": 198168,
+          "v5_score": 50.9,
+          "voice": 42.4,
+          "noise": 55.3,
+          "tone": 73.7,
+          "natural": 40.7,
+          "rms_dbfs": -33.37,
+          "peak_dbfs": -11.75
+        },
+        "v14_0_div4": {
+          "url": "./audio/room_5/v14_0_div4.flac",
+          "bytes": 218417,
+          "v5_score": 65.9,
+          "voice": 72.1,
+          "noise": 55.4,
+          "tone": 72.2,
+          "natural": 68.2,
+          "rms_dbfs": -35.13,
+          "peak_dbfs": -15.63
+        },
+        "v14_0_full_mic_v3": {
+          "url": "./audio/room_5/v14_0_full_mic_v3.flac",
+          "bytes": 226652,
+          "v5_score": 66.1,
+          "voice": 77.8,
+          "noise": 48.8,
+          "tone": 81.0,
+          "natural": 66.7,
+          "rms_dbfs": -33.99,
+          "peak_dbfs": -13.31
+        },
+        "v14_1_w250_500_a050": {
+          "url": "./audio/room_5/v14_1_w250_500_a050.flac",
+          "bytes": 215003,
+          "v5_score": 67.0,
+          "voice": 70.2,
+          "noise": 58.1,
+          "tone": 73.8,
+          "natural": 70.0,
+          "rms_dbfs": -35.36,
+          "peak_dbfs": -15.76
+        },
+        "v14_1_full_mic_v3": {
+          "url": "./audio/room_5/v14_1_full_mic_v3.flac",
+          "bytes": 221421,
+          "v5_score": 66.9,
+          "voice": 73.8,
+          "noise": 53.2,
+          "tone": 80.7,
+          "natural": 67.5,
+          "rms_dbfs": -34.5,
+          "peak_dbfs": -13.38
+        },
+        "v15_stage15a2": {
+          "url": "./audio/room_5/v15_stage15a2.flac",
+          "bytes": 214956,
+          "v5_score": 67.0,
+          "voice": 70.2,
+          "noise": 58.2,
+          "tone": 73.8,
+          "natural": 69.9,
+          "rms_dbfs": -35.38,
+          "peak_dbfs": -15.79
+        },
+        "v15_full_mic_v3": {
+          "url": "./audio/room_5/v15_full_mic_v3.flac",
+          "bytes": 221279,
+          "v5_score": 66.9,
+          "voice": 73.7,
+          "noise": 53.3,
+          "tone": 80.6,
+          "natural": 67.4,
+          "rms_dbfs": -34.52,
+          "peak_dbfs": -13.36
+        },
+        "v15_stage15b": {
+          "url": "./audio/room_5/v15_stage15b.flac",
+          "bytes": 214805,
+          "v5_score": 67.0,
+          "voice": 70.3,
+          "noise": 58.3,
+          "tone": 73.6,
+          "natural": 70.0,
+          "rms_dbfs": -35.38,
+          "peak_dbfs": -15.77
+        },
+        "v15b_full_mic_v3": {
+          "url": "./audio/room_5/v15b_full_mic_v3.flac",
+          "bytes": 221259,
+          "v5_score": 67.0,
+          "voice": 73.9,
+          "noise": 53.5,
+          "tone": 80.6,
+          "natural": 67.5,
+          "rms_dbfs": -34.49,
+          "peak_dbfs": -13.38
+        },
+        "v15_stage15c": {
+          "url": "./audio/room_5/v15_stage15c.flac",
+          "bytes": 213545,
+          "v5_score": 66.5,
+          "voice": 70.4,
+          "noise": 56.9,
+          "tone": 73.4,
+          "natural": 69.8,
+          "rms_dbfs": -35.82,
+          "peak_dbfs": -16.4
+        },
+        "v15c_full_mic_v3": {
+          "url": "./audio/room_5/v15c_full_mic_v3.flac",
+          "bytes": 221725,
+          "v5_score": 67.0,
+          "voice": 71.6,
+          "noise": 54.6,
+          "tone": 82.3,
+          "natural": 67.2,
+          "rms_dbfs": -35.05,
+          "peak_dbfs": -13.9
+        },
+        "v16_0_winner_solo": {
+          "url": "./audio/room_5/v16_0_winner_solo.flac",
+          "bytes": 209765,
+          "v5_score": 67.5,
+          "voice": 67.3,
+          "noise": 61.7,
+          "tone": 75.3,
+          "natural": 69.5,
+          "rms_dbfs": -35.71,
+          "peak_dbfs": -15.76
+        },
+        "v16_0_winner_full": {
+          "url": "./audio/room_5/v16_0_winner_full.flac",
+          "bytes": 209765,
+          "v5_score": 67.5,
+          "voice": 67.3,
+          "noise": 61.7,
+          "tone": 75.3,
+          "natural": 69.5,
+          "rms_dbfs": -35.71,
+          "peak_dbfs": -15.76
+        }
+      }
+    },
+    {
+      "id": "microphone_6",
+      "title": "小型ラベリアマイク着色（DPA 4035 → スタジオ MKH 800）",
+      "category": "microphone",
+      "duration_sec": 8.0,
+      "bandwidth_hz": 24000,
+      "highlight": "実録 2 マイク同時収録。ラベリア特有の硬い高域と薄さが、v14 Mic v3 音色校正でどうスタジオボーカル調へ変わるかを体感できます。",
+      "license": "CC-BY-4.0 (CSTR VCTK Corpus p316 mic1/mic2 同時収録)",
+      "tracks": {
+        "input": {
+          "url": "./audio/microphone_6/input.flac",
+          "bytes": 297474,
+          "v5_score": 65.6,
+          "voice": 79.8,
+          "noise": 58.4,
+          "tone": 41.1,
+          "natural": 92.9,
+          "rms_dbfs": -27.56,
+          "peak_dbfs": -8.85
+        },
+        "reference": {
+          "url": "./audio/microphone_6/reference.flac",
+          "bytes": 251907,
+          "v5_score": 100.0,
+          "voice": 100.0,
+          "noise": 100.0,
+          "tone": 100.0,
+          "natural": 100.0,
+          "rms_dbfs": -28.01,
+          "peak_dbfs": -10.54
+        },
+        "v54_default": {
+          "url": "./audio/microphone_6/v54_default.flac",
+          "bytes": 298816,
+          "v5_score": 64.6,
+          "voice": 78.0,
+          "noise": 57.7,
+          "tone": 40.4,
+          "natural": 92.1,
+          "rms_dbfs": -27.56,
+          "peak_dbfs": -8.22
+        },
+        "v62": {
+          "url": "./audio/microphone_6/v62.flac",
+          "bytes": 298785,
+          "v5_score": 64.9,
+          "voice": 78.4,
+          "noise": 57.9,
+          "tone": 40.7,
+          "natural": 92.2,
+          "rms_dbfs": -27.61,
+          "peak_dbfs": -8.42
+        },
+        "v82": {
+          "url": "./audio/microphone_6/v82.flac",
+          "bytes": 296877,
+          "v5_score": 66.3,
+          "voice": 80.3,
+          "noise": 60.2,
+          "tone": 41.0,
+          "natural": 93.0,
+          "rms_dbfs": -27.57,
+          "peak_dbfs": -9.11
+        },
+        "global9": {
+          "url": "./audio/microphone_6/global9.flac",
+          "bytes": 298247,
+          "v5_score": 65.4,
+          "voice": 79.3,
+          "noise": 58.5,
+          "tone": 40.8,
+          "natural": 92.9,
+          "rms_dbfs": -27.61,
+          "peak_dbfs": -8.91
+        },
+        "restore1200": {
+          "url": "./audio/microphone_6/restore1200.flac",
+          "bytes": 291574,
+          "v5_score": 65.9,
+          "voice": 79.7,
+          "noise": 59.2,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.57,
+          "peak_dbfs": -8.79
+        },
+        "s1_b12000": {
+          "url": "./audio/microphone_6/s1_b12000.flac",
+          "bytes": 271904,
+          "v5_score": 66.9,
+          "voice": 79.8,
+          "noise": 62.3,
+          "tone": 41.1,
+          "natural": 92.9,
+          "rms_dbfs": -27.56,
+          "peak_dbfs": -8.78
+        },
+        "follow_breath": {
+          "url": "./audio/microphone_6/follow_breath.flac",
+          "bytes": 275093,
+          "v5_score": 66.7,
+          "voice": 79.9,
+          "noise": 61.6,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.57,
+          "peak_dbfs": -8.8
+        },
+        "shape_small": {
+          "url": "./audio/microphone_6/shape_small.flac",
+          "bytes": 274524,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.7,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.63,
+          "peak_dbfs": -8.82
+        },
+        "shape_large": {
+          "url": "./audio/microphone_6/shape_large.flac",
+          "bytes": 274127,
+          "v5_score": 66.7,
+          "voice": 79.5,
+          "noise": 62.1,
+          "tone": 40.9,
+          "natural": 92.9,
+          "rms_dbfs": -27.61,
+          "peak_dbfs": -8.8
+        },
+        "shape_future": {
+          "url": "./audio/microphone_6/shape_future.flac",
+          "bytes": 275307,
+          "v5_score": 66.5,
+          "voice": 79.8,
+          "noise": 61.3,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.61,
+          "peak_dbfs": -8.79
+        },
+        "v13_b_reg_w1000_1500": {
+          "url": "./audio/microphone_6/v13_b_reg_w1000_1500.flac",
+          "bytes": 274328,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.7,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.6,
+          "peak_dbfs": -8.83
+        },
+        "v13_b_gan_w1000_1500": {
+          "url": "./audio/microphone_6/v13_b_gan_w1000_1500.flac",
+          "bytes": 274593,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.6,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.6,
+          "peak_dbfs": -8.79
+        },
+        "v13_fullchain_native": {
+          "url": "./audio/microphone_6/v13_fullchain_native.flac",
+          "bytes": 274593,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.6,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.6,
+          "peak_dbfs": -8.79
+        },
+        "v14_mic_v3_mode_c": {
+          "url": "./audio/microphone_6/v14_mic_v3_mode_c.flac",
+          "bytes": 234348,
+          "v5_score": 81.4,
+          "voice": 77.5,
+          "noise": 85.6,
+          "tone": 70.7,
+          "natural": 93.4,
+          "rms_dbfs": -24.67,
+          "peak_dbfs": -6.86
+        },
+        "deepfilternet3": {
+          "url": "./audio/microphone_6/deepfilternet3.flac",
+          "bytes": 292619,
+          "v5_score": 66.2,
+          "voice": 79.1,
+          "noise": 60.9,
+          "tone": 41.1,
+          "natural": 92.8,
+          "rms_dbfs": -27.78,
+          "peak_dbfs": -9.11
+        },
+        "v14_0_div4": {
+          "url": "./audio/microphone_6/v14_0_div4.flac",
+          "bytes": 275549,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.5,
+          "tone": 41.0,
+          "natural": 92.9,
+          "rms_dbfs": -27.59,
+          "peak_dbfs": -8.75
+        },
+        "v14_0_full_mic_v3": {
+          "url": "./audio/microphone_6/v14_0_full_mic_v3.flac",
+          "bytes": 235069,
+          "v5_score": 81.4,
+          "voice": 77.6,
+          "noise": 85.6,
+          "tone": 70.6,
+          "natural": 93.4,
+          "rms_dbfs": -24.66,
+          "peak_dbfs": -6.84
+        },
+        "v14_1_w250_500_a050": {
+          "url": "./audio/microphone_6/v14_1_w250_500_a050.flac",
+          "bytes": 275210,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.7,
+          "tone": 40.9,
+          "natural": 92.9,
+          "rms_dbfs": -27.59,
+          "peak_dbfs": -8.75
+        },
+        "v14_1_full_mic_v3": {
+          "url": "./audio/microphone_6/v14_1_full_mic_v3.flac",
+          "bytes": 234726,
+          "v5_score": 81.4,
+          "voice": 77.5,
+          "noise": 85.8,
+          "tone": 70.6,
+          "natural": 93.5,
+          "rms_dbfs": -24.66,
+          "peak_dbfs": -6.84
+        },
+        "v15_stage15a2": {
+          "url": "./audio/microphone_6/v15_stage15a2.flac",
+          "bytes": 275225,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.7,
+          "tone": 40.9,
+          "natural": 92.9,
+          "rms_dbfs": -27.59,
+          "peak_dbfs": -8.75
+        },
+        "v15_full_mic_v3": {
+          "url": "./audio/microphone_6/v15_full_mic_v3.flac",
+          "bytes": 234757,
+          "v5_score": 81.4,
+          "voice": 77.5,
+          "noise": 85.8,
+          "tone": 70.6,
+          "natural": 93.5,
+          "rms_dbfs": -24.66,
+          "peak_dbfs": -6.84
+        },
+        "v15_stage15b": {
+          "url": "./audio/microphone_6/v15_stage15b.flac",
+          "bytes": 275162,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.7,
+          "tone": 40.9,
+          "natural": 92.9,
+          "rms_dbfs": -27.6,
+          "peak_dbfs": -8.75
+        },
+        "v15b_full_mic_v3": {
+          "url": "./audio/microphone_6/v15b_full_mic_v3.flac",
+          "bytes": 234639,
+          "v5_score": 81.4,
+          "voice": 77.5,
+          "noise": 85.8,
+          "tone": 70.6,
+          "natural": 93.5,
+          "rms_dbfs": -24.66,
+          "peak_dbfs": -6.85
+        },
+        "v15_stage15c": {
+          "url": "./audio/microphone_6/v15_stage15c.flac",
+          "bytes": 275173,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.7,
+          "tone": 40.9,
+          "natural": 92.9,
+          "rms_dbfs": -27.6,
+          "peak_dbfs": -8.75
+        },
+        "v15c_full_mic_v3": {
+          "url": "./audio/microphone_6/v15c_full_mic_v3.flac",
+          "bytes": 234498,
+          "v5_score": 81.4,
+          "voice": 77.4,
+          "noise": 85.9,
+          "tone": 70.6,
+          "natural": 93.5,
+          "rms_dbfs": -24.64,
+          "peak_dbfs": -6.81
+        },
+        "v16_0_winner_solo": {
+          "url": "./audio/microphone_6/v16_0_winner_solo.flac",
+          "bytes": 275210,
+          "v5_score": 66.6,
+          "voice": 79.7,
+          "noise": 61.7,
+          "tone": 40.9,
+          "natural": 92.9,
+          "rms_dbfs": -27.59,
+          "peak_dbfs": -8.75
+        },
+        "v16_0_winner_full": {
+          "url": "./audio/microphone_6/v16_0_winner_full.flac",
+          "bytes": 234565,
+          "v5_score": 81.4,
+          "voice": 77.5,
+          "noise": 85.8,
+          "tone": 70.6,
+          "natural": 93.5,
+          "rms_dbfs": -24.65,
+          "peak_dbfs": -6.82
+        }
+      }
+    },
+    {
+      "id": "microphone_3",
+      "title": "電話・通話帯域のこもりマイク",
+      "category": "microphone",
+      "duration_sec": 8.0,
+      "bandwidth_hz": 24000,
+      "highlight": "紙コップ越しのような強烈な箱鳴り・中域こもりに対し、v13 フル構成（Air）と v14 Mic v3（3秒校正）がどこまで肉声を取り戻せるか比較できます。",
+      "license": "CC-BY-4.0 (CSTR VCTK Corpus p275 + マイク着色シミュレーション)",
+      "tracks": {
+        "input": {
+          "url": "./audio/microphone_3/input.flac",
+          "bytes": 359209,
+          "v5_score": 44.7,
+          "voice": 52.6,
+          "noise": 36.9,
+          "tone": 25.6,
+          "natural": 81.8,
+          "rms_dbfs": -28.29,
+          "peak_dbfs": -5.21
+        },
+        "reference": {
+          "url": "./audio/microphone_3/reference.flac",
+          "bytes": 257173,
+          "v5_score": 100.0,
+          "voice": 100.0,
+          "noise": 100.0,
+          "tone": 100.0,
+          "natural": 100.0,
+          "rms_dbfs": -27.37,
+          "peak_dbfs": -9.21
+        },
+        "v54_default": {
+          "url": "./audio/microphone_3/v54_default.flac",
+          "bytes": 272703,
+          "v5_score": 50.3,
+          "voice": 49.0,
+          "noise": 52.7,
+          "tone": 29.0,
+          "natural": 84.6,
+          "rms_dbfs": -28.08,
+          "peak_dbfs": -4.99
+        },
+        "v62": {
+          "url": "./audio/microphone_3/v62.flac",
+          "bytes": 236773,
+          "v5_score": 57.5,
+          "voice": 51.8,
+          "noise": 71.8,
+          "tone": 32.4,
+          "natural": 85.8,
+          "rms_dbfs": -28.16,
+          "peak_dbfs": -4.92
+        },
+        "v82": {
+          "url": "./audio/microphone_3/v82.flac",
+          "bytes": 212796,
+          "v5_score": 58.5,
+          "voice": 50.2,
+          "noise": 80.0,
+          "tone": 29.1,
+          "natural": 92.4,
+          "rms_dbfs": -28.78,
+          "peak_dbfs": -5.45
+        },
+        "global9": {
+          "url": "./audio/microphone_3/global9.flac",
+          "bytes": 340424,
+          "v5_score": 46.2,
+          "voice": 51.3,
+          "noise": 39.0,
+          "tone": 28.4,
+          "natural": 82.8,
+          "rms_dbfs": -28.36,
+          "peak_dbfs": -5.29
+        },
+        "restore1200": {
+          "url": "./audio/microphone_3/restore1200.flac",
+          "bytes": 193141,
+          "v5_score": 56.1,
+          "voice": 46.9,
+          "noise": 81.1,
+          "tone": 26.1,
+          "natural": 91.0,
+          "rms_dbfs": -28.28,
+          "peak_dbfs": -5.18
+        },
+        "s1_b12000": {
+          "url": "./audio/microphone_3/s1_b12000.flac",
+          "bytes": 159270,
+          "v5_score": 57.7,
+          "voice": 48.2,
+          "noise": 84.3,
+          "tone": 26.9,
+          "natural": 91.5,
+          "rms_dbfs": -28.33,
+          "peak_dbfs": -5.28
+        },
+        "follow_breath": {
+          "url": "./audio/microphone_3/follow_breath.flac",
+          "bytes": 149752,
+          "v5_score": 57.3,
+          "voice": 47.7,
+          "noise": 84.3,
+          "tone": 26.4,
+          "natural": 91.4,
+          "rms_dbfs": -28.33,
+          "peak_dbfs": -5.26
+        },
+        "shape_small": {
+          "url": "./audio/microphone_3/shape_small.flac",
+          "bytes": 149458,
+          "v5_score": 57.2,
+          "voice": 47.4,
+          "noise": 84.5,
+          "tone": 26.3,
+          "natural": 91.5,
+          "rms_dbfs": -28.39,
+          "peak_dbfs": -5.26
+        },
+        "shape_large": {
+          "url": "./audio/microphone_3/shape_large.flac",
+          "bytes": 148040,
+          "v5_score": 57.1,
+          "voice": 47.5,
+          "noise": 84.5,
+          "tone": 26.2,
+          "natural": 91.4,
+          "rms_dbfs": -28.39,
+          "peak_dbfs": -5.32
+        },
+        "shape_future": {
+          "url": "./audio/microphone_3/shape_future.flac",
+          "bytes": 145387,
+          "v5_score": 56.9,
+          "voice": 47.3,
+          "noise": 84.4,
+          "tone": 26.0,
+          "natural": 91.2,
+          "rms_dbfs": -28.39,
+          "peak_dbfs": -5.34
+        },
+        "v13_b_reg_w1000_1500": {
+          "url": "./audio/microphone_3/v13_b_reg_w1000_1500.flac",
+          "bytes": 143802,
+          "v5_score": 57.1,
+          "voice": 47.3,
+          "noise": 84.6,
+          "tone": 26.1,
+          "natural": 91.5,
+          "rms_dbfs": -28.37,
+          "peak_dbfs": -5.36
+        },
+        "v13_b_gan_w1000_1500": {
+          "url": "./audio/microphone_3/v13_b_gan_w1000_1500.flac",
+          "bytes": 144864,
+          "v5_score": 57.3,
+          "voice": 47.7,
+          "noise": 84.3,
+          "tone": 26.4,
+          "natural": 91.7,
+          "rms_dbfs": -28.37,
+          "peak_dbfs": -5.35
+        },
+        "v13_fullchain_native": {
+          "url": "./audio/microphone_3/v13_fullchain_native.flac",
+          "bytes": 151799,
+          "v5_score": 59.1,
+          "voice": 48.6,
+          "noise": 84.9,
+          "tone": 31.0,
+          "natural": 87.9,
+          "rms_dbfs": -28.58,
+          "peak_dbfs": -6.63
+        },
+        "v14_mic_v3_mode_c": {
+          "url": "./audio/microphone_3/v14_mic_v3_mode_c.flac",
+          "bytes": 160629,
+          "v5_score": 73.9,
+          "voice": 66.9,
+          "noise": 95.2,
+          "tone": 47.2,
+          "natural": 91.7,
+          "rms_dbfs": -28.51,
+          "peak_dbfs": -8.08
+        },
+        "deepfilternet3": {
+          "url": "./audio/microphone_3/deepfilternet3.flac",
+          "bytes": 131545,
+          "v5_score": 56.1,
+          "voice": 45.0,
+          "noise": 86.5,
+          "tone": 25.3,
+          "natural": 90.1,
+          "rms_dbfs": -28.53,
+          "peak_dbfs": -5.41
+        },
+        "v14_0_div4": {
+          "url": "./audio/microphone_3/v14_0_div4.flac",
+          "bytes": 153762,
+          "v5_score": 57.1,
+          "voice": 47.6,
+          "noise": 83.8,
+          "tone": 26.4,
+          "natural": 91.8,
+          "rms_dbfs": -28.3,
+          "peak_dbfs": -5.25
+        },
+        "v14_0_full_mic_v3": {
+          "url": "./audio/microphone_3/v14_0_full_mic_v3.flac",
+          "bytes": 171148,
+          "v5_score": 73.9,
+          "voice": 67.1,
+          "noise": 94.5,
+          "tone": 47.6,
+          "natural": 91.9,
+          "rms_dbfs": -28.49,
+          "peak_dbfs": -8.04
+        },
+        "v14_1_w250_500_a050": {
+          "url": "./audio/microphone_3/v14_1_w250_500_a050.flac",
+          "bytes": 154114,
+          "v5_score": 57.1,
+          "voice": 47.6,
+          "noise": 83.8,
+          "tone": 26.4,
+          "natural": 91.8,
+          "rms_dbfs": -28.29,
+          "peak_dbfs": -5.25
+        },
+        "v14_1_full_mic_v3": {
+          "url": "./audio/microphone_3/v14_1_full_mic_v3.flac",
+          "bytes": 171644,
+          "v5_score": 73.9,
+          "voice": 67.1,
+          "noise": 94.5,
+          "tone": 47.6,
+          "natural": 91.9,
+          "rms_dbfs": -28.49,
+          "peak_dbfs": -8.05
+        },
+        "v15_stage15a2": {
+          "url": "./audio/microphone_3/v15_stage15a2.flac",
+          "bytes": 154130,
+          "v5_score": 57.1,
+          "voice": 47.6,
+          "noise": 83.8,
+          "tone": 26.3,
+          "natural": 91.8,
+          "rms_dbfs": -28.29,
+          "peak_dbfs": -5.25
+        },
+        "v15_full_mic_v3": {
+          "url": "./audio/microphone_3/v15_full_mic_v3.flac",
+          "bytes": 171549,
+          "v5_score": 73.9,
+          "voice": 67.1,
+          "noise": 94.5,
+          "tone": 47.6,
+          "natural": 91.9,
+          "rms_dbfs": -28.49,
+          "peak_dbfs": -8.05
+        },
+        "v15_stage15b": {
+          "url": "./audio/microphone_3/v15_stage15b.flac",
+          "bytes": 153976,
+          "v5_score": 57.1,
+          "voice": 47.6,
+          "noise": 83.8,
+          "tone": 26.4,
+          "natural": 91.8,
+          "rms_dbfs": -28.3,
+          "peak_dbfs": -5.27
+        },
+        "v15b_full_mic_v3": {
+          "url": "./audio/microphone_3/v15b_full_mic_v3.flac",
+          "bytes": 171554,
+          "v5_score": 73.9,
+          "voice": 67.1,
+          "noise": 94.5,
+          "tone": 47.6,
+          "natural": 91.9,
+          "rms_dbfs": -28.51,
+          "peak_dbfs": -8.06
+        },
+        "v15_stage15c": {
+          "url": "./audio/microphone_3/v15_stage15c.flac",
+          "bytes": 153267,
+          "v5_score": 57.0,
+          "voice": 47.3,
+          "noise": 83.9,
+          "tone": 26.2,
+          "natural": 91.7,
+          "rms_dbfs": -28.36,
+          "peak_dbfs": -5.33
+        },
+        "v15c_full_mic_v3": {
+          "url": "./audio/microphone_3/v15c_full_mic_v3.flac",
+          "bytes": 170544,
+          "v5_score": 73.8,
+          "voice": 66.7,
+          "noise": 94.6,
+          "tone": 47.4,
+          "natural": 91.9,
+          "rms_dbfs": -28.56,
+          "peak_dbfs": -8.17
+        },
+        "v16_0_winner_solo": {
+          "url": "./audio/microphone_3/v16_0_winner_solo.flac",
+          "bytes": 154049,
+          "v5_score": 57.1,
+          "voice": 47.6,
+          "noise": 83.8,
+          "tone": 26.4,
+          "natural": 91.8,
+          "rms_dbfs": -28.29,
+          "peak_dbfs": -5.25
+        },
+        "v16_0_winner_full": {
+          "url": "./audio/microphone_3/v16_0_winner_full.flac",
+          "bytes": 171656,
+          "v5_score": 74.0,
+          "voice": 67.0,
+          "noise": 94.6,
+          "tone": 47.7,
+          "natural": 91.9,
+          "rms_dbfs": -28.47,
+          "peak_dbfs": -8.07
+        }
+      }
+    },
+    {
+      "id": "clean_1",
+      "title": "スタジオ原音保護テスト（ノイズゼロ）",
+      "category": "clean",
+      "duration_sec": 8.0,
+      "bandwidth_hz": 24000,
+      "highlight": "もともと綺麗な声を通したときに「余計な加工・痩せ・誤作動」が起きないかを原音と直接 A/B 比較して確かめられます。",
+      "license": "CC-BY-4.0 (CSTR VCTK Corpus p307)",
+      "tracks": {
+        "input": {
+          "url": "./audio/clean_1/input.flac",
+          "bytes": 258066,
+          "v5_score": 100.0,
+          "voice": 100.0,
+          "noise": 100.0,
+          "tone": 100.0,
+          "natural": 100.0,
+          "rms_dbfs": -28.9,
+          "peak_dbfs": -7.74
+        },
+        "reference": {
+          "url": "./audio/clean_1/reference.flac",
+          "bytes": 258066,
+          "v5_score": 100.0,
+          "voice": 100.0,
+          "noise": 100.0,
+          "tone": 100.0,
+          "natural": 100.0,
+          "rms_dbfs": -28.9,
+          "peak_dbfs": -7.74
+        },
+        "v54_default": {
+          "url": "./audio/clean_1/v54_default.flac",
+          "bytes": 258810,
+          "v5_score": 98.3,
+          "voice": 97.1,
+          "noise": 98.5,
+          "tone": 98.3,
+          "natural": 99.9,
+          "rms_dbfs": -29.19,
+          "peak_dbfs": -8.04
+        },
+        "v62": {
+          "url": "./audio/clean_1/v62.flac",
+          "bytes": 259685,
+          "v5_score": 99.8,
+          "voice": 99.7,
+          "noise": 99.8,
+          "tone": 99.8,
+          "natural": 100.0,
+          "rms_dbfs": -28.9,
+          "peak_dbfs": -7.75
+        },
+        "v82": {
+          "url": "./audio/clean_1/v82.flac",
+          "bytes": 256149,
+          "v5_score": 98.6,
+          "voice": 99.2,
+          "noise": 97.8,
+          "tone": 97.8,
+          "natural": 99.8,
+          "rms_dbfs": -29.12,
+          "peak_dbfs": -7.84
+        },
+        "global9": {
+          "url": "./audio/clean_1/global9.flac",
+          "bytes": 258020,
+          "v5_score": 99.0,
+          "voice": 98.7,
+          "noise": 98.9,
+          "tone": 98.9,
+          "natural": 99.7,
+          "rms_dbfs": -28.91,
+          "peak_dbfs": -7.76
+        },
+        "restore1200": {
+          "url": "./audio/clean_1/restore1200.flac",
+          "bytes": 251682,
+          "v5_score": 98.7,
+          "voice": 98.8,
+          "noise": 99.6,
+          "tone": 96.1,
+          "natural": 99.9,
+          "rms_dbfs": -28.9,
+          "peak_dbfs": -7.7
+        },
+        "s1_b12000": {
+          "url": "./audio/clean_1/s1_b12000.flac",
+          "bytes": 233221,
+          "v5_score": 96.9,
+          "voice": 97.6,
+          "noise": 99.3,
+          "tone": 90.0,
+          "natural": 99.7,
+          "rms_dbfs": -28.89,
+          "peak_dbfs": -7.68
+        },
+        "follow_breath": {
+          "url": "./audio/clean_1/follow_breath.flac",
+          "bytes": 240381,
+          "v5_score": 97.0,
+          "voice": 97.6,
+          "noise": 99.5,
+          "tone": 90.1,
+          "natural": 99.8,
+          "rms_dbfs": -28.89,
+          "peak_dbfs": -7.7
+        },
+        "shape_small": {
+          "url": "./audio/clean_1/shape_small.flac",
+          "bytes": 239889,
+          "v5_score": 96.8,
+          "voice": 97.3,
+          "noise": 99.4,
+          "tone": 89.7,
+          "natural": 99.8,
+          "rms_dbfs": -28.88,
+          "peak_dbfs": -7.72
+        },
+        "shape_large": {
+          "url": "./audio/clean_1/shape_large.flac",
+          "bytes": 239357,
+          "v5_score": 96.9,
+          "voice": 97.3,
+          "noise": 99.4,
+          "tone": 89.9,
+          "natural": 99.7,
+          "rms_dbfs": -28.88,
+          "peak_dbfs": -7.72
+        },
+        "shape_future": {
+          "url": "./audio/clean_1/shape_future.flac",
+          "bytes": 239915,
+          "v5_score": 96.9,
+          "voice": 97.2,
+          "noise": 99.5,
+          "tone": 89.9,
+          "natural": 99.8,
+          "rms_dbfs": -28.84,
+          "peak_dbfs": -7.64
+        },
+        "v13_b_reg_w1000_1500": {
+          "url": "./audio/clean_1/v13_b_reg_w1000_1500.flac",
+          "bytes": 238156,
+          "v5_score": 96.8,
+          "voice": 97.3,
+          "noise": 99.6,
+          "tone": 89.3,
+          "natural": 99.8,
+          "rms_dbfs": -28.84,
+          "peak_dbfs": -7.71
+        },
+        "v13_b_gan_w1000_1500": {
+          "url": "./audio/clean_1/v13_b_gan_w1000_1500.flac",
+          "bytes": 239142,
+          "v5_score": 97.2,
+          "voice": 97.6,
+          "noise": 99.5,
+          "tone": 90.7,
+          "natural": 99.8,
+          "rms_dbfs": -28.83,
+          "peak_dbfs": -7.7
+        },
+        "v13_fullchain_native": {
+          "url": "./audio/clean_1/v13_fullchain_native.flac",
+          "bytes": 239142,
+          "v5_score": 97.2,
+          "voice": 97.6,
+          "noise": 99.5,
+          "tone": 90.7,
+          "natural": 99.8,
+          "rms_dbfs": -28.83,
+          "peak_dbfs": -7.7
+        },
+        "v14_mic_v3_mode_c": {
+          "url": "./audio/clean_1/v14_mic_v3_mode_c.flac",
+          "bytes": 240502,
+          "v5_score": 97.8,
+          "voice": 97.8,
+          "noise": 99.4,
+          "tone": 93.5,
+          "natural": 99.8,
+          "rms_dbfs": -28.83,
+          "peak_dbfs": -7.71
+        },
+        "deepfilternet3": {
+          "url": "./audio/clean_1/deepfilternet3.flac",
+          "bytes": 251613,
+          "v5_score": 99.1,
+          "voice": 97.9,
+          "noise": 99.8,
+          "tone": 98.8,
+          "natural": 99.9,
+          "rms_dbfs": -29.1,
+          "peak_dbfs": -8.01
+        },
+        "v14_0_div4": {
+          "url": "./audio/clean_1/v14_0_div4.flac",
+          "bytes": 245189,
+          "v5_score": 97.8,
+          "voice": 98.0,
+          "noise": 99.5,
+          "tone": 93.2,
+          "natural": 99.8,
+          "rms_dbfs": -28.78,
+          "peak_dbfs": -7.64
+        },
+        "v14_0_full_mic_v3": {
+          "url": "./audio/clean_1/v14_0_full_mic_v3.flac",
+          "bytes": 246403,
+          "v5_score": 98.4,
+          "voice": 98.3,
+          "noise": 99.3,
+          "tone": 95.6,
+          "natural": 99.8,
+          "rms_dbfs": -28.79,
+          "peak_dbfs": -7.67
+        },
+        "v14_1_w250_500_a050": {
+          "url": "./audio/clean_1/v14_1_w250_500_a050.flac",
+          "bytes": 245154,
+          "v5_score": 97.8,
+          "voice": 98.0,
+          "noise": 99.5,
+          "tone": 93.3,
+          "natural": 99.8,
+          "rms_dbfs": -28.78,
+          "peak_dbfs": -7.61
+        },
+        "v14_1_full_mic_v3": {
+          "url": "./audio/clean_1/v14_1_full_mic_v3.flac",
+          "bytes": 246350,
+          "v5_score": 98.4,
+          "voice": 98.3,
+          "noise": 99.3,
+          "tone": 95.8,
+          "natural": 99.8,
+          "rms_dbfs": -28.79,
+          "peak_dbfs": -7.64
+        },
+        "v15_stage15a2": {
+          "url": "./audio/clean_1/v15_stage15a2.flac",
+          "bytes": 245152,
+          "v5_score": 97.8,
+          "voice": 98.0,
+          "noise": 99.5,
+          "tone": 93.3,
+          "natural": 99.8,
+          "rms_dbfs": -28.78,
+          "peak_dbfs": -7.61
+        },
+        "v15_full_mic_v3": {
+          "url": "./audio/clean_1/v15_full_mic_v3.flac",
+          "bytes": 246340,
+          "v5_score": 98.4,
+          "voice": 98.3,
+          "noise": 99.3,
+          "tone": 95.8,
+          "natural": 99.8,
+          "rms_dbfs": -28.79,
+          "peak_dbfs": -7.64
+        },
+        "v15_stage15b": {
+          "url": "./audio/clean_1/v15_stage15b.flac",
+          "bytes": 245089,
+          "v5_score": 97.8,
+          "voice": 98.0,
+          "noise": 99.5,
+          "tone": 93.3,
+          "natural": 99.8,
+          "rms_dbfs": -28.79,
+          "peak_dbfs": -7.62
+        },
+        "v15b_full_mic_v3": {
+          "url": "./audio/clean_1/v15b_full_mic_v3.flac",
+          "bytes": 246278,
+          "v5_score": 98.4,
+          "voice": 98.3,
+          "noise": 99.3,
+          "tone": 95.7,
+          "natural": 99.8,
+          "rms_dbfs": -28.8,
+          "peak_dbfs": -7.65
+        },
+        "v15_stage15c": {
+          "url": "./audio/clean_1/v15_stage15c.flac",
+          "bytes": 245139,
+          "v5_score": 97.8,
+          "voice": 98.0,
+          "noise": 99.5,
+          "tone": 93.3,
+          "natural": 99.8,
+          "rms_dbfs": -28.78,
+          "peak_dbfs": -7.61
+        },
+        "v15c_full_mic_v3": {
+          "url": "./audio/clean_1/v15c_full_mic_v3.flac",
+          "bytes": 246330,
+          "v5_score": 98.4,
+          "voice": 98.3,
+          "noise": 99.3,
+          "tone": 95.8,
+          "natural": 99.8,
+          "rms_dbfs": -28.79,
+          "peak_dbfs": -7.64
+        },
+        "v16_0_winner_solo": {
+          "url": "./audio/clean_1/v16_0_winner_solo.flac",
+          "bytes": 245153,
+          "v5_score": 97.8,
+          "voice": 98.0,
+          "noise": 99.5,
+          "tone": 93.3,
+          "natural": 99.8,
+          "rms_dbfs": -28.78,
+          "peak_dbfs": -7.61
+        },
+        "v16_0_winner_full": {
+          "url": "./audio/clean_1/v16_0_winner_full.flac",
+          "bytes": 245153,
+          "v5_score": 97.8,
+          "voice": 98.0,
+          "noise": 99.5,
+          "tone": 93.3,
+          "natural": 99.8,
+          "rms_dbfs": -28.78,
+          "peak_dbfs": -7.61
+        }
+      }
+    },
+    {
+      "id": "synth_fan_reverb",
+      "title": "送風ファン＋空調ハム＋強残響（SNR 4 dB / 物理合成）",
+      "category": "room_noise",
+      "duration_sec": 8.0,
+      "bandwidth_hz": 24000,
+      "highlight": "部屋鳴り（RT60 0.75秒）と定常ファン・空調ハムが同時重畳する実戦難条件。ノイズだけでなく残響と声の厚みのバランスを聴き比べられます。",
+      "license": "CC-BY-4.0 (CSTR VCTK Corpus p310) + 純粋物理合成ノイズ・RIR (MIT コード生成)",
+      "tracks": {
+        "input": {
+          "url": "./audio/synth_fan_reverb/input.flac",
+          "bytes": 407032,
+          "v5_score": 24.2,
+          "voice": 79.0,
+          "noise": 4.4,
+          "tone": 37.4,
+          "natural": 34.6,
+          "rms_dbfs": -23.67,
+          "peak_dbfs": -3.82
+        },
+        "reference": {
+          "url": "./audio/synth_fan_reverb/reference.flac",
+          "bytes": 257950,
+          "v5_score": 100.0,
+          "voice": 100.0,
+          "noise": 100.0,
+          "tone": 100.0,
+          "natural": 100.0,
+          "rms_dbfs": -28.7,
+          "peak_dbfs": -8.3
+        },
+        "v54_default": {
+          "url": "./audio/synth_fan_reverb/v54_default.flac",
+          "bytes": 278768,
+          "v5_score": 47.6,
+          "voice": 59.0,
+          "noise": 37.1,
+          "tone": 45.4,
+          "natural": 52.4,
+          "rms_dbfs": -27.57,
+          "peak_dbfs": -5.21
+        },
+        "v62": {
+          "url": "./audio/synth_fan_reverb/v62.flac",
+          "bytes": 236863,
+          "v5_score": 35.8,
+          "voice": 44.6,
+          "noise": 26.7,
+          "tone": 35.0,
+          "natural": 40.8,
+          "rms_dbfs": -32.08,
+          "peak_dbfs": -10.74
+        },
+        "v82": {
+          "url": "./audio/synth_fan_reverb/v82.flac",
+          "bytes": 212148,
+          "v5_score": 34.7,
+          "voice": 27.4,
+          "noise": 45.1,
+          "tone": 22.8,
+          "natural": 50.7,
+          "rms_dbfs": -27.81,
+          "peak_dbfs": -5.55
+        },
+        "global9": {
+          "url": "./audio/synth_fan_reverb/global9.flac",
+          "bytes": 270538,
+          "v5_score": 47.8,
+          "voice": 56.6,
+          "noise": 39.7,
+          "tone": 44.3,
+          "natural": 53.1,
+          "rms_dbfs": -27.53,
+          "peak_dbfs": -5.07
+        },
+        "restore1200": {
+          "url": "./audio/synth_fan_reverb/restore1200.flac",
+          "bytes": 226092,
+          "v5_score": 51.7,
+          "voice": 45.2,
+          "noise": 53.7,
+          "tone": 51.5,
+          "natural": 60.1,
+          "rms_dbfs": -30.16,
+          "peak_dbfs": -8.7
+        },
+        "s1_b12000": {
+          "url": "./audio/synth_fan_reverb/s1_b12000.flac",
+          "bytes": 213203,
+          "v5_score": 51.9,
+          "voice": 32.2,
+          "noise": 71.8,
+          "tone": 57.4,
+          "natural": 59.1,
+          "rms_dbfs": -29.95,
+          "peak_dbfs": -8.38
+        },
+        "follow_breath": {
+          "url": "./audio/synth_fan_reverb/follow_breath.flac",
+          "bytes": 218891,
+          "v5_score": 54.2,
+          "voice": 35.1,
+          "noise": 72.3,
+          "tone": 61.4,
+          "natural": 59.7,
+          "rms_dbfs": -29.83,
+          "peak_dbfs": -8.33
+        },
+        "shape_small": {
+          "url": "./audio/synth_fan_reverb/shape_small.flac",
+          "bytes": 220590,
+          "v5_score": 54.3,
+          "voice": 43.5,
+          "noise": 61.9,
+          "tone": 58.0,
+          "natural": 58.5,
+          "rms_dbfs": -30.47,
+          "peak_dbfs": -9.16
+        },
+        "shape_large": {
+          "url": "./audio/synth_fan_reverb/shape_large.flac",
+          "bytes": 221586,
+          "v5_score": 58.4,
+          "voice": 47.3,
+          "noise": 65.9,
+          "tone": 66.8,
+          "natural": 58.4,
+          "rms_dbfs": -30.64,
+          "peak_dbfs": -8.99
+        },
+        "shape_future": {
+          "url": "./audio/synth_fan_reverb/shape_future.flac",
+          "bytes": 213563,
+          "v5_score": 60.7,
+          "voice": 48.7,
+          "noise": 69.3,
+          "tone": 70.1,
+          "natural": 60.0,
+          "rms_dbfs": -30.95,
+          "peak_dbfs": -8.86
+        },
+        "v13_b_reg_w1000_1500": {
+          "url": "./audio/synth_fan_reverb/v13_b_reg_w1000_1500.flac",
+          "bytes": 212861,
+          "v5_score": 54.2,
+          "voice": 34.8,
+          "noise": 73.6,
+          "tone": 60.7,
+          "natural": 59.7,
+          "rms_dbfs": -29.47,
+          "peak_dbfs": -7.66
+        },
+        "v13_b_gan_w1000_1500": {
+          "url": "./audio/synth_fan_reverb/v13_b_gan_w1000_1500.flac",
+          "bytes": 215788,
+          "v5_score": 54.4,
+          "voice": 34.5,
+          "noise": 73.4,
+          "tone": 63.1,
+          "natural": 59.4,
+          "rms_dbfs": -29.46,
+          "peak_dbfs": -7.95
+        },
+        "v13_fullchain_native": {
+          "url": "./audio/synth_fan_reverb/v13_fullchain_native.flac",
+          "bytes": 215788,
+          "v5_score": 54.4,
+          "voice": 34.5,
+          "noise": 73.4,
+          "tone": 63.1,
+          "natural": 59.4,
+          "rms_dbfs": -29.46,
+          "peak_dbfs": -7.95
+        },
+        "v14_mic_v3_mode_c": {
+          "url": "./audio/synth_fan_reverb/v14_mic_v3_mode_c.flac",
+          "bytes": 210260,
+          "v5_score": 56.8,
+          "voice": 31.9,
+          "noise": 79.3,
+          "tone": 78.3,
+          "natural": 59.5,
+          "rms_dbfs": -28.41,
+          "peak_dbfs": -6.86
+        },
+        "deepfilternet3": {
+          "url": "./audio/synth_fan_reverb/deepfilternet3.flac",
+          "bytes": 213088,
+          "v5_score": 46.9,
+          "voice": 22.9,
+          "noise": 78.1,
+          "tone": 65.2,
+          "natural": 46.2,
+          "rms_dbfs": -30.45,
+          "peak_dbfs": -9.86
+        },
+        "v14_0_div4": {
+          "url": "./audio/synth_fan_reverb/v14_0_div4.flac",
+          "bytes": 226346,
+          "v5_score": 57.7,
+          "voice": 40.2,
+          "noise": 73.0,
+          "tone": 67.5,
+          "natural": 59.5,
+          "rms_dbfs": -29.8,
+          "peak_dbfs": -8.66
+        },
+        "v14_0_full_mic_v3": {
+          "url": "./audio/synth_fan_reverb/v14_0_full_mic_v3.flac",
+          "bytes": 223629,
+          "v5_score": 58.4,
+          "voice": 36.2,
+          "noise": 79.4,
+          "tone": 74.1,
+          "natural": 59.7,
+          "rms_dbfs": -28.73,
+          "peak_dbfs": -7.35
+        },
+        "v14_1_w250_500_a050": {
+          "url": "./audio/synth_fan_reverb/v14_1_w250_500_a050.flac",
+          "bytes": 225452,
+          "v5_score": 56.7,
+          "voice": 38.4,
+          "noise": 73.3,
+          "tone": 66.2,
+          "natural": 59.3,
+          "rms_dbfs": -29.92,
+          "peak_dbfs": -8.73
+        },
+        "v14_1_full_mic_v3": {
+          "url": "./audio/synth_fan_reverb/v14_1_full_mic_v3.flac",
+          "bytes": 223466,
+          "v5_score": 57.8,
+          "voice": 34.3,
+          "noise": 79.9,
+          "tone": 75.6,
+          "natural": 59.4,
+          "rms_dbfs": -28.74,
+          "peak_dbfs": -7.08
+        },
+        "v15_stage15a2": {
+          "url": "./audio/synth_fan_reverb/v15_stage15a2.flac",
+          "bytes": 225350,
+          "v5_score": 56.8,
+          "voice": 38.6,
+          "noise": 73.2,
+          "tone": 66.0,
+          "natural": 59.3,
+          "rms_dbfs": -29.92,
+          "peak_dbfs": -8.75
+        },
+        "v15_full_mic_v3": {
+          "url": "./audio/synth_fan_reverb/v15_full_mic_v3.flac",
+          "bytes": 223585,
+          "v5_score": 57.9,
+          "voice": 34.4,
+          "noise": 80.1,
+          "tone": 75.7,
+          "natural": 59.4,
+          "rms_dbfs": -28.72,
+          "peak_dbfs": -7.08
+        },
+        "v15_stage15b": {
+          "url": "./audio/synth_fan_reverb/v15_stage15b.flac",
+          "bytes": 224599,
+          "v5_score": 56.7,
+          "voice": 38.3,
+          "noise": 73.8,
+          "tone": 66.0,
+          "natural": 59.3,
+          "rms_dbfs": -29.89,
+          "peak_dbfs": -8.72
+        },
+        "v15b_full_mic_v3": {
+          "url": "./audio/synth_fan_reverb/v15b_full_mic_v3.flac",
+          "bytes": 222994,
+          "v5_score": 57.8,
+          "voice": 34.0,
+          "noise": 80.5,
+          "tone": 75.6,
+          "natural": 59.4,
+          "rms_dbfs": -28.72,
+          "peak_dbfs": -7.1
+        },
+        "v15_stage15c": {
+          "url": "./audio/synth_fan_reverb/v15_stage15c.flac",
+          "bytes": 223374,
+          "v5_score": 56.2,
+          "voice": 37.1,
+          "noise": 74.4,
+          "tone": 65.2,
+          "natural": 59.2,
+          "rms_dbfs": -30.16,
+          "peak_dbfs": -8.71
+        },
+        "v15c_full_mic_v3": {
+          "url": "./audio/synth_fan_reverb/v15c_full_mic_v3.flac",
+          "bytes": 221222,
+          "v5_score": 57.4,
+          "voice": 33.1,
+          "noise": 81.0,
+          "tone": 76.2,
+          "natural": 59.3,
+          "rms_dbfs": -29.08,
+          "peak_dbfs": -7.46
+        },
+        "v16_0_winner_solo": {
+          "url": "./audio/synth_fan_reverb/v16_0_winner_solo.flac",
+          "bytes": 225197,
+          "v5_score": 56.9,
+          "voice": 38.1,
+          "noise": 73.9,
+          "tone": 67.1,
+          "natural": 59.4,
+          "rms_dbfs": -30.0,
+          "peak_dbfs": -8.73
+        },
+        "v16_0_winner_full": {
+          "url": "./audio/synth_fan_reverb/v16_0_winner_full.flac",
+          "bytes": 225197,
+          "v5_score": 56.9,
+          "voice": 38.1,
+          "noise": 73.9,
+          "tone": 67.1,
+          "natural": 59.4,
+          "rms_dbfs": -30.0,
+          "peak_dbfs": -8.73
+        }
+      }
+    },
+    {
+      "id": "synth_whisper_typing",
+      "title": "小声・囁き＋キーボード打鍵＋暗騒音（SNR 10 dB / 物理合成）",
+      "category": "quiet",
+      "duration_sec": 8.0,
+      "bandwidth_hz": 20000,
+      "highlight": "旧世代や他社モデルが「雑音と誤認して消しがちな囁き声」を守りつつ、鋭いキーボード打鍵クリックだけを的確に消せるかを聴き比べられます。",
+      "license": "CC0-1.0 (Freesound 193816 by geoneo0) + 純粋物理合成打鍵・暗騒音 (MIT コード生成)",
+      "tracks": {
+        "input": {
+          "url": "./audio/synth_whisper_typing/input.flac",
+          "bytes": 333898,
+          "v5_score": 33.4,
+          "voice": 93.7,
+          "noise": 6.6,
+          "tone": 53.5,
+          "natural": 49.9,
+          "rms_dbfs": -45.34,
+          "peak_dbfs": -16.78
+        },
+        "reference": {
+          "url": "./audio/synth_whisper_typing/reference.flac",
+          "bytes": 224219,
+          "v5_score": 100.0,
+          "voice": 100.0,
+          "noise": 100.0,
+          "tone": 100.0,
+          "natural": 100.0,
+          "rms_dbfs": -46.27,
+          "peak_dbfs": -19.65
+        },
+        "v54_default": {
+          "url": "./audio/synth_whisper_typing/v54_default.flac",
+          "bytes": 301695,
+          "v5_score": 25.3,
+          "voice": 58.9,
+          "noise": 5.3,
+          "tone": 38.4,
+          "natural": 49.3,
+          "rms_dbfs": -47.65,
+          "peak_dbfs": -18.57
+        },
+        "v62": {
+          "url": "./audio/synth_whisper_typing/v62.flac",
+          "bytes": 200096,
+          "v5_score": 29.9,
+          "voice": 14.7,
+          "noise": 52.5,
+          "tone": 23.6,
+          "natural": 47.4,
+          "rms_dbfs": -47.51,
+          "peak_dbfs": -19.83
+        },
+        "v82": {
+          "url": "./audio/synth_whisper_typing/v82.flac",
+          "bytes": 230509,
+          "v5_score": 24.5,
+          "voice": 24.6,
+          "noise": 18.8,
+          "tone": 17.1,
+          "natural": 51.4,
+          "rms_dbfs": -49.26,
+          "peak_dbfs": -23.99
+        },
+        "global9": {
+          "url": "./audio/synth_whisper_typing/global9.flac",
+          "bytes": 297545,
+          "v5_score": 23.8,
+          "voice": 53.1,
+          "noise": 5.0,
+          "tone": 36.7,
+          "natural": 48.4,
+          "rms_dbfs": -47.41,
+          "peak_dbfs": -18.88
+        },
+        "restore1200": {
+          "url": "./audio/synth_whisper_typing/restore1200.flac",
+          "bytes": 228547,
+          "v5_score": 49.8,
+          "voice": 62.2,
+          "noise": 35.8,
+          "tone": 48.0,
+          "natural": 60.5,
+          "rms_dbfs": -46.37,
+          "peak_dbfs": -19.27
+        },
+        "s1_b12000": {
+          "url": "./audio/synth_whisper_typing/s1_b12000.flac",
+          "bytes": 126802,
+          "v5_score": 17.0,
+          "voice": 2.7,
+          "noise": 48.3,
+          "tone": 30.5,
+          "natural": 31.0,
+          "rms_dbfs": -54.81,
+          "peak_dbfs": -26.56
+        },
+        "follow_breath": {
+          "url": "./audio/synth_whisper_typing/follow_breath.flac",
+          "bytes": 207294,
+          "v5_score": 45.1,
+          "voice": 34.6,
+          "noise": 53.6,
+          "tone": 43.8,
+          "natural": 53.5,
+          "rms_dbfs": -47.12,
+          "peak_dbfs": -18.41
+        },
+        "shape_small": {
+          "url": "./audio/synth_whisper_typing/shape_small.flac",
+          "bytes": 209591,
+          "v5_score": 46.7,
+          "voice": 43.4,
+          "noise": 46.1,
+          "tone": 44.8,
+          "natural": 55.4,
+          "rms_dbfs": -47.18,
+          "peak_dbfs": -18.43
+        },
+        "shape_large": {
+          "url": "./audio/synth_whisper_typing/shape_large.flac",
+          "bytes": 217806,
+          "v5_score": 54.3,
+          "voice": 55.0,
+          "noise": 51.6,
+          "tone": 53.9,
+          "natural": 57.7,
+          "rms_dbfs": -47.07,
+          "peak_dbfs": -18.4
+        },
+        "shape_future": {
+          "url": "./audio/synth_whisper_typing/shape_future.flac",
+          "bytes": 226976,
+          "v5_score": 51.2,
+          "voice": 62.9,
+          "noise": 38.0,
+          "tone": 51.7,
+          "natural": 58.1,
+          "rms_dbfs": -47.07,
+          "peak_dbfs": -18.52
+        },
+        "v13_b_reg_w1000_1500": {
+          "url": "./audio/synth_whisper_typing/v13_b_reg_w1000_1500.flac",
+          "bytes": 204324,
+          "v5_score": 45.8,
+          "voice": 34.6,
+          "noise": 55.9,
+          "tone": 43.9,
+          "natural": 54.3,
+          "rms_dbfs": -47.17,
+          "peak_dbfs": -18.42
+        },
+        "v13_b_gan_w1000_1500": {
+          "url": "./audio/synth_whisper_typing/v13_b_gan_w1000_1500.flac",
+          "bytes": 206243,
+          "v5_score": 46.3,
+          "voice": 35.3,
+          "noise": 55.8,
+          "tone": 44.7,
+          "natural": 54.4,
+          "rms_dbfs": -46.93,
+          "peak_dbfs": -18.03
+        },
+        "v13_fullchain_native": {
+          "url": "./audio/synth_whisper_typing/v13_fullchain_native.flac",
+          "bytes": 206226,
+          "v5_score": 46.3,
+          "voice": 35.4,
+          "noise": 55.7,
+          "tone": 44.7,
+          "natural": 54.4,
+          "rms_dbfs": -46.93,
+          "peak_dbfs": -18.03
+        },
+        "v14_mic_v3_mode_c": {
+          "url": "./audio/synth_whisper_typing/v14_mic_v3_mode_c.flac",
+          "bytes": 170701,
+          "v5_score": 43.4,
+          "voice": 34.9,
+          "noise": 51.6,
+          "tone": 37.6,
+          "natural": 53.9,
+          "rms_dbfs": -50.49,
+          "peak_dbfs": -25.76
+        },
+        "deepfilternet3": {
+          "url": "./audio/synth_whisper_typing/deepfilternet3.flac",
+          "bytes": 89710,
+          "v5_score": 16.4,
+          "voice": 1.9,
+          "noise": 82.7,
+          "tone": 27.3,
+          "natural": 22.4,
+          "rms_dbfs": -57.68,
+          "peak_dbfs": -26.01
+        },
+        "v14_0_div4": {
+          "url": "./audio/synth_whisper_typing/v14_0_div4.flac",
+          "bytes": 221463,
+          "v5_score": 51.6,
+          "voice": 48.4,
+          "noise": 50.7,
+          "tone": 51.7,
+          "natural": 58.3,
+          "rms_dbfs": -46.47,
+          "peak_dbfs": -17.86
+        },
+        "v14_0_full_mic_v3": {
+          "url": "./audio/synth_whisper_typing/v14_0_full_mic_v3.flac",
+          "bytes": 184750,
+          "v5_score": 47.6,
+          "voice": 49.6,
+          "noise": 43.7,
+          "tone": 41.8,
+          "natural": 57.8,
+          "rms_dbfs": -50.36,
+          "peak_dbfs": -25.15
+        },
+        "v14_1_w250_500_a050": {
+          "url": "./audio/synth_whisper_typing/v14_1_w250_500_a050.flac",
+          "bytes": 219142,
+          "v5_score": 51.0,
+          "voice": 46.9,
+          "noise": 50.2,
+          "tone": 51.6,
+          "natural": 58.4,
+          "rms_dbfs": -46.66,
+          "peak_dbfs": -17.99
+        },
+        "v14_1_full_mic_v3": {
+          "url": "./audio/synth_whisper_typing/v14_1_full_mic_v3.flac",
+          "bytes": 182198,
+          "v5_score": 47.7,
+          "voice": 49.1,
+          "noise": 43.5,
+          "tone": 43.1,
+          "natural": 57.8,
+          "rms_dbfs": -50.69,
+          "peak_dbfs": -25.37
+        },
+        "v15_stage15a2": {
+          "url": "./audio/synth_whisper_typing/v15_stage15a2.flac",
+          "bytes": 219106,
+          "v5_score": 51.0,
+          "voice": 46.8,
+          "noise": 50.3,
+          "tone": 51.6,
+          "natural": 58.3,
+          "rms_dbfs": -46.66,
+          "peak_dbfs": -18.01
+        },
+        "v15_full_mic_v3": {
+          "url": "./audio/synth_whisper_typing/v15_full_mic_v3.flac",
+          "bytes": 182111,
+          "v5_score": 47.6,
+          "voice": 49.1,
+          "noise": 43.5,
+          "tone": 43.1,
+          "natural": 57.8,
+          "rms_dbfs": -50.69,
+          "peak_dbfs": -25.36
+        },
+        "v15_stage15b": {
+          "url": "./audio/synth_whisper_typing/v15_stage15b.flac",
+          "bytes": 219009,
+          "v5_score": 51.0,
+          "voice": 46.8,
+          "noise": 50.3,
+          "tone": 51.7,
+          "natural": 58.3,
+          "rms_dbfs": -46.68,
+          "peak_dbfs": -18.01
+        },
+        "v15b_full_mic_v3": {
+          "url": "./audio/synth_whisper_typing/v15b_full_mic_v3.flac",
+          "bytes": 182117,
+          "v5_score": 47.7,
+          "voice": 49.0,
+          "noise": 43.6,
+          "tone": 43.3,
+          "natural": 57.7,
+          "rms_dbfs": -50.71,
+          "peak_dbfs": -25.35
+        },
+        "v15_stage15c": {
+          "url": "./audio/synth_whisper_typing/v15_stage15c.flac",
+          "bytes": 218240,
+          "v5_score": 50.9,
+          "voice": 46.4,
+          "noise": 50.3,
+          "tone": 52.1,
+          "natural": 58.3,
+          "rms_dbfs": -46.78,
+          "peak_dbfs": -18.02
+        },
+        "v15c_full_mic_v3": {
+          "url": "./audio/synth_whisper_typing/v15c_full_mic_v3.flac",
+          "bytes": 218240,
+          "v5_score": 50.9,
+          "voice": 46.4,
+          "noise": 50.3,
+          "tone": 52.1,
+          "natural": 58.3,
+          "rms_dbfs": -46.78,
+          "peak_dbfs": -18.02
+        },
+        "v16_0_winner_solo": {
+          "url": "./audio/synth_whisper_typing/v16_0_winner_solo.flac",
+          "bytes": 219141,
+          "v5_score": 51.0,
+          "voice": 46.9,
+          "noise": 50.2,
+          "tone": 51.6,
+          "natural": 58.4,
+          "rms_dbfs": -46.66,
+          "peak_dbfs": -17.99
+        },
+        "v16_0_winner_full": {
+          "url": "./audio/synth_whisper_typing/v16_0_winner_full.flac",
+          "bytes": 219141,
+          "v5_score": 51.0,
+          "voice": 46.9,
+          "noise": 50.2,
+          "tone": 51.6,
+          "natural": 58.4,
+          "rms_dbfs": -46.66,
+          "peak_dbfs": -17.99
+        }
+      }
+    }
+  ]
+}
